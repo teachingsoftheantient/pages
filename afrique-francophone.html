@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KACHABALI — Les Secrets Africains de l'Intimité Profonde (Afrique Francophone)</title>
+
+  <!-- Google Fonts: Cinzel (Display Gold), Playfair Display (Editorial Serif), Inter (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D0406',
+            crimson: {
+              DEFAULT: '#7A0B1E',
+              deep: '#3A050E',
+              velvet: '#590816',
+              bright: '#9B0F26',
+            },
+            gold: {
+              DEFAULT: '#E5B84B',
+              light: '#F7D982',
+              deep: '#B68324',
+              amber: '#D49B2A',
+            },
+            ivory: {
+              DEFAULT: '#FAF5EE',
+              warm: '#F3EAE0',
+              soft: '#EFE3D5',
+            },
+            ink: {
+              DEFAULT: '#211316',
+              muted: '#5A4549',
+            },
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 14px 36px -6px rgba(229, 184, 75, 0.45)',
+            'crimson-card': '0 22px 50px -14px rgba(58, 5, 14, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =======================================================
+       Velvet Crimson, Obsidian & Royal Gold Theme Utilities
+       ======================================================= */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #FAF5EE;
+      color: #211316;
+      overflow-x: hidden;
+    }
+
+    .bg-velvet-hero {
+      background:
+        radial-gradient(circle at 78% 36%, rgba(155, 15, 38, 0.42) 0%, rgba(58, 5, 14, 0.1) 42%, transparent 68%),
+        radial-gradient(circle at 18% 82%, rgba(229, 184, 75, 0.14) 0%, transparent 50%),
+        linear-gradient(145deg, #0D0406 0%, #2C040C 48%, #140407 100%);
+    }
+
+    .bg-velvet-offer {
+      background:
+        radial-gradient(circle at 50% 10%, rgba(155, 15, 38, 0.48) 0%, transparent 58%),
+        radial-gradient(circle at 85% 90%, rgba(229, 184, 75, 0.16) 0%, transparent 48%),
+        linear-gradient(160deg, #120407 0%, #3A050E 52%, #0D0406 100%);
+    }
+
+    .text-foil-gold {
+      background: linear-gradient(180deg, #FFF1B8 0%, #E5B84B 48%, #B68324 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-royal-gold {
+      background: linear-gradient(180deg, #F9DF8B 0%, #E5B84B 52%, #C58E22 100%);
+      color: #1D060A;
+      border: 1px solid rgba(255, 241, 184, 0.7);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn-royal-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 18px 40px -6px rgba(229, 184, 75, 0.55);
+    }
+
+    .btn-royal-gold:active {
+      transform: translateY(0);
+    }
+
+    .african-trim {
+      height: 14px;
+      background-color: #1A0408;
+      background-image:
+        linear-gradient(135deg, rgba(229, 184, 75, 0.42) 25%, transparent 25%),
+        linear-gradient(225deg, rgba(229, 184, 75, 0.42) 25%, transparent 25%),
+        linear-gradient(45deg, rgba(229, 184, 75, 0.42) 25%, transparent 25%),
+        linear-gradient(315deg, rgba(229, 184, 75, 0.42) 25%, transparent 25%);
+      background-position: 7px 0, 7px 0, 0 0, 0 0;
+      background-size: 14px 14px;
+      background-repeat: repeat;
+      border-top: 1px solid rgba(229, 184, 75, 0.45);
+      border-bottom: 1px solid rgba(229, 184, 75, 0.45);
+    }
+
+    /* =======================================================
+       Interactive 3D Hardcover Book Mockup (Hover, Click, Touch)
+       ======================================================= */
+    .book-scene {
+      perspective: 1400px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .book-3d {
+      --book-thickness: 28px;
+      --book-half: 14px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateY(-18deg) rotateX(5deg);
+      will-change: transform;
+      cursor: grab;
+      touch-action: pan-y;
+      outline: none;
+    }
+
+    .book-3d:active,
+    .book-3d.is-dragging {
+      cursor: grabbing;
+    }
+
+    .book-front {
+      transform: translateZ(var(--book-half));
+      backface-visibility: hidden;
+    }
+
+    .book-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 5px 16px 16px 5px;
+      background: linear-gradient(145deg, #1E0308 0%, #3A050E 55%, #120205 100%);
+      border: 1px solid rgba(229, 184, 75, 0.45);
+      transform: translateZ(calc(var(--book-half) * -1)) rotateY(180deg);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .book-spine {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--book-thickness);
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        #160205 0%,
+        #4E0714 28%,
+        #6E0C1D 52%,
+        #36040C 78%,
+        #180206 100%
+      );
+      transform: translateX(calc(var(--book-half) * -1)) rotateY(-90deg);
+      border-top: 1px solid rgba(229, 184, 75, 0.45);
+      border-bottom: 1px solid rgba(229, 184, 75, 0.45);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .book-spine-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: rgba(247, 217, 130, 0.85);
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .book-pages {
+      position: absolute;
+      top: 5px;
+      right: 2px;
+      width: calc(var(--book-thickness) - 4px);
+      height: calc(100% - 10px);
+      background: repeating-linear-gradient(
+        90deg,
+        #F3EBDD 0px,
+        #F3EBDD 1px,
+        #D6C7B2 2px,
+        #EFE6D8 3px
+      );
+      transform: translateX(calc(var(--book-half) - 2px)) rotateY(90deg);
+      border-radius: 0 2px 2px 0;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.28);
+    }
+
+    .book-pages-top {
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      width: calc(100% - 8px);
+      height: calc(var(--book-thickness) - 4px);
+      background: repeating-linear-gradient(
+        180deg,
+        #EFE6D8 0px,
+        #EFE6D8 1px,
+        #D6C7B2 2px,
+        #F3EBDD 3px
+      );
+      transform: translateY(calc(var(--book-half) * -1 + 2px)) rotateX(90deg);
+      box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.22);
+    }
+
+    .book-pages-bottom {
+      position: absolute;
+      bottom: 2px;
+      left: 4px;
+      width: calc(100% - 8px);
+      height: calc(var(--book-thickness) - 4px);
+      background: repeating-linear-gradient(
+        180deg,
+        #E5D9C7 0px,
+        #E5D9C7 1px,
+        #CBBBA4 2px,
+        #E5D9C7 3px
+      );
+      transform: translateY(calc(var(--book-half) - 2px)) rotateX(-90deg);
+      box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.28);
+    }
+
+    .book-glare {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: 35;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(255, 245, 210, 0.34) 0%,
+        rgba(229, 184, 75, 0.12) 28%,
+        transparent 62%
+      );
+      opacity: 0;
+      mix-blend-mode: screen;
+      transition: opacity 0.25s ease;
+    }
+
+    .book-floor-shadow {
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.24) 48%, transparent 74%);
+      filter: blur(9px);
+      will-change: transform;
+    }
+
+    .capsule-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .capsule-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-answer {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-crimson selection:text-gold-light pb-20 lg:pb-0">
+  <!-- =========================================================
+       BANDEAU D'URGENCE 24 HEURES
+       ========================================================= -->
+  <div class="bg-obsidian border-b border-gold/30 text-ivory py-2.5 px-4 text-center sticky top-0 z-40 backdrop-blur-md bg-obsidian/95">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs sm:text-sm font-medium">
+      <span class="inline-flex items-center gap-1.5 text-gold-light font-semibold uppercase tracking-wider text-[11px] sm:text-xs">
+        <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+        Offre de Lancement Privée 24H
+      </span>
+      <span class="hidden sm:inline text-ivory/40">|</span>
+      <span class="text-ivory/85">Plus de 50&nbsp;% de réduction se termine dans&nbsp;:</span>
+      <span
+        id="topCountdown"
+        class="font-mono font-bold text-gold bg-crimson-deep/90 border border-gold/40 px-2.5 py-0.5 rounded-full tracking-wider text-xs sm:text-sm"
+      >
+        23:59:59
+      </span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 1 : HERO VELOURS CRAMOISI & OR ROYAL
+       ========================================================= -->
+  <section class="bg-velvet-hero relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
+    <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-crimson-bright/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-96 h-96 rounded-full bg-gold/10 blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Colonne Gauche : Copy Persuasive -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-crimson-deep/80 border border-gold/55 text-gold-light text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] mb-6 shadow-md">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            LES SECRETS AFRICAINS DE L&rsquo;INTIMITÉ PROFONDE
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-ivory leading-[1.14] tracking-tight mb-5">
+            <span class="font-display text-foil-gold tracking-wider">KACHABALI&nbsp;:</span>
+            Le Secret Ancestral Africain Utilisé Depuis des Générations par les Hommes pour Offrir à Leur Femme le Plus Grand Plaisir Qui Soit.
+          </h1>
+
+          <p class="text-base sm:text-lg text-ivory/85 leading-relaxed mb-7 max-w-2xl mx-auto lg:mx-0">
+            <span class="text-gold-light font-semibold">Sans Médicaments. Sans Techniques Compliquées. Des Tutoriels Faciles à Suivre.</span>
+            Obtenez des Résultats Dès la Première Nuit.
+          </p>
+
+          <!-- 4 Pastilles Or (Identiques à la Couverture Française) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-8 max-w-xl mx-auto lg:max-w-none lg:mx-0">
+            <div class="flex items-center justify-center lg:justify-start gap-2 rounded-full bg-obsidian/65 border border-gold/35 px-3 py-2 text-xs font-semibold text-ivory/95">
+              <span class="w-6 h-6 rounded-full bg-crimson-deep border border-gold/60 flex items-center justify-center text-gold shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </span>
+              <span>Un lien plus fort</span>
+            </div>
+
+            <div class="flex items-center justify-center lg:justify-start gap-2 rounded-full bg-obsidian/65 border border-gold/35 px-3 py-2 text-xs font-semibold text-ivory/95">
+              <span class="w-6 h-6 rounded-full bg-crimson-deep border border-gold/60 flex items-center justify-center text-gold shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+                </svg>
+              </span>
+              <span>Passion renouvelée</span>
+            </div>
+
+            <div class="flex items-center justify-center lg:justify-start gap-2 rounded-full bg-obsidian/65 border border-gold/35 px-3 py-2 text-xs font-semibold text-ivory/95">
+              <span class="w-6 h-6 rounded-full bg-crimson-deep border border-gold/60 flex items-center justify-center text-gold shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197" />
+                </svg>
+              </span>
+              <span>Intimité profonde</span>
+            </div>
+
+            <div class="flex items-center justify-center lg:justify-start gap-2 rounded-full bg-obsidian/65 border border-gold/35 px-3 py-2 text-xs font-semibold text-ivory/95">
+              <span class="w-6 h-6 rounded-full bg-crimson-deep border border-gold/60 flex items-center justify-center text-gold shrink-0">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <span>Plus de satisfaction</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-5">
+            <button
+              type="button"
+              data-open-checkout
+              class="btn-royal-gold w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full text-sm sm:text-base font-extrabold uppercase tracking-wider px-8 py-4 shadow-gold-glow"
+            >
+              <span>TÉLÉCHARGER KACHABALI EN TOUTE DISCRÉTION</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <p class="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-xs sm:text-sm text-gold-light/85 font-medium">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              PDF Numérique 100&nbsp;% Discret
+            </span>
+            <span class="text-ivory/35">&bull;</span>
+            <span>Lisez sur votre téléphone en 2 minutes</span>
+            <span class="text-ivory/35">&bull;</span>
+            <span>Guide Illustré de 77 Pages</span>
+          </p>
+        </div>
+
+        <!-- Colonne Droite : Mockup 3D Interactif (Couverture Française) -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div id="bookStage" class="book-scene relative flex flex-col items-center justify-center py-6 px-6">
+            <div id="bookGlow" class="pointer-events-none absolute w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-gold/25 blur-3xl transition-transform duration-300"></div>
+
+            <div
+              id="book3d"
+              tabindex="0"
+              role="button"
+              aria-label="Maquette 3D interactive du livre Kachabali — survolez, cliquez ou faites glisser"
+              class="book-3d w-[250px] h-[375px] sm:w-[290px] sm:h-[435px]"
+            >
+              <div class="book-back"></div>
+              <div class="book-spine">
+                <span class="book-spine-text">KACHABALI &bull; INTIMITÉ PROFONDE</span>
+              </div>
+              <div class="book-pages"></div>
+              <div class="book-pages-top"></div>
+              <div class="book-pages-bottom"></div>
+
+              <div
+                id="bookFrontCover"
+                class="book-front absolute inset-0 rounded-r-2xl rounded-l-[5px] bg-gradient-to-b from-[#0E0406] via-[#2A050C] to-[#560715] border border-gold/65 shadow-[0_28px_60px_-12px_rgba(0,0,0,0.88)] overflow-hidden"
+              >
+                <div class="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/50 via-white/15 to-transparent z-30"></div>
+                <div id="bookGlare" class="book-glare"></div>
+
+                <!-- Couverture Française (Remplaçable à tout moment dans assets/kachabali-cover-fr.jpg) -->
+                <img
+                  id="customCoverImg"
+                  src="assets/kachabali-cover-fr.jpg"
+                  alt="Kachabali : Les Secrets Africains de l'Intimité Profonde"
+                  draggable="false"
+                  class="absolute inset-0 w-full h-full object-cover z-20 select-none pointer-events-none"
+                />
+              </div>
+            </div>
+
+            <div id="bookShadow" class="book-floor-shadow w-[235px] sm:w-[275px] h-10 mt-3 pointer-events-none"></div>
+
+            <p class="mt-2 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-gold-light/70 font-semibold">
+              <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5" />
+              </svg>
+              <span>Survolez, touchez ou glissez pour explorer en 3D</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="african-trim" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       SECTION 2 : ACCROCHE + PREUVE GOOGLE
+       ========================================================= -->
+  <section class="py-16 sm:py-24 bg-ivory">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8">
+      <div class="text-center mb-10 reveal-on-scroll">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-crimson mb-3">La Vérité Silencieuse</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink leading-tight mb-6">
+          Pourquoi les Hommes du Rwanda et des Grands Lacs Portent-Ils une Réputation Qui Traverse les Frontières&nbsp;?
+        </h2>
+      </div>
+
+      <div class="space-y-5 text-base sm:text-lg text-ink/90 leading-relaxed max-w-3xl mx-auto reveal-on-scroll">
+        <p class="font-semibold text-ink">Soyons honnêtes une seconde&hellip;</p>
+        <p>
+          À quand remonte la dernière fois où vous l&rsquo;avez laissée à bout de souffle, blottie contre vous, vous regardant pleinement comblée avec ce sourire qui vous fait sentir véritablement comme <span class="font-semibold text-crimson">l&rsquo;homme de la maison</span>&nbsp;?
+        </p>
+        <p>
+          Ou est-ce que vos moments d&rsquo;intimité se terminent trop souvent allongés côte à côte&nbsp;&mdash;&nbsp;vous pleinement satisfait, et elle <span class="font-semibold text-ink">simulant silencieusement son plaisir</span> simplement pour ne pas vous blesser ou vous faire plaisir&nbsp;?
+        </p>
+        <p class="text-ink-muted italic">Si vous pensez que c&rsquo;est exagéré, voici ce que dit Google à ce sujet&hellip;</p>
+      </div>
+
+      <!-- Carte Preuve Google AI Overview en Français -->
+      <div class="mt-8 max-w-xl mx-auto reveal-on-scroll">
+        <div class="rounded-3xl bg-[#1F1F1F] text-[#E8EAED] border border-black/15 shadow-2xl overflow-hidden">
+          <div class="px-5 pt-4 pb-3 border-b border-white/10">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs text-white/50 font-medium">Recherche</span>
+              <span class="text-lg font-semibold tracking-tight text-white">Google</span>
+              <span class="w-7 h-7 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center justify-center border border-emerald-400/60">E</span>
+            </div>
+            <div class="flex items-center gap-3 rounded-full bg-[#303134] px-4 py-2.5 text-sm text-white/90">
+              <svg class="w-4 h-4 text-white/60 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <span class="truncate">Combien de femmes simulent l&rsquo;orgasme</span>
+            </div>
+            <div class="flex items-center gap-5 mt-3 text-xs text-white/60">
+              <span class="text-white font-semibold border-b-2 border-blue-400 pb-1">Tous</span>
+              <span>Vidéos</span>
+              <span>Images</span>
+              <span>Forums</span>
+              <span class="hidden sm:inline">Vidéos courtes</span>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="flex items-center gap-2 text-xs font-semibold text-blue-300">
+              <span>&#10022;</span>
+              <span>Aperçu IA</span>
+            </div>
+            <p class="text-sm sm:text-base leading-relaxed text-[#E8EAED]">
+              Les études et enquêtes varient selon les échantillons, mais environ
+              <span class="bg-[#2B4EFF] text-white font-bold px-2 py-0.5 rounded-md">50&nbsp;% à 68&nbsp;%</span>
+              des femmes déclarent avoir déjà simulé un orgasme au moins une fois dans leur vie, certaines recherches atteignant jusqu&rsquo;à
+              <span class="font-bold text-white">80&nbsp;%</span>.
+              <span class="inline-flex items-center gap-1 ml-1 px-2 py-0.5 rounded-full bg-white/10 text-[11px] text-white/80">NBC News +3</span>
+            </p>
+            <div class="pt-2 border-t border-white/10">
+              <p class="text-xs font-bold text-white/90 mb-1.5">Principaux constats des études</p>
+              <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
+                &bull; <strong class="text-white/90">Prévalence au cours de la vie&nbsp;:</strong> Entre la moitié et les deux tiers des femmes reconnaissent avoir déjà simulé un orgasme.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3 : LE VRAI PROBLÈME (01–04)
+       ========================================================= -->
+  <section class="py-16 sm:py-24 bg-ivory-warm border-y border-gold-deep/20">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-crimson mb-3">Le Vrai Problème</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink leading-tight mb-4">La Performance Ne Remplacera Jamais l&rsquo;Attention.</h2>
+        <p class="text-base sm:text-lg text-ink-muted leading-relaxed">
+          On vous a appris à raisonner en termes de durée, de force et de pénétration. Pourtant, l&rsquo;expérience change radicalement lorsque vous savez où concentrer votre attention, quand maintenir un rythme et comment lire les réactions de votre partenaire.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 reveal-on-scroll">
+        <div class="capsule-card flex items-stretch rounded-2xl bg-white border border-crimson/15 shadow-sm overflow-hidden">
+          <div class="w-16 sm:w-20 bg-gradient-to-b from-crimson to-crimson-deep text-gold-light font-display font-bold text-xl sm:text-2xl flex items-center justify-center shrink-0">01</div>
+          <div class="p-5">
+            <h3 class="font-serif font-bold text-lg text-ink mb-1">Tout Miser Uniquement sur la Pénétration</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">Vous passez trop vite à l&rsquo;étape que vous connaissez, sans explorer ce qui déclenche véritablement le plaisir profond.</p>
+          </div>
+        </div>
+
+        <div class="capsule-card flex items-stretch rounded-2xl bg-white border border-crimson/15 shadow-sm overflow-hidden">
+          <div class="w-16 sm:w-20 bg-gradient-to-b from-crimson to-crimson-deep text-gold-light font-display font-bold text-xl sm:text-2xl flex items-center justify-center shrink-0">02</div>
+          <div class="p-5">
+            <h3 class="font-serif font-bold text-lg text-ink mb-1">Changer au Mauvais Moment</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">Une réaction apparaît, vous accélérez ou modifiez le mouvement&nbsp;&mdash;&nbsp;et vous coupez involontairement sa montée.</p>
+          </div>
+        </div>
+
+        <div class="capsule-card flex items-stretch rounded-2xl bg-white border border-crimson/15 shadow-sm overflow-hidden">
+          <div class="w-16 sm:w-20 bg-gradient-to-b from-crimson to-crimson-deep text-gold-light font-display font-bold text-xl sm:text-2xl flex items-center justify-center shrink-0">03</div>
+          <div class="p-5">
+            <h3 class="font-serif font-bold text-lg text-ink mb-1">Confondre Intensité et Efficacité</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">Plus fort et plus vite ne signifie pas mieux. La précision, la régularité et l&rsquo;écoute comptent infiniment plus.</p>
+          </div>
+        </div>
+
+        <div class="capsule-card flex items-stretch rounded-2xl bg-white border border-crimson/15 shadow-sm overflow-hidden">
+          <div class="w-16 sm:w-20 bg-gradient-to-b from-crimson to-crimson-deep text-gold-light font-display font-bold text-xl sm:text-2xl flex items-center justify-center shrink-0">04</div>
+          <div class="p-5">
+            <h3 class="font-serif font-bold text-lg text-ink mb-1">Transformer le Moment en Examen</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">Demander sans cesse &laquo;&nbsp;Tu y es presque&nbsp;?&nbsp;&raquo; crée une pression là où il devrait y avoir une présence calme et attentive.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4 : L'HÉRITAGE DES GRANDS LACS
+       ========================================================= -->
+  <section class="bg-velvet-hero py-16 sm:py-24 text-ivory relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center relative z-10 reveal-on-scroll">
+      <span class="inline-block px-4 py-1 rounded-full bg-crimson-deep border border-gold/50 text-gold-light text-xs font-bold uppercase tracking-[0.2em] mb-6">Un Secret Séculaire d&rsquo;Afrique de l&rsquo;Est</span>
+
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold leading-snug mb-6 text-ivory">
+        Et s&rsquo;il Existait une Façon de Lui Faire Vivre des Vagues de Plaisir Chaque Nuit&nbsp;&mdash;&nbsp;et de Restaurer Votre Fierté d&rsquo;Homme&nbsp;?
+      </h2>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8">
+        <span class="px-4 py-2 rounded-full bg-obsidian/70 border border-gold/40 text-xs sm:text-sm font-semibold text-gold-light">&times; Sans Aucun Médicament</span>
+        <span class="px-4 py-2 rounded-full bg-obsidian/70 border border-gold/40 text-xs sm:text-sm font-semibold text-gold-light">&times; Sans Techniques Compliquées</span>
+        <span class="px-4 py-2 rounded-full bg-obsidian/70 border border-gold/40 text-xs sm:text-sm font-semibold text-gold-light">&times; Sans Avoir Besoin d&rsquo;une Grande Taille</span>
+        <span class="px-4 py-2 rounded-full bg-obsidian/70 border border-gold/40 text-xs sm:text-sm font-semibold text-gold-light">&times; Sans Dépenser une Fortune</span>
+      </div>
+
+      <div class="space-y-4 text-base sm:text-lg text-ivory/85 leading-relaxed max-w-3xl mx-auto">
+        <p>Depuis des générations, les hommes du <strong class="text-gold-light">Rwanda, d&rsquo;Ouganda et de la région des Grands Lacs</strong> se transmettent une tradition discrète et précieusement gardée connue sous les noms de <strong class="text-gold-light">Kunyaza</strong> et <strong class="text-gold-light">Kachabali</strong>.</p>
+        <p>Cela n&rsquo;a rien à voir avec des pilules douteuses, des décoctions risquées ou des acrobaties épuisantes. Alors que l&rsquo;on a fait croire aux hommes modernes que satisfaire une femme dépend de la vitesse, de la taille ou de la force brute, la tradition est-africaine a maîtrisé quelque chose de bien plus puissant&nbsp;: <strong class="text-ivory">le rythme, la précision et la maîtrise.</strong></p>
+        <p class="font-serif italic text-gold-light text-xl pt-2">Et dès qu&rsquo;un homme l&rsquo;apprend, l&rsquo;intimité n&rsquo;est plus jamais &laquo;&nbsp;ordinaire&nbsp;&raquo;.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 5 : LA MÉTHODE EN 4 PILIERS SIMPLES
+       ========================================================= -->
+  <section class="py-16 sm:py-24 bg-ivory">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-crimson mb-3">La Méthode, Simplement</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-4">Le Kunyaza &amp; le Kachabali Reposent sur Quatre Piliers Simples.</h2>
+        <p class="text-base sm:text-lg text-ink-muted leading-relaxed">
+          Cette pratique traditionnelle privilégie la stimulation externe progressive, la régularité et l&rsquo;observation des réactions de votre partenaire. Le guide décompose chaque étape pour que vous n&rsquo;ayez jamais à improviser.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal-on-scroll">
+        <div class="capsule-card rounded-2xl bg-white border border-gold-deep/30 p-6 shadow-sm flex flex-col">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-crimson text-gold-light font-display font-bold text-base mb-4 shadow">01</span>
+          <h3 class="font-serif font-bold text-xl text-ink mb-2">La Cible</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">Comprendre exactement où porter votre attention au lieu de vous précipiter automatiquement vers la pénétration.</p>
+        </div>
+
+        <div class="capsule-card rounded-2xl bg-white border border-gold-deep/30 p-6 shadow-sm flex flex-col">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-crimson text-gold-light font-display font-bold text-base mb-4 shadow">02</span>
+          <h3 class="font-serif font-bold text-xl text-ink mb-2">Le Rythme</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">Installer une cadence stable et régulière en évitant les changements brusques qui brisent sa montée.</p>
+        </div>
+
+        <div class="capsule-card rounded-2xl bg-white border border-gold-deep/30 p-6 shadow-sm flex flex-col">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-crimson text-gold-light font-display font-bold text-base mb-4 shadow">03</span>
+          <h3 class="font-serif font-bold text-xl text-ink mb-2">Les Signaux</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">Observer la respiration, les mouvements et les réactions du corps sans transformer le moment en interrogatoire.</p>
+        </div>
+
+        <div class="capsule-card rounded-2xl bg-white border border-gold-deep/30 p-6 shadow-sm flex flex-col">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-crimson text-gold-light font-display font-bold text-base mb-4 shadow">04</span>
+          <h3 class="font-serif font-bold text-xl text-ink mb-2">La Progression</h3>
+          <p class="text-sm text-ink-muted leading-relaxed">Avancer étape par étape, s&rsquo;ajuster ensemble et remplacer la pression de performance par une maîtrise sereine.</p>
+        </div>
+      </div>
+
+      <div class="mt-8 rounded-2xl bg-crimson-deep text-ivory p-5 sm:p-6 border border-gold/40 flex flex-col sm:flex-row items-center gap-4 max-w-3xl mx-auto reveal-on-scroll">
+        <span class="px-3.5 py-1 rounded-full bg-gold text-obsidian text-xs font-extrabold uppercase tracking-wider shrink-0">Essentiel</span>
+        <p class="text-sm sm:text-base text-ivory/90 text-center sm:text-left">Le consentement, la communication et le confort des deux partenaires passent toujours avant la technique.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 6 : PRÉSENTATION DU GUIDE + CONTENU (01–06)
+       ========================================================= -->
+  <section class="py-16 sm:py-24 bg-ivory-warm border-y border-gold-deep/20">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-crimson mb-3">Découvrez le Guide Complet Illustré</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink leading-tight mb-4">Kachabali&nbsp;: Les Secrets Africains de l&rsquo;Intimité Profonde</h2>
+        <p class="text-base sm:text-lg text-ink-muted leading-relaxed">
+          Un guide moderne clair, discret et étape par étape qui révèle les traditions ancestrales des Grands Lacs (<strong class="text-ink">Kunyaza</strong> et <strong class="text-ink">Kachabali</strong>)&nbsp;&mdash;&nbsp;rédigé dans un français simple avec des <strong class="text-crimson">illustrations visuelles précises</strong> pour que tout homme puisse le lire ce soir et le mettre en pratique immédiatement.
+        </p>
+      </div>
+
+      <h3 class="font-serif text-2xl font-bold text-center text-ink mb-8 reveal-on-scroll">Dans Ce Guide Privé, Vous Allez Découvrir&nbsp;:</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 reveal-on-scroll">
+        <div class="capsule-card flex items-start gap-4 rounded-2xl bg-white p-5 border border-gold-deep/25 shadow-sm">
+          <span class="px-3 py-1.5 rounded-full bg-crimson-deep border border-gold/50 text-gold-light font-display font-bold text-sm shrink-0">01</span>
+          <div>
+            <h4 class="font-serif font-bold text-lg text-ink mb-1">Le Principe du Rythme Avant la Force</h4>
+            <p class="text-sm text-ink-muted leading-relaxed">Pourquoi la pénétration seule ne suffit pas à la majorité des femmes, et le rythme précis d&rsquo;Afrique de l&rsquo;Est qui change tout en quelques minutes.</p>
+          </div>
+        </div>
+
+        <div class="capsule-card flex items-start gap-4 rounded-2xl bg-white p-5 border border-gold-deep/25 shadow-sm">
+          <span class="px-3 py-1.5 rounded-full bg-crimson-deep border border-gold/50 text-gold-light font-display font-bold text-sm shrink-0">02</span>
+          <div>
+            <h4 class="font-serif font-bold text-lg text-ink mb-1">Tutoriels Pas à Pas de Kachabali &amp; Kunyaza</h4>
+            <p class="text-sm text-ink-muted leading-relaxed">Des explications simples, illustrées et sans aucune ambiguïté que vous pouvez suivre facilement&nbsp;&mdash;&nbsp;même pour votre toute première fois.</p>
+          </div>
+        </div>
+
+        <div class="capsule-card flex items-start gap-4 rounded-2xl bg-white p-5 border border-gold-deep/25 shadow-sm">
+          <span class="px-3 py-1.5 rounded-full bg-crimson-deep border border-gold/50 text-gold-light font-display font-bold text-sm shrink-0">03</span>
+          <div>
+            <h4 class="font-serif font-bold text-lg text-ink mb-1">Lire Ses Signaux Sans Poser de Questions</h4>
+            <p class="text-sm text-ink-muted leading-relaxed">Comment reconnaître le moment où elle monte véritablement vers l&rsquo;orgasme, et comment doser votre rythme pour ne jamais casser son élan.</p>
+          </div>
+        </div>
+
+        <div class="capsule-card flex items-start gap-4 rounded-2xl bg-white p-5 border border-gold-deep/25 shadow-sm">
+          <span class="px-3 py-1.5 rounded-full bg-crimson-deep border border-gold/50 text-gold-light font-display font-bold text-sm shrink-0">04</span>
+          <div>
+            <h4 class="font-serif font-bold text-lg text-ink mb-1">Le Plan de la Première Nuit</h4>
+            <p class="text-sm text-ink-muted leading-relaxed">Comment introduire cette approche naturellement dès ce soir, sans gêne, sans maladresse et sans que cela paraisse mécanique.</p>
+          </div>
+        </div>
+
+        <div class="capsule-card flex items-start gap-4 rounded-2xl bg-white p-5 border border-gold-deep/25 shadow-sm">
+          <span class="px-3 py-1.5 rounded-full bg-crimson-deep border border-gold/50 text-gold-light font-display font-bold text-sm shrink-0">05</span>
+          <div>
+            <h4 class="font-serif font-bold text-lg text-ink mb-1">Une Confiance Durable Sans Pilules</h4>
+            <p class="text-sm text-ink-muted leading-relaxed">Comment le contrôle conscient et les bons positionnements éliminent la pression de performance et vous redonnent une totale assurance.</p>
+          </div>
+        </div>
+
+        <div class="capsule-card flex items-start gap-4 rounded-2xl bg-white p-5 border border-gold-deep/25 shadow-sm">
+          <span class="px-3 py-1.5 rounded-full bg-crimson-deep border border-gold/50 text-gold-light font-display font-bold text-sm shrink-0">06</span>
+          <div>
+            <h4 class="font-serif font-bold text-lg text-ink mb-1">Bien Au-Delà de la Chambre</h4>
+            <p class="text-sm text-ink-muted leading-relaxed">Comment un épanouissement intime plus profond apaise les tensions, ravive la tendresse et renforce durablement votre couple au quotidien.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 7 : DE L'IMPROVISATION À UNE MÉTHODE MAÎTRISÉE
+       ========================================================= -->
+  <section class="py-16 sm:py-20 bg-ivory">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal-on-scroll">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">De l&rsquo;Improvisation à une Méthode Maîtrisée.</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-on-scroll">
+        <div class="rounded-3xl bg-white border border-ink/10 p-6 sm:p-8 shadow-sm">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-ink/10 text-ink text-xs font-bold uppercase tracking-wider mb-5">Aujourd&rsquo;hui (Au Hasard)</span>
+          <ul class="space-y-3.5 text-sm sm:text-base text-ink-muted">
+            <li class="flex items-start gap-3"><span class="text-crimson font-bold mt-0.5">&times;</span><span>Répéter toujours la même routine prévisible en espérant que ce soir soit différent.</span></li>
+            <li class="flex items-start gap-3"><span class="text-crimson font-bold mt-0.5">&times;</span><span>Vous demander en silence si elle a vraiment pris du plaisir ou si elle a été polie.</span></li>
+            <li class="flex items-start gap-3"><span class="text-crimson font-bold mt-0.5">&times;</span><span>Subir la pression de durer plus longtemps ou dépendre de stimulants risqués.</span></li>
+            <li class="flex items-start gap-3"><span class="text-crimson font-bold mt-0.5">&times;</span><span>Accélérer au mauvais instant et interrompre accidentellement sa progression.</span></li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl bg-crimson-deep text-ivory border border-gold/50 p-6 sm:p-8 shadow-crimson-card">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold text-obsidian text-xs font-extrabold uppercase tracking-wider mb-5">Avec le Guide Kachabali</span>
+          <ul class="space-y-3.5 text-sm sm:text-base text-ivory/90">
+            <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">&#10003;</span><span>Vous suivez une progression claire et structurée&nbsp;&mdash;&nbsp;sans deviner.</span></li>
+            <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">&#10003;</span><span>Vous remplacez la pression de performance par une observation calme et sûre.</span></li>
+            <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">&#10003;</span><span>Vous savez exactement pourquoi maintenir un rythme ou ajuster un geste.</span></li>
+            <li class="flex items-start gap-3"><span class="text-gold font-bold mt-0.5">&#10003;</span><span>Vous communiquez naturellement et avancez en harmonie avec votre partenaire.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 8 : BONUS GRATUIT — LE PLAN DE PROGRESSION SUR 7 NUITS
+       ========================================================= -->
+  <section class="py-16 sm:py-24 bg-ivory-warm border-y border-gold-deep/20">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal-on-scroll">
+        <span class="inline-block px-4 py-1 rounded-full bg-crimson text-gold-light text-xs font-bold uppercase tracking-[0.2em] mb-4">Bonus Gratuit Inclus</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-4">Le Plan de Progression sur 7 Jours&nbsp;: 7 Nuits pour Apprendre Sans Brûler les Étapes.</h2>
+        <p class="text-base text-ink-muted leading-relaxed">
+          Ce plan n&rsquo;est pas une promesse rigide&nbsp;&mdash;&nbsp;c&rsquo;est une structure calme et concrète pour pratiquer, observer et progresser ensemble à votre propre rythme.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 reveal-on-scroll">
+        <div class="capsule-card flex items-center gap-3.5 rounded-full bg-white border border-gold-deep/30 p-3 pr-5 shadow-sm">
+          <span class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light font-display font-bold text-xs flex items-center justify-center shrink-0">N1</span>
+          <div><p class="font-bold text-sm text-ink">Échanger</p><p class="text-xs text-ink-muted">Instaurer confiance &amp; accord.</p></div>
+        </div>
+        <div class="capsule-card flex items-center gap-3.5 rounded-full bg-white border border-gold-deep/30 p-3 pr-5 shadow-sm">
+          <span class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light font-display font-bold text-xs flex items-center justify-center shrink-0">N2</span>
+          <div><p class="font-bold text-sm text-ink">Observer</p><p class="text-xs text-ink-muted">Comprendre ses réactions.</p></div>
+        </div>
+        <div class="capsule-card flex items-center gap-3.5 rounded-full bg-white border border-gold-deep/30 p-3 pr-5 shadow-sm">
+          <span class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light font-display font-bold text-xs flex items-center justify-center shrink-0">N3</span>
+          <div><p class="font-bold text-sm text-ink">Rythme</p><p class="text-xs text-ink-muted">Travailler la régularité.</p></div>
+        </div>
+        <div class="capsule-card flex items-center gap-3.5 rounded-full bg-white border border-gold-deep/30 p-3 pr-5 shadow-sm">
+          <span class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light font-display font-bold text-xs flex items-center justify-center shrink-0">N4</span>
+          <div><p class="font-bold text-sm text-ink">Progresser</p><p class="text-xs text-ink-muted">Ajuster sans précipitation.</p></div>
+        </div>
+        <div class="capsule-card flex items-center gap-3.5 rounded-full bg-white border border-gold-deep/30 p-3 pr-5 shadow-sm">
+          <span class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light font-display font-bold text-xs flex items-center justify-center shrink-0">N5</span>
+          <div><p class="font-bold text-sm text-ink">Corriger</p><p class="text-xs text-ink-muted">Éviter les erreurs fréquentes.</p></div>
+        </div>
+        <div class="capsule-card flex items-center gap-3.5 rounded-full bg-white border border-gold-deep/30 p-3 pr-5 shadow-sm">
+          <span class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light font-display font-bold text-xs flex items-center justify-center shrink-0">N6</span>
+          <div><p class="font-bold text-sm text-ink">Combiner</p><p class="text-xs text-ink-muted">Relier les gestes maîtrisés.</p></div>
+        </div>
+        <div class="capsule-card sm:col-span-2 flex items-center gap-3.5 rounded-full bg-crimson-deep text-ivory border border-gold/50 p-3 pr-6 shadow-md">
+          <span class="w-10 h-10 rounded-full bg-gold text-obsidian font-display font-extrabold text-xs flex items-center justify-center shrink-0">N7</span>
+          <div><p class="font-bold text-sm text-gold-light">Faire le Point</p><p class="text-xs text-ivory/85">Partager vos ressentis et personnaliser durablement votre rythme à deux.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 9 : POUR QUI EST CE GUIDE
+       ========================================================= -->
+  <section class="py-16 sm:py-20 bg-ivory">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center mb-10 reveal-on-scroll">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Kachabali Est-Il Fait Pour Vous&nbsp;?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal-on-scroll">
+        <div class="rounded-3xl bg-white border border-emerald-700/20 p-6 sm:p-8 shadow-sm">
+          <h3 class="font-serif font-bold text-xl text-ink mb-4 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-emerald-700 text-white text-sm flex items-center justify-center">&#10003;</span>
+            Ce Guide Est Pour Vous Si&nbsp;:
+          </h3>
+          <ul class="space-y-3 text-sm sm:text-base text-ink-muted">
+            <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">&#10003;</span><span>Vous aimez votre partenaire et souhaitez lui offrir une expérience qu&rsquo;elle ne pourra réellement pas simuler.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">&#10003;</span><span>Vous voulez un vrai savoir-faire reproductible au lieu d&rsquo;improviser ou de compter sur des produits douteux dangereux pour votre santé.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-emerald-700 font-bold">&#10003;</span><span>Vous tenez à votre vie privée et cherchez un guide respectueux, ancré dans notre culture, lisible discrètement sur votre téléphone.</span></li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-crimson/20 p-6 sm:p-8 shadow-sm">
+          <h3 class="font-serif font-bold text-xl text-ink mb-4 flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full bg-crimson text-white text-sm flex items-center justify-center">&times;</span>
+            Passez Votre Chemin Si&nbsp;:
+          </h3>
+          <ul class="space-y-3 text-sm sm:text-base text-ink-muted">
+            <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">&times;</span><span>Vous recherchez du contenu vulgaire ou des &laquo;&nbsp;pilules miracles&nbsp;&raquo; illusoires.</span></li>
+            <li class="flex items-start gap-2.5"><span class="text-crimson font-bold">&times;</span><span>Vous n&rsquo;êtes pas prêt à consacrer ne serait-ce que 5 minutes pour maîtriser un art capable de transformer votre vie de couple pour des années.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 10 : L'OFFRE COMPLÈTE (AFRIQUE FRANCOPHONE — FCFA / CHARIOW)
+       ========================================================= -->
+  <section id="offer" class="bg-velvet-offer py-16 sm:py-24 text-ivory relative overflow-hidden">
+    <div class="african-trim absolute top-0 inset-x-0" aria-hidden="true"></div>
+
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 relative z-10">
+      <div class="text-center mb-10 reveal-on-scroll">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-gold/15 border border-gold/60 text-gold-light text-xs font-bold uppercase tracking-[0.22em] mb-4">Accès Privé Instantané</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory leading-tight mb-4">
+          Pendant les 24 Prochaines Heures, Accédez à Cet E-Book des Secrets Ancestraux à Moins de Moitié Prix
+        </h2>
+        <p class="text-base text-ivory/80 max-w-2xl mx-auto">
+          Tout ce dont vous avez besoin pour passer de la curiosité à une pratique confiante&nbsp;&mdash;&nbsp;un contenu structuré utilisable à votre rythme, sans coaching obligatoire ni matériel spécial.
+        </p>
+      </div>
+
+      <!-- Badge Édition Afrique Francophone (FCFA) -->
+      <div class="flex items-center justify-center mb-8 reveal-on-scroll">
+        <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs sm:text-sm font-bold border bg-gold text-obsidian border-gold shadow-md">
+          <span>Édition Afrique Francophone &bull; Prix en FCFA</span>
+        </span>
+      </div>
+
+      <!-- Carte d'Offre Premium -->
+      <div class="rounded-3xl bg-obsidian/80 border-2 border-gold/55 p-6 sm:p-10 shadow-2xl backdrop-blur-md reveal-on-scroll">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gold/25 mb-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-gold-light mb-1">Pack Numérique Complet &bull; 77 Pages Illustrées</p>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-foil-gold">LE GUIDE COMPLET KACHABALI</h3>
+          </div>
+          <div class="flex items-baseline gap-3 shrink-0">
+            <span class="price-old whitespace-nowrap text-lg sm:text-xl text-ivory/45 line-through font-medium">15 000 FCFA</span>
+            <span class="price-current whitespace-nowrap font-display text-3xl sm:text-4xl font-extrabold text-gold">3 900 FCFA</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold/60 text-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+            <div>
+              <p class="font-bold text-sm text-ivory">La Méthode Structurée Kunyaza &amp; Kachabali</p>
+              <p class="text-xs text-ivory/70">Principes, gestes, rythme et progression expliqués clairement avec illustrations.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold/60 text-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+            <div>
+              <p class="font-bold text-sm text-ivory">Le Plan de Progression en 7 Nuits (Bonus)</p>
+              <p class="text-xs text-ivory/70">Une feuille de route graduelle pour ne jamais vous précipiter ni tout tenter d&rsquo;un coup.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold/60 text-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+            <div>
+              <p class="font-bold text-sm text-ivory">Diagnostic des 5 Erreurs Courantes</p>
+              <p class="text-xs text-ivory/70">Des repères précis pour identifier ce qui bloque et comment vous ajuster aussitôt.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold/60 text-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+            <div>
+              <p class="font-bold text-sm text-ivory">La Variante Manuelle &amp; Checklist Express</p>
+              <p class="text-xs text-ivory/70">Techniques adaptables plus un mémo de 2 minutes à relire avant la première nuit.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold/60 text-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+            <div>
+              <p class="font-bold text-sm text-ivory">Le Chapitre à Partager Avec Elle</p>
+              <p class="text-xs text-ivory/70">Une introduction douce et élégante pour ouvrir l&rsquo;exploration ensemble.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold/60 text-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">&#10003;</span>
+            <div>
+              <p class="font-bold text-sm text-ivory">Accès Numérique Instantané 100&nbsp;% Discret</p>
+              <p class="text-xs text-ivory/70">Lisible sur téléphone ou ordinateur juste après paiement. Strictement réservé aux adultes (18+).</p>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          data-open-checkout
+          class="btn-royal-gold w-full rounded-full py-4 px-8 text-sm sm:text-base font-extrabold uppercase tracking-wider shadow-gold-glow"
+        >
+          TÉLÉCHARGER KACHABALI EN TOUTE DISCRÉTION &rarr;
+        </button>
+
+        <p class="text-center text-xs text-ivory/65 mt-4">
+          Paiement unique (Mobile Money &amp; Carte) &bull; Accès privé à vie &bull; Téléchargement immédiat
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 11 : UNE EXPLORATION À DEUX (ÉTHIQUE)
+       ========================================================= -->
+  <section class="py-16 sm:py-20 bg-ivory">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10 reveal-on-scroll">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-crimson mb-3">Une Exploration à Deux</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-4">Ce N&rsquo;est Pas un Examen. Ce N&rsquo;est Pas une Course.</h2>
+        <p class="text-base text-ink-muted leading-relaxed">
+          Le guide offre une méthode claire, mais aucune technique ne remplace le dialogue. Il n&rsquo;existe aucun résultat obligatoire ni de réaction &laquo;&nbsp;normale&nbsp;&raquo; que votre partenaire devrait produire.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 reveal-on-scroll">
+        <div class="rounded-2xl bg-white border border-gold-deep/25 p-5 text-center shadow-sm">
+          <p class="font-serif font-bold text-lg text-crimson mb-1">Consentement</p>
+          <p class="text-xs sm:text-sm text-ink-muted">Un oui libre, clair et réversible.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-gold-deep/25 p-5 text-center shadow-sm">
+          <p class="font-serif font-bold text-lg text-crimson mb-1">Écoute</p>
+          <p class="text-xs sm:text-sm text-ink-muted">Observer sans jamais imposer.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-gold-deep/25 p-5 text-center shadow-sm">
+          <p class="font-serif font-bold text-lg text-crimson mb-1">Confort</p>
+          <p class="text-xs sm:text-sm text-ink-muted">Faire une pause dès le moindre inconfort.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-gold-deep/25 p-5 text-center shadow-sm">
+          <p class="font-serif font-bold text-lg text-crimson mb-1">Dialogue</p>
+          <p class="text-xs sm:text-sm text-ink-muted">S&rsquo;ajuster ensemble, sans pression.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 12 : QUESTIONS FRÉQUENTES (10 QUESTIONS)
+       ========================================================= -->
+  <section class="py-16 sm:py-24 bg-ivory-warm border-t border-gold-deep/20">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8">
+      <div class="text-center mb-12 reveal-on-scroll">
+        <span class="inline-block text-xs font-bold uppercase tracking-[0.22em] text-crimson mb-3">Questions Fréquentes</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Des Réponses Honnêtes Avant de Commander.</h2>
+      </div>
+
+      <div id="faqList" class="space-y-3 reveal-on-scroll">
+        <div class="faq-item rounded-2xl bg-white border border-gold-deep/25 overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-ink hover:text-crimson transition-colors">
+            <span>1. Est-ce adapté aux débutants&nbsp;?</span>
+            <svg class="faq-chevron w-5 h-5 text-crimson shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-answer"><div class="overflow-hidden"><p class="px-5 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Oui. Le guide a été rédigé dans un français simple, spécialement pour les hommes qui n&rsquo;ont jamais étudié le Kunyaza ou le Kachabali auparavant, avec des illustrations claires et une progression étape par étape.</p></div></div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white border border-gold-deep/25 overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-ink hover:text-crimson transition-colors">
+            <span>2. Faut-il une endurance particulière ou une résistance hors norme&nbsp;?</span>
+            <svg class="faq-chevron w-5 h-5 text-crimson shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-answer"><div class="overflow-hidden"><p class="px-5 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Pas du tout. Le Kachabali repose sur un rythme doux, la précision et la maîtrise&nbsp;&mdash;&nbsp;jamais sur la force brute, les pilules ou une endurance épuisante.</p></div></div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white border border-gold-deep/25 overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-ink hover:text-crimson transition-colors">
+            <span>3. La taille compte-t-elle&nbsp;?</span>
+            <svg class="faq-chevron w-5 h-5 text-crimson shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-answer"><div class="overflow-hidden"><p class="px-5 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Non. Parce que la méthode des Grands Lacs se concentre sur la stimulation externe ciblée et le rythme plutôt que sur la pénétration profonde, la taille passe totalement au second plan face à la technique et à l&rsquo;attention.</p></div></div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white border border-gold-deep/25 overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-ink hover:text-crimson transition-colors">
+            <span>4. Est-ce réservé uniquement aux couples mariés&nbsp;?</span>
+            <svg class="faq-chevron w-5 h-5 text-crimson shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-answer"><div class="overflow-hidden"><p class="px-5 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Oui. Nous recommandons uniquement aux couples mariés de pratiquer les techniques de ce manuel, car il s&rsquo;agit de secrets ancestraux conçus pour cultiver une intimité profonde entre époux. Les méthodes présentées dans cet eBook ne visent pas seulement l&rsquo;épanouissement physique, mais aussi à bâtir un lien plus profond et plus intime&nbsp;&mdash;&nbsp;et nous croyons que des échanges aussi précieux s&rsquo;apprécient pleinement dans le cadre du mariage.</p></div></div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white border border-gold-deep/25 overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-ink hover:text-crimson transition-colors">
+            <span>5. Et si ma partenaire est timide ou réservée&nbsp;?</span>
+            <svg class="faq-chevron w-5 h-5 text-crimson shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-answer"><div class="overflow-hidden"><p class="px-5 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Nous avons inclus un &laquo;&nbsp;Chapitre à Partager Avec Elle&nbsp;&raquo; ainsi qu&rsquo;un plan progressif sur 7 nuits précisément pour introduire cette découverte avec douceur, respect et sans aucune gêne.</p></div></div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white border border-gold-deep/25 overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-ink hover:text-crimson transition-colors">
+            <span>6. Est-ce garanti dès le premier essai&nbsp;?</span>
+            <svg class="faq-chevron w-5 h-5 text-crimson shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-answer"><div class="overflow-hidden"><p class="px-5 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">De nombreux hommes constatent une nette différence de réceptivité dès la toute première nuit. Comme chaque partenaire est unique, la progression en 7 nuits vous aide à affiner sereinement votre rythme.</p></div></div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white border border-gold-deep/25 overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-ink hover:text-crimson transition-colors">
+            <span>7. Que vais-je recevoir exactement&nbsp;?</span>
+            <svg class="faq-chevron w-5 h-5 text-crimson shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-answer"><div class="overflow-hidden"><p class="px-5 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Vous recevez l&rsquo;eBook PDF illustré complet Kachabali de 77 pages, le Plan de Progression sur 7 Jours, le Diagnostic des 5 Erreurs, la Variante Manuelle, le Chapitre à Partager Avec Elle et la Checklist Express de la Première Nuit.</p></div></div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white border border-gold-deep/25 overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-ink hover:text-crimson transition-colors">
+            <span>8. Comment accéder au guide après le paiement&nbsp;?</span>
+            <svg class="faq-chevron w-5 h-5 text-crimson shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-answer"><div class="overflow-hidden"><p class="px-5 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Dès la validation de votre commande, vous obtenez un lien de téléchargement immédiat à l&rsquo;écran ainsi que dans votre boîte e-mail privée&nbsp;&mdash;&nbsp;lisible sur smartphone, tablette ou ordinateur.</p></div></div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white border border-gold-deep/25 overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-ink hover:text-crimson transition-colors">
+            <span>9. L&rsquo;achat est-il discret&nbsp;?</span>
+            <svg class="faq-chevron w-5 h-5 text-crimson shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-answer"><div class="overflow-hidden"><p class="px-5 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">À 100&nbsp;%. Aucun colis n&rsquo;est jamais livré à votre domicile ou à votre bureau. Votre téléchargement numérique est entièrement privé et envoyé uniquement à votre adresse e-mail.</p></div></div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-white border border-gold-deep/25 overflow-hidden" data-open="false">
+          <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-ink hover:text-crimson transition-colors">
+            <span>10. Que faire en cas de douleur ou d&rsquo;inconfort&nbsp;?</span>
+            <svg class="faq-chevron w-5 h-5 text-crimson shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="faq-answer"><div class="overflow-hidden"><p class="px-5 pb-5 text-sm sm:text-base text-ink-muted leading-relaxed">Arrêtez immédiatement, échangez calmement et privilégiez le confort ainsi qu&rsquo;une lubrification naturelle adaptée. L&rsquo;intimité doit toujours rester sereine, sûre et mutuellement agréable.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 13 : BANNIÈRE FINALE
+       ========================================================= -->
+  <section class="bg-velvet-hero py-16 sm:py-24 text-center text-ivory relative overflow-hidden">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 relative z-10 reveal-on-scroll">
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold text-ivory mb-5">Passez de l&rsquo;Autre Côté.</h2>
+      <p class="text-base sm:text-lg text-ivory/85 leading-relaxed mb-8">
+        Remplacez l&rsquo;improvisation par une méthode. Remplacez la pression par l&rsquo;attention. Devenez l&rsquo;Homme Que Vous Avez Toujours Voulu Être Grâce à la Bonne Information.
+      </p>
+
+      <div class="flex items-baseline justify-center gap-3 mb-7">
+        <span class="price-old text-lg sm:text-xl text-ivory/45 line-through">15 000 FCFA</span>
+        <span class="price-current font-display text-3xl sm:text-4xl font-extrabold text-gold">3 900 FCFA</span>
+      </div>
+
+      <button
+        type="button"
+        data-open-checkout
+        class="btn-royal-gold inline-flex items-center justify-center gap-2.5 rounded-full text-sm sm:text-base font-extrabold uppercase tracking-wider px-9 py-4 shadow-gold-glow"
+      >
+        <span>OBTENIR MON ACCÈS PRIVÉ MAINTENANT</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian text-ivory/55 py-8 px-5 text-center text-xs border-t border-gold/20">
+    <div class="max-w-4xl mx-auto space-y-2">
+      <p class="font-display text-gold-light tracking-widest uppercase">KACHABALI &bull; Les Secrets Africains de l&rsquo;Intimité Profonde</p>
+      <p>&copy; <span id="currentYear">2026</span> Kachabali Digital Publishing. Contenu éducatif sur la vie de couple strictement réservé aux adultes consentants (18+).</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       BARRE CTA FLOTTANTE MOBILE
+       ========================================================= -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian/95 backdrop-blur-md border-t border-gold/40 px-4 py-3 flex items-center justify-between gap-3 shadow-2xl">
+    <div>
+      <p class="text-[10px] uppercase tracking-wider text-gold-light font-bold">PDF Privé Instantané</p>
+      <div class="flex items-baseline gap-2">
+        <span class="price-current font-display font-extrabold text-lg text-gold">3 900 FCFA</span>
+        <span class="price-old text-xs text-ivory/45 line-through">15 000 FCFA</span>
+      </div>
+    </div>
+    <button
+      type="button"
+      data-open-checkout
+      class="btn-royal-gold rounded-full px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider shrink-0"
+    >
+      Obtenir &rarr;
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MODALE DE COMMANDE DISCRÈTE (PRÊTE POUR CHARIOW)
+       ========================================================= -->
+  <div
+    id="checkoutModal"
+    class="hidden fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="relative w-full max-w-md rounded-3xl bg-ivory border-2 border-gold/60 shadow-2xl overflow-hidden">
+      <div class="bg-crimson-deep text-ivory px-6 py-5 flex items-center justify-between border-b border-gold/30">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-gold-light font-bold">Commande 100&nbsp;% Discrète</p>
+          <h3 id="modalTitle" class="font-serif text-xl font-bold text-ivory">Le Guide Complet Kachabali</h3>
+        </div>
+        <button
+          type="button"
+          id="closeModalBtn"
+          aria-label="Fermer"
+          class="w-9 h-9 rounded-full bg-obsidian/50 hover:bg-obsidian text-ivory flex items-center justify-center transition-colors"
+        >
+          &times;
+        </button>
+      </div>
+
+      <form id="checkoutForm" class="p-6 space-y-5">
+        <div class="flex items-center justify-between rounded-2xl bg-ivory-warm border border-gold-deep/30 px-4 py-3">
+          <div>
+            <p class="text-xs font-bold text-ink">PDF Illustré 77 Pages + Bonus</p>
+            <p class="text-[11px] text-ink-muted">Téléchargement privé immédiat</p>
+          </div>
+          <div class="text-right">
+            <span class="price-old block text-xs text-ink-muted line-through">15 000 FCFA</span>
+            <span class="price-current font-display font-extrabold text-xl text-crimson">3 900 FCFA</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="buyerEmail" class="block text-xs font-bold uppercase tracking-wider text-ink mb-2">
+            À quelle adresse envoyer votre accès privé&nbsp;?
+          </label>
+          <input
+            type="email"
+            id="buyerEmail"
+            required
+            placeholder="vous@exemple.com"
+            class="w-full rounded-xl border border-ink/20 bg-white px-4 py-3 text-sm text-ink focus:outline-none focus:border-crimson focus:ring-2 focus:ring-crimson/20"
+          />
+          <p id="emailError" class="hidden mt-1.5 text-xs text-crimson font-semibold">
+            Veuillez saisir une adresse e-mail valide pour la livraison privée.
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-royal-gold w-full rounded-full font-extrabold uppercase tracking-wider text-sm py-3.5 px-6 shadow-gold-glow"
+        >
+          Continuer vers le Paiement Sécurisé &rarr;
+        </button>
+
+        <p class="text-center text-[11px] text-ink-muted">
+          Livraison numérique discrète &bull; Aucun colis physique &bull; Réservé aux 18+
+        </p>
+      </form>
+
+      <div id="checkoutSuccess" class="hidden p-6 space-y-5 text-center">
+        <div class="w-12 h-12 rounded-full bg-emerald-700 text-white text-xl font-bold flex items-center justify-center mx-auto shadow">
+          &#10003;
+        </div>
+        <div>
+          <h4 class="font-serif text-xl font-bold text-ink mb-1">Accès Privé Réservé</h4>
+          <p class="text-xs text-ink-muted">
+            Adresse de livraison&nbsp;: <strong id="confirmedEmail" class="text-ink"></strong>
+          </p>
+        </div>
+
+        <div class="bg-ivory-warm rounded-2xl p-4 border border-gold-deep/35 text-left text-xs text-ink-muted space-y-1.5 leading-relaxed">
+          <p class="font-bold text-crimson uppercase tracking-wider text-[11px]">Livraison Privée Instantanée</p>
+          <p>
+            Votre commande est prête pour le règlement sécurisé. Dès la confirmation du paiement, votre guide illustré PDF de 77 pages et tous les bonus se débloquent immédiatement.
+          </p>
+        </div>
+
+        <button type="button" id="doneModalBtn" class="btn-royal-gold w-full rounded-full font-extrabold uppercase tracking-wider text-sm py-3.5 px-6">
+          Retourner à la Page
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCRIPTS INTERACTIFS (CONFIG CFA / CHARIOW, 3D, TIMER, FAQ, MODALE)
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================
+      // CONFIGURATION MARCHÉ — AFRIQUE FRANCOPHONE (CHARIOW / CFA)
+      // Mettez à jour priceCurrent / priceOld ou collez votre lien Chariow ici.
+      // =======================================================
+      const MARKET_CONFIG = {
+        market: 'Afrique Francophone',
+        currency: 'XOF/XAF (FCFA)',
+        priceCurrent: '3 900 FCFA',
+        priceOld: '15 000 FCFA',
+        provider: 'Chariow',
+        checkoutUrl: '', // <-- Collez votre lien de paiement Chariow ici
+        storageKey: 'kachabali_offer_deadline_fr_cfa'
+      };
+
+      try {
+        document.querySelectorAll('.price-current').forEach((el) => {
+          el.textContent = MARKET_CONFIG.priceCurrent;
+        });
+        document.querySelectorAll('.price-old').forEach((el) => {
+          el.textContent = MARKET_CONFIG.priceOld;
+        });
+
+        const yearEl = document.getElementById('currentYear');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // -------------------------------------------------------
+        // Mockup 3D Interactif (Survol, Clic, Glisser & Tactile)
+        // -------------------------------------------------------
+        const bookStage = document.getElementById('bookStage');
+        const book3d = document.getElementById('book3d');
+        const bookGlare = document.getElementById('bookGlare');
+        const bookShadow = document.getElementById('bookShadow');
+        const bookGlow = document.getElementById('bookGlow');
+
+        if (bookStage && book3d) {
+          let restY = -18;
+          let restX = 5;
+          let targetY = restY;
+          let targetX = restX;
+          let targetScale = 1;
+          let currentY = restY;
+          let currentX = restX;
+          let currentScale = 1;
+
+          let glareX = 50;
+          let glareY = 50;
+          let glareOpacity = 0;
+
+          let isHovering = false;
+          let isDragging = false;
+          let dragMoved = false;
+          let inspectFlipped = false;
+          let activePointerId = null;
+          let pointerStartX = 0;
+          let pointerStartY = 0;
+          let baseDragY = restY;
+          let baseDragX = restX;
+          let touchReleaseTimer = null;
+
+          function clamp(val, min, max) {
+            return Math.max(min, Math.min(max, val));
+          }
+
+          function applyTiltFromClientPoint(clientX, clientY, boostScale) {
+            const rect = book3d.getBoundingClientRect();
+            const nx = clamp((clientX - rect.left) / rect.width - 0.5, -0.65, 0.65);
+            const ny = clamp((clientY - rect.top) / rect.height - 0.5, -0.65, 0.65);
+
+            targetY = clamp(-10 + nx * 46, -38, 28);
+            targetX = clamp(4 - ny * 28, -18, 22);
+            targetScale = boostScale;
+            glareX = clamp(50 + nx * 85, 8, 92);
+            glareY = clamp(50 + ny * 85, 8, 92);
+            glareOpacity = 0.85;
+          }
+
+          function toggleInspectPose() {
+            inspectFlipped = !inspectFlipped;
+            restY = inspectFlipped ? 18 : -18;
+            restX = inspectFlipped ? 6 : 5;
+            targetY = restY;
+            targetX = restX;
+            targetScale = inspectFlipped ? 1.055 : 1.0;
+            glareX = inspectFlipped ? 72 : 28;
+            glareY = 38;
+            glareOpacity = 0.75;
+
+            clearTimeout(touchReleaseTimer);
+            touchReleaseTimer = setTimeout(() => {
+              if (!isHovering && !isDragging) {
+                targetScale = inspectFlipped ? 1.03 : 1;
+                glareOpacity = 0.18;
+              }
+            }, 420);
+          }
+
+          bookStage.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'mouse') {
+              isHovering = true;
+              applyTiltFromClientPoint(e.clientX, e.clientY, 1.035);
+            }
+          });
+
+          bookStage.addEventListener('pointermove', (e) => {
+            if (isDragging && e.pointerId === activePointerId) {
+              const dx = e.clientX - pointerStartX;
+              const dy = e.clientY - pointerStartY;
+              if (Math.abs(dx) > 5 || Math.abs(dy) > 5) dragMoved = true;
+
+              targetY = clamp(baseDragY + dx * 0.38, -44, 42);
+              targetX = clamp(baseDragX - dy * 0.24, -22, 24);
+              targetScale = 1.05;
+              glareX = clamp(50 + (targetY / 44) * 42, 8, 92);
+              glareY = clamp(50 - (targetX / 24) * 38, 8, 92);
+              glareOpacity = 0.9;
+              return;
+            }
+
+            if (e.pointerType === 'mouse') {
+              isHovering = true;
+              applyTiltFromClientPoint(e.clientX, e.clientY, 1.035);
+            }
+          });
+
+          bookStage.addEventListener('pointerleave', (e) => {
+            if (e.pointerType === 'mouse' && !isDragging) {
+              isHovering = false;
+              targetY = restY;
+              targetX = restX;
+              targetScale = inspectFlipped ? 1.02 : 1;
+              glareOpacity = 0;
+            }
+          });
+
+          book3d.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            dragMoved = false;
+            activePointerId = e.pointerId;
+            pointerStartX = e.clientX;
+            pointerStartY = e.clientY;
+            baseDragY = currentY;
+            baseDragX = currentX;
+            book3d.classList.add('is-dragging');
+
+            if (book3d.setPointerCapture) {
+              try {
+                book3d.setPointerCapture(e.pointerId);
+              } catch (_) {}
+            }
+
+            applyTiltFromClientPoint(e.clientX, e.clientY, 1.05);
+          });
+
+          function handlePointerRelease(e) {
+            if (!isDragging || e.pointerId !== activePointerId) return;
+            isDragging = false;
+            activePointerId = null;
+            book3d.classList.remove('is-dragging');
+
+            if (!dragMoved) {
+              toggleInspectPose();
+            } else {
+              targetY = restY;
+              targetX = restX;
+              targetScale = isHovering ? 1.03 : 1;
+              glareOpacity = isHovering ? 0.55 : 0;
+            }
+          }
+
+          book3d.addEventListener('pointerup', handlePointerRelease);
+          book3d.addEventListener('pointercancel', handlePointerRelease);
+
+          book3d.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleInspectPose();
+            }
+          });
+
+          function animateBook(now) {
+            const idleFloatY = !isHovering && !isDragging ? Math.sin(now * 0.0014) * 2.4 : 0;
+            const idleFloatX = !isHovering && !isDragging ? Math.cos(now * 0.0011) * 1.1 : 0;
+            const idleLift = !isHovering && !isDragging ? Math.sin(now * 0.0018) * 3.5 : 0;
+
+            const destY = targetY + idleFloatY;
+            const destX = targetX + idleFloatX;
+
+            currentY += (destY - currentY) * 0.12;
+            currentX += (destX - currentX) * 0.12;
+            currentScale += (targetScale - currentScale) * 0.14;
+
+            book3d.style.transform =
+              `translateY(${idleLift.toFixed(2)}px) rotateY(${currentY.toFixed(2)}deg) rotateX(${currentX.toFixed(2)}deg) scale(${currentScale.toFixed(4)})`;
+
+            if (bookGlare) {
+              bookGlare.style.background = `radial-gradient(circle at ${glareX.toFixed(1)}% ${glareY.toFixed(1)}%, rgba(255, 245, 210, 0.36) 0%, rgba(229, 184, 75, 0.14) 28%, transparent 62%)`;
+              bookGlare.style.opacity = glareOpacity.toFixed(2);
+            }
+
+            if (bookShadow) {
+              const shadowShiftX = (-currentY * 0.55).toFixed(1);
+              const shadowScale = (1 - (currentScale - 1) * 0.65).toFixed(3);
+              bookShadow.style.transform = `translateX(${shadowShiftX}px) scale(${shadowScale})`;
+            }
+
+            if (bookGlow) {
+              const glowX = (currentY * 0.45).toFixed(1);
+              const glowY = (-currentX * 0.45).toFixed(1);
+              bookGlow.style.transform = `translate(${glowX}px, ${glowY}px)`;
+            }
+
+            requestAnimationFrame(animateBook);
+          }
+
+          requestAnimationFrame(animateBook);
+        }
+
+        // -------------------------------------------------------
+        // Compte à Rebours 24 Heures
+        // -------------------------------------------------------
+        const countdownEl = document.getElementById('topCountdown');
+        if (countdownEl) {
+          let deadline = 0;
+          try {
+            deadline = parseInt(localStorage.getItem(MARKET_CONFIG.storageKey) || '0', 10);
+          } catch (_) {}
+
+          const now = Date.now();
+          if (!deadline || deadline <= now) {
+            deadline = now + 24 * 60 * 60 * 1000;
+            try {
+              localStorage.setItem(MARKET_CONFIG.storageKey, String(deadline));
+            } catch (_) {}
+          }
+
+          function updateCountdown() {
+            const diff = Math.max(0, deadline - Date.now());
+            const hrs = String(Math.floor(diff / 3600000)).padStart(2, '0');
+            const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+            const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+            countdownEl.textContent = `${hrs}:${mins}:${secs}`;
+          }
+
+          updateCountdown();
+          setInterval(updateCountdown, 1000);
+        }
+
+        // -------------------------------------------------------
+        // Accordéon FAQ
+        // -------------------------------------------------------
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach((item) => {
+          const trigger = item.querySelector('.faq-trigger');
+          if (!trigger) return;
+          trigger.addEventListener('click', () => {
+            const isOpen = item.getAttribute('data-open') === 'true';
+            faqItems.forEach((other) => other.setAttribute('data-open', 'false'));
+            item.setAttribute('data-open', isOpen ? 'false' : 'true');
+          });
+        });
+
+        // -------------------------------------------------------
+        // Modale de Paiement Discrète (Redirige vers Chariow)
+        // -------------------------------------------------------
+        const modal = document.getElementById('checkoutModal');
+        const openBtns = document.querySelectorAll('[data-open-checkout]');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const doneModalBtn = document.getElementById('doneModalBtn');
+        const checkoutForm = document.getElementById('checkoutForm');
+        const checkoutSuccess = document.getElementById('checkoutSuccess');
+        const buyerEmail = document.getElementById('buyerEmail');
+        const emailError = document.getElementById('emailError');
+        const confirmedEmail = document.getElementById('confirmedEmail');
+
+        function openModal() {
+          if (!modal) return;
+          if (checkoutForm) checkoutForm.classList.remove('hidden');
+          if (checkoutSuccess) checkoutSuccess.classList.add('hidden');
+          if (emailError) emailError.classList.add('hidden');
+          modal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+          if (!modal) return;
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+
+        openBtns.forEach((btn) => btn.addEventListener('click', openModal));
+        if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+        if (doneModalBtn) doneModalBtn.addEventListener('click', closeModal);
+
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+            closeModal();
+          }
+        });
+
+        if (checkoutForm) {
+          checkoutForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailVal = buyerEmail ? buyerEmail.value.trim() : '';
+            const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+            if (!validEmail) {
+              if (emailError) emailError.classList.remove('hidden');
+              return;
+            }
+
+            if (emailError) emailError.classList.add('hidden');
+
+            if (MARKET_CONFIG.checkoutUrl) {
+              window.open(MARKET_CONFIG.checkoutUrl, '_blank', 'noopener,noreferrer');
+            }
+
+            if (confirmedEmail) confirmedEmail.textContent = emailVal;
+            checkoutForm.classList.add('hidden');
+            if (checkoutSuccess) checkoutSuccess.classList.remove('hidden');
+          });
+        }
+
+        // -------------------------------------------------------
+        // Animation d'Apparition au Défilement
+        // -------------------------------------------------------
+        const revealEls = document.querySelectorAll('.reveal-on-scroll');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12 }
+          );
+          revealEls.forEach((el) => observer.observe(el));
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
