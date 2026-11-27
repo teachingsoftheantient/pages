@@ -305,6 +305,34 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* Mobile-perfect full-viewport Chariow payment popup */
+    .chariow-modal-sheet {
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+    }
+
+    @media (min-width: 640px) {
+      .chariow-modal-sheet {
+        height: auto;
+        max-height: 92dvh;
+      }
+    }
+
+    .chariow-scroll-area {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    #chariow-widget,
+    #chariow-widget > *,
+    #chariow-widget iframe {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+    }
   </style>
 </head>
 
@@ -319,10 +347,10 @@
         Offre de Lancement Privée 24H
       </span>
       <span class="hidden sm:inline text-ivory/40">|</span>
-      <span class="text-ivory/85">Plus de 50&nbsp;% de réduction se termine dans&nbsp;:</span>
+      <span class="text-ivory/85">Le prix repasse à <strong class="price-old text-gold-light">8 800 FCFA</strong> dans&nbsp;:</span>
       <span
         id="topCountdown"
-        class="font-mono font-bold text-gold bg-crimson-deep/90 border border-gold/40 px-2.5 py-0.5 rounded-full tracking-wider text-xs sm:text-sm"
+        class="offer-countdown font-mono font-bold text-gold bg-crimson-deep/90 border border-gold/40 px-2.5 py-0.5 rounded-full tracking-wider text-xs sm:text-sm"
       >
         23:59:59
       </span>
@@ -879,7 +907,7 @@
             <h3 class="font-display text-2xl sm:text-3xl font-bold text-foil-gold">LE GUIDE COMPLET KACHABALI</h3>
           </div>
           <div class="flex items-baseline gap-3 shrink-0">
-            <span class="price-old whitespace-nowrap text-lg sm:text-xl text-ivory/45 line-through font-medium">15 000 FCFA</span>
+            <span class="price-old whitespace-nowrap text-lg sm:text-xl text-ivory/45 line-through font-medium">8 800 FCFA</span>
             <span class="price-current whitespace-nowrap font-display text-3xl sm:text-4xl font-extrabold text-gold">3 900 FCFA</span>
           </div>
         </div>
@@ -1088,7 +1116,7 @@
       </p>
 
       <div class="flex items-baseline justify-center gap-3 mb-7">
-        <span class="price-old text-lg sm:text-xl text-ivory/45 line-through">15 000 FCFA</span>
+        <span class="price-old text-lg sm:text-xl text-ivory/45 line-through">8 800 FCFA</span>
         <span class="price-current font-display text-3xl sm:text-4xl font-extrabold text-gold">3 900 FCFA</span>
       </div>
 
@@ -1119,7 +1147,7 @@
       <p class="text-[10px] uppercase tracking-wider text-gold-light font-bold">PDF Privé Instantané</p>
       <div class="flex items-baseline gap-2">
         <span class="price-current font-display font-extrabold text-lg text-gold">3 900 FCFA</span>
-        <span class="price-old text-xs text-ivory/45 line-through">15 000 FCFA</span>
+        <span class="price-old text-xs text-ivory/45 line-through">8 800 FCFA</span>
       </div>
     </div>
     <button
@@ -1132,32 +1160,48 @@
   </div>
 
   <!-- =========================================================
-       MODALE DE PAIEMENT CHARIOW (OUVERTE IMMÉDIATEMENT AU CLIC CTA)
+       MODALE DE PAIEMENT CHARIOW (PLEIN ÉCRAN SUR MOBILE + COMPTE À REBOURS)
        ========================================================= -->
   <div
     id="checkoutModal"
-    class="opacity-0 invisible pointer-events-none transition-opacity duration-200 fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-sm flex items-center justify-center p-4"
+    class="opacity-0 invisible pointer-events-none transition-opacity duration-200 fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modalTitle"
   >
-    <div class="relative w-full max-w-lg rounded-3xl bg-white border-2 border-gold/60 shadow-2xl overflow-hidden">
-      <div class="bg-crimson-deep text-ivory px-6 py-4 flex items-center justify-between border-b border-gold/30">
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.2em] text-gold-light font-bold">Paiement 100&nbsp;% Discret &amp; Sécurisé</p>
-          <h3 id="modalTitle" class="font-serif text-xl font-bold text-ivory">Le Guide Complet Kachabali</h3>
+    <div class="chariow-modal-sheet relative w-full sm:max-w-lg rounded-none sm:rounded-3xl bg-white border-0 sm:border-2 sm:border-gold/60 shadow-2xl overflow-hidden flex flex-col">
+      <!-- En-tête Compact -->
+      <div class="shrink-0 bg-crimson-deep text-ivory px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between border-b border-gold/30">
+        <div class="min-w-0 pr-2">
+          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-gold-light font-bold truncate">Paiement 100&nbsp;% Discret &amp; Sécurisé</p>
+          <h3 id="modalTitle" class="font-serif text-base sm:text-xl font-bold text-ivory truncate">Le Guide Complet Kachabali</h3>
         </div>
         <button
           type="button"
           id="closeModalBtn"
           aria-label="Fermer"
-          class="w-9 h-9 rounded-full bg-obsidian/50 hover:bg-obsidian text-ivory flex items-center justify-center transition-colors"
+          class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-obsidian/60 hover:bg-obsidian text-ivory text-lg flex items-center justify-center shrink-0 transition-colors"
         >
           &times;
         </button>
       </div>
 
-      <div class="p-4 sm:p-6 bg-white max-h-[82vh] overflow-y-auto">
+      <!-- Petit Compte à Rebours d'Urgence (Retour à 8 800 FCFA ≈ 20 000 NGN) -->
+      <div class="shrink-0 bg-obsidian text-ivory px-3 py-2 border-b border-gold/35 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] sm:text-xs text-center">
+        <span class="inline-flex items-center gap-1.5 text-ivory/90 font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse shrink-0"></span>
+          <span>Le prix repasse à <strong class="price-old text-gold-light">8 800 FCFA</strong> à la fin du chrono&nbsp;:</span>
+        </span>
+        <span
+          id="modalCountdown"
+          class="offer-countdown font-mono font-bold text-gold bg-crimson-deep border border-gold/45 px-2 py-0.5 rounded-full tracking-wider text-[11px] sm:text-xs"
+        >
+          23:59:59
+        </span>
+      </div>
+
+      <!-- Zone Chariow Adaptative Mobile Sans Découpage -->
+      <div class="chariow-scroll-area flex-1 min-h-0 overflow-y-auto px-2 py-3 sm:p-5 bg-white">
         <!-- Chariow Widget -->
         <div id="chariow-widget" data-product-id="prd_w4gt590u"
             data-store-domain="jqxyrhxv.mychariow.store"
@@ -1169,7 +1213,7 @@
             data-primary-color="#FFCC00"
             data-background-color="#FFFFFF"></div>
 
-        <p class="text-center text-[11px] text-ink-muted mt-4">
+        <p class="text-center text-[11px] text-ink-muted mt-3 pb-3">
           Mobile Money &amp; Carte &bull; Livraison numérique discrète immédiate &bull; Réservé aux 18+
         </p>
       </div>
@@ -1204,9 +1248,9 @@
         market: 'Afrique Francophone',
         currency: 'XOF/XAF (FCFA)',
         priceCurrent: '3 900 FCFA',
-        priceOld: '15 000 FCFA',
+        priceOld: '8 800 FCFA', // ≈ 20 000 NGN convertis en FCFA
         provider: 'Chariow',
-        checkoutUrl: '', // <-- Collez votre lien de paiement Chariow ici
+        checkoutUrl: '', // Widget Chariow intégré directement dans la modale
         storageKey: 'kachabali_offer_deadline_fr_cfa'
       };
 
@@ -1414,10 +1458,10 @@
         }
 
         // -------------------------------------------------------
-        // Compte à Rebours 24 Heures
+        // Compte à Rebours 24 Heures (Bandeau + Modale Chariow)
         // -------------------------------------------------------
-        const countdownEl = document.getElementById('topCountdown');
-        if (countdownEl) {
+        const countdownEls = document.querySelectorAll('.offer-countdown');
+        if (countdownEls.length > 0) {
           let deadline = 0;
           try {
             deadline = parseInt(localStorage.getItem(MARKET_CONFIG.storageKey) || '0', 10);
@@ -1436,7 +1480,10 @@
             const hrs = String(Math.floor(diff / 3600000)).padStart(2, '0');
             const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
             const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-            countdownEl.textContent = `${hrs}:${mins}:${secs}`;
+            const formatted = `${hrs}:${mins}:${secs}`;
+            countdownEls.forEach((el) => {
+              el.textContent = formatted;
+            });
           }
 
           updateCountdown();
