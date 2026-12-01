@@ -1535,6 +1535,9 @@
       const MARKET_CONFIG = {
         market: 'Afrique Francophone',
         currency: 'XOF/XAF (FCFA)',
+        pixelCurrency: 'XOF',
+        productId: 'prd_w4gt590u',
+        contentName: 'Kachabali + Secrets Cachés Naturels Vol. 1',
         priceCurrent: '2 733 FCFA',
         priceOld: '8 800 FCFA', // ≈ 20 000 NGN convertis en FCFA
         bonusValue: '13 200 FCFA', // ≈ 30 000+ NGN convertis en FCFA
@@ -1542,6 +1545,31 @@
         provider: 'Chariow',
         storageKey: 'kachabali_bundle_deadline_fr_cfa'
       };
+
+      const PIXEL_VALUE = parseFloat(String(MARKET_CONFIG.priceCurrent).replace(/[^\d.]/g, '')) || 0;
+
+      function trackMetaEvent(eventName, extraParams, prefix) {
+        if (typeof window.fbq !== 'function') return;
+        try {
+          const eventId = `${prefix || eventName.toLowerCase()}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+          const payload = Object.assign(
+            {
+              content_ids: [MARKET_CONFIG.productId],
+              content_name: MARKET_CONFIG.contentName,
+              content_type: 'product',
+              value: PIXEL_VALUE,
+              currency: MARKET_CONFIG.pixelCurrency
+            },
+            extraParams || {}
+          );
+          window.fbq('track', eventName, payload, { eventID: eventId });
+        } catch (pixelErr) {
+          console.warn('Meta Pixel tracking error:', pixelErr);
+        }
+      }
+
+      // Fire ViewContent once on page load
+      trackMetaEvent('ViewContent', {}, 'vc');
 
       try {
         document.querySelectorAll('.price-current').forEach((el) => (el.textContent = MARKET_CONFIG.priceCurrent));
@@ -1828,9 +1856,15 @@
         const openBtns = document.querySelectorAll('[data-open-checkout]');
         const closeModalBtn = document.getElementById('closeModalBtn');
         let isModalOpen = false;
+        let lastInitiateCheckoutTs = 0;
 
         function openModal() {
           if (!modal) return;
+          const nowTs = Date.now();
+          if (nowTs - lastInitiateCheckoutTs >= 400) {
+            lastInitiateCheckoutTs = nowTs;
+            trackMetaEvent('InitiateCheckout', { num_items: 1 }, 'ic');
+          }
           isModalOpen = true;
           modal.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
           modal.classList.add('opacity-100', 'visible', 'pointer-events-auto');

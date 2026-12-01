@@ -1319,6 +1319,9 @@
       // =======================================================
       const MARKET_CONFIG = {
         market: 'Nigeria',
+        pixelCurrency: 'NGN',
+        productId: 'kachabali_ng',
+        contentName: 'Kachabali Guide (Nigeria)',
         currency: 'NGN',
         priceCurrent: '₦7,500',
         priceOld: '₦18,000',
@@ -1326,6 +1329,30 @@
         checkoutUrl: '', // <-- Paste your Selfany Nigeria checkout URL here
         storageKey: 'kachabali_offer_deadline_ng'
       };
+      const PIXEL_VALUE = parseFloat(String(MARKET_CONFIG.priceCurrent).replace(/[^\d.]/g, '')) || 0;
+
+      function trackMetaEvent(eventName, extraParams, prefix) {
+        if (typeof window.fbq !== 'function') return;
+        try {
+          const eventId = (prefix || eventName.toLowerCase()) + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+          const payload = Object.assign(
+            {
+              content_ids: [MARKET_CONFIG.productId],
+              content_name: MARKET_CONFIG.contentName,
+              content_type: 'product',
+              value: PIXEL_VALUE,
+              currency: MARKET_CONFIG.pixelCurrency
+            },
+            extraParams || {}
+          );
+          window.fbq('track', eventName, payload, { eventID: eventId });
+        } catch (pixelErr) {
+          console.warn('Meta Pixel tracking error:', pixelErr);
+        }
+      }
+
+      // Fire ViewContent once on page load
+      trackMetaEvent('ViewContent', {}, 'vc');
 
       try {
         // Sync all price elements with MARKET_CONFIG
@@ -1596,8 +1623,15 @@
         const emailError = document.getElementById('emailError');
         const confirmedEmail = document.getElementById('confirmedEmail');
 
+        let lastInitiateCheckoutTs = 0;
+
         function openModal() {
           if (!modal) return;
+          const nowTs = Date.now();
+          if (nowTs - lastInitiateCheckoutTs >= 400) {
+            lastInitiateCheckoutTs = nowTs;
+            trackMetaEvent('InitiateCheckout', { num_items: 1 }, 'ic');
+          }
           if (checkoutForm) checkoutForm.classList.remove('hidden');
           if (checkoutSuccess) checkoutSuccess.classList.add('hidden');
           if (emailError) emailError.classList.add('hidden');
@@ -1639,6 +1673,8 @@
             }
 
             if (emailError) emailError.classList.add('hidden');
+
+            trackMetaEvent('AddPaymentInfo', { num_items: 1 }, 'api');
 
             if (MARKET_CONFIG.checkoutUrl) {
               window.open(MARKET_CONFIG.checkoutUrl, '_blank', 'noopener,noreferrer');
