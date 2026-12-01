@@ -1917,5 +1917,107 @@
       }
     })();
   </script>
+
+  <!-- =========================================================
+       SOCIAL PROOF PURCHASE NOTIFICATION TOAST (EVERY 30 SECONDS)
+       ========================================================= -->
+  <aside
+    id="socialProofToast"
+    aria-live="polite"
+    class="fixed left-3 right-3 sm:right-auto sm:left-5 bottom-[78px] lg:bottom-5 z-30 max-w-[330px] pointer-events-none opacity-0 translate-y-4 transition-all duration-500 ease-out"
+  >
+    <div class="pointer-events-auto relative flex items-center gap-3 rounded-2xl bg-[#160508]/95 backdrop-blur-md border border-gold/45 px-3.5 py-2.5 pr-8 shadow-[0_18px_42px_-8px_rgba(0,0,0,0.75)]">
+      <div class="relative shrink-0">
+        <img
+          src="assets/kachabali-cover-fr.jpg"
+          alt="Kachabali"
+          class="w-10 h-14 rounded-md object-cover border border-gold/55 shadow"
+        />
+        <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 text-obsidian text-[9px] font-extrabold flex items-center justify-center ring-2 ring-[#160508]">&#10003;</span>
+      </div>
+      <div class="min-w-0 text-left leading-snug">
+        <p class="text-xs text-ivory/95 truncate">
+          <strong id="spName" class="text-gold-light font-bold">K***</strong>
+          <span id="spLocation" class="text-ivory/90"></span>
+        </p>
+        <p class="text-[11px] font-semibold text-ivory/85 mt-0.5">vient d'acheter le Pack des 2 E-Books</p>
+        <p class="mt-1 flex items-center gap-1.5 text-[10px] text-gold-light/80 font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span>Achat vérifié &bull; <span id="spTime"></span></span>
+        </p>
+      </div>
+      <button
+        type="button"
+        id="spCloseBtn"
+        aria-label="Fermer la notification"
+        class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full text-ivory/50 hover:text-ivory hover:bg-white/10 text-xs flex items-center justify-center transition-colors"
+      >
+        &times;
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+      const toast = document.getElementById('socialProofToast');
+      const nameEl = document.getElementById('spName');
+      const locEl = document.getElementById('spLocation');
+      const timeEl = document.getElementById('spTime');
+      const closeBtn = document.getElementById('spCloseBtn');
+      if (!toast || !nameEl || !locEl || !timeEl) return;
+
+      const buyers = [{"name":"K***","loc":"de Côte d'Ivoire","ago":"il y a 5 min"},{"name":"M***","loc":"du Sénégal","ago":"il y a 2 min"},{"name":"A***","loc":"du Cameroun","ago":"il y a 8 min"},{"name":"I***","loc":"du Bénin","ago":"il y a 11 min"},{"name":"S***","loc":"du Togo","ago":"il y a 4 min"},{"name":"Y***","loc":"du Mali","ago":"il y a 14 min"},{"name":"O***","loc":"du Burkina Faso","ago":"il y a 6 min"},{"name":"J***","loc":"du Gabon","ago":"il y a 18 min"},{"name":"D***","loc":"du Congo","ago":"il y a 9 min"},{"name":"F***","loc":"de RD Congo","ago":"il y a 12 min"},{"name":"B***","loc":"du Niger","ago":"il y a 21 min"},{"name":"P***","loc":"de Guinée","ago":"il y a 7 min"}];
+      let index = 0;
+      let dismissed = false;
+      let hideTimer = null;
+
+      function isCheckoutOpen() {
+        const modal = document.getElementById('checkoutModal');
+        if (!modal) return false;
+        return !modal.classList.contains('hidden') && !modal.classList.contains('invisible');
+      }
+
+      function hideToast() {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }
+
+      function showNextToast() {
+        if (dismissed || isCheckoutOpen()) return;
+        const item = buyers[index % buyers.length];
+        index += 1;
+
+        nameEl.textContent = item.name;
+        locEl.textContent = ' ' + item.loc;
+        timeEl.textContent = item.ago;
+
+        toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(hideToast, 6500);
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          dismissed = true;
+          clearTimeout(hideTimer);
+          hideToast();
+        });
+      }
+
+      // Hide immediately if user opens checkout modal
+      document.querySelectorAll('[data-open-checkout]').forEach((btn) => {
+        btn.addEventListener('click', hideToast);
+      });
+
+      // Show first notification after 5s, then cycle a new buyer every 30s
+      setTimeout(() => {
+        showNextToast();
+        setInterval(showNextToast, 30000);
+      }, 5000);
+    })();
+  </script>
 </body>
 </html>
