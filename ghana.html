@@ -1642,7 +1642,7 @@
   <aside
     id="socialProofToast"
     aria-live="polite"
-    class="fixed left-3 right-3 sm:right-auto sm:left-5 bottom-[78px] lg:bottom-5 z-30 max-w-[330px] pointer-events-none opacity-0 translate-y-4 transition-all duration-500 ease-out"
+    class="fixed left-3 right-3 sm:right-auto sm:left-5 bottom-[122px] lg:bottom-5 z-30 max-w-[330px] pointer-events-none opacity-0 translate-y-4 transition-all duration-500 ease-out"
   >
     <div class="pointer-events-auto relative flex items-center gap-3 rounded-2xl bg-[#160508]/95 backdrop-blur-md border border-gold/45 px-3.5 py-2.5 pr-8 shadow-[0_18px_42px_-8px_rgba(0,0,0,0.75)]">
       <div class="relative shrink-0">
@@ -1701,7 +1701,21 @@
         toast.classList.remove('opacity-100', 'translate-y-0');
       }
 
+      function syncToastBottom() {
+        if (window.innerWidth < 1024) {
+          const stickyBar = document.querySelector('.lg\\:hidden.fixed.bottom-0');
+          if (stickyBar && stickyBar.offsetHeight > 0) {
+            toast.style.bottom = (stickyBar.offsetHeight + 12) + 'px';
+            return;
+          }
+        }
+        toast.style.bottom = '';
+      }
+
+      window.addEventListener('resize', syncToastBottom);
+
       function showNextToast() {
+        syncToastBottom();
         if (dismissed || isCheckoutOpen()) return;
         const item = buyers[index % buyers.length];
         index += 1;
