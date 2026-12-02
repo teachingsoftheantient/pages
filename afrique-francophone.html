@@ -1290,18 +1290,30 @@
         </button>
       </div>
 
-      <!-- Petit Compte à Rebours d'Urgence (Retour à 8 800 FCFA ≈ 20 000 NGN) -->
-      <div class="relative z-20 shrink-0 bg-obsidian text-ivory px-3 py-2 border-b border-gold/35 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] sm:text-xs text-center">
-        <span class="inline-flex items-center gap-1.5 text-ivory/90 font-medium">
+      <!-- Compte à Rebours 4 Tuiles (Même Design que la Bannière Noël) -->
+      <div class="relative z-20 shrink-0 bg-gradient-to-b from-[#0A0204] via-[#180409] to-[#0D0205] text-ivory px-3 py-2.5 border-b border-gold/40 flex flex-col items-center justify-center gap-1.5 text-center">
+        <p class="font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.15em] text-gold-light flex items-center justify-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse shrink-0"></span>
-          <span>Le prix repasse à <strong class="price-old text-gold-light">8 800 FCFA</strong> à la fin du chrono&nbsp;:</span>
-        </span>
-        <span
-          id="modalCountdown"
-          class="offer-countdown font-mono font-bold text-gold bg-crimson-deep border border-gold/45 px-2 py-0.5 rounded-full tracking-wider text-[11px] sm:text-xs"
-        >
-          23:59:59
-        </span>
+          <span>Le prix repasse à <strong class="price-old text-gold">8 800 FCFA</strong> dans</span>
+        </p>
+        <div id="modalCountdown" class="flex items-center justify-center gap-1.5 sm:gap-2">
+          <div class="w-[48px] sm:w-[54px] rounded-lg bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-1 px-1 shadow-[0_6px_14px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(247,217,130,0.2)]">
+            <span data-cd-days class="block font-sans tabular-nums text-base sm:text-lg font-extrabold leading-none text-foil-gold">00</span>
+            <span class="block mt-0.5 text-[7.5px] sm:text-[8px] font-semibold uppercase tracking-[0.16em] text-ivory/75">JOURS</span>
+          </div>
+          <div class="w-[48px] sm:w-[54px] rounded-lg bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-1 px-1 shadow-[0_6px_14px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(247,217,130,0.2)]">
+            <span data-cd-hrs class="block font-sans tabular-nums text-base sm:text-lg font-extrabold leading-none text-foil-gold">23</span>
+            <span class="block mt-0.5 text-[7.5px] sm:text-[8px] font-semibold uppercase tracking-[0.16em] text-ivory/75">HRS</span>
+          </div>
+          <div class="w-[48px] sm:w-[54px] rounded-lg bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-1 px-1 shadow-[0_6px_14px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(247,217,130,0.2)]">
+            <span data-cd-mins class="block font-sans tabular-nums text-base sm:text-lg font-extrabold leading-none text-foil-gold">59</span>
+            <span class="block mt-0.5 text-[7.5px] sm:text-[8px] font-semibold uppercase tracking-[0.16em] text-ivory/75">MIN</span>
+          </div>
+          <div class="w-[48px] sm:w-[54px] rounded-lg bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-1 px-1 shadow-[0_6px_14px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(247,217,130,0.2)]">
+            <span data-cd-secs class="block font-sans tabular-nums text-base sm:text-lg font-extrabold leading-none text-foil-gold">59</span>
+            <span class="block mt-0.5 text-[7.5px] sm:text-[8px] font-semibold uppercase tracking-[0.16em] text-ivory/75">SEC</span>
+          </div>
+        </div>
       </div>
 
       <!-- Zone Chariow Adaptative Mobile Sans Découpage -->
