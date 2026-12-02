@@ -365,6 +365,79 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* Sticky Shrinking Christmas Offer Countdown Banner */
+    #christmasBanner {
+      transition: padding 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    #christmasBanner .xmas-inner {
+      transition: gap 0.28s ease;
+    }
+    #christmasBanner .xmas-title {
+      transition: font-size 0.28s ease, letter-spacing 0.28s ease;
+    }
+    #christmasBanner .xmas-tile {
+      transition: width 0.28s ease, padding 0.28s ease, border-radius 0.28s ease;
+    }
+    #christmasBanner .xmas-num {
+      transition: font-size 0.28s ease;
+    }
+    #christmasBanner .xmas-unit {
+      transition: font-size 0.28s ease, margin-top 0.28s ease;
+    }
+    #christmasBanner.is-compact {
+      padding-top: 0.4rem;
+      padding-bottom: 0.4rem;
+      background: rgba(14, 3, 6, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    #christmasBanner.is-compact .xmas-inner {
+      gap: 0.35rem;
+    }
+    #christmasBanner.is-compact .xmas-title {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+    }
+    #christmasBanner.is-compact .xmas-tile {
+      width: 48px;
+      padding-top: 0.28rem;
+      padding-bottom: 0.28rem;
+      border-radius: 0.55rem;
+    }
+    #christmasBanner.is-compact .xmas-num {
+      font-size: 1rem;
+    }
+    #christmasBanner.is-compact .xmas-unit {
+      font-size: 7.5px;
+      margin-top: 2px;
+    }
+    @media (min-width: 640px) {
+      #christmasBanner.is-compact {
+        padding-top: 0.45rem;
+        padding-bottom: 0.45rem;
+      }
+      #christmasBanner.is-compact .xmas-inner {
+        flex-direction: row;
+        gap: 1rem;
+      }
+      #christmasBanner.is-compact .xmas-title {
+        font-size: 11px;
+        letter-spacing: 0.2em;
+      }
+      #christmasBanner.is-compact .xmas-tile {
+        width: 54px;
+        padding-top: 0.3rem;
+        padding-bottom: 0.3rem;
+      }
+      #christmasBanner.is-compact .xmas-num {
+        font-size: 1.125rem;
+      }
+      #christmasBanner.is-compact .xmas-unit {
+        font-size: 8px;
+      }
+    }
   </style>
 </head>
 
@@ -377,30 +450,30 @@
   <!-- =========================================================
        TOP URGENCY COUNTDOWN RIBBON (WITH FREE BONUS CALLOUT)
        ========================================================= -->
-  <div class="relative z-40 bg-gradient-to-b from-[#0A0204] via-[#1C040A] to-[#120306] border-b border-gold/40 px-4 py-3.5 sm:py-4 text-center shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
-    <div class="max-w-3xl mx-auto flex flex-col items-center justify-center gap-2.5">
-      <p class="font-display text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em] text-gold-light flex items-center justify-center gap-2">
+  <div id="christmasBanner" class="sticky top-0 z-40 bg-gradient-to-b from-[#0A0204] via-[#1C040A] to-[#120306] border-b border-gold/40 px-4 py-3.5 sm:py-4 text-center shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+    <div class="xmas-inner max-w-4xl mx-auto flex flex-col items-center justify-center gap-2.5">
+      <p class="xmas-title font-display text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em] text-gold-light flex items-center justify-center gap-2">
         <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse shrink-0"></span>
         <span>CHRISTMAS SPECIAL OFFER ENDS IN</span>
         <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse shrink-0"></span>
       </p>
 
       <div id="topCountdown" class="flex items-center justify-center gap-2 sm:gap-3" role="timer" aria-live="off">
-        <div class="w-[62px] sm:w-[74px] rounded-xl bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-2 sm:py-2.5 px-1 shadow-[0_8px_18px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(247,217,130,0.22)]">
-          <span data-cd-days class="block font-sans tabular-nums text-2xl sm:text-[1.75rem] font-extrabold leading-none text-foil-gold">00</span>
-          <span class="block mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory/75">DAYS</span>
+        <div class="xmas-tile w-[62px] sm:w-[74px] rounded-xl bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-2 sm:py-2.5 px-1 shadow-[0_8px_18px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(247,217,130,0.22)]">
+          <span data-cd-days class="xmas-num block font-sans tabular-nums text-2xl sm:text-[1.75rem] font-extrabold leading-none text-foil-gold">00</span>
+          <span class="xmas-unit block mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory/75">DAYS</span>
         </div>
-        <div class="w-[62px] sm:w-[74px] rounded-xl bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-2 sm:py-2.5 px-1 shadow-[0_8px_18px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(247,217,130,0.22)]">
-          <span data-cd-hrs class="block font-sans tabular-nums text-2xl sm:text-[1.75rem] font-extrabold leading-none text-foil-gold">23</span>
-          <span class="block mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory/75">HRS</span>
+        <div class="xmas-tile w-[62px] sm:w-[74px] rounded-xl bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-2 sm:py-2.5 px-1 shadow-[0_8px_18px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(247,217,130,0.22)]">
+          <span data-cd-hrs class="xmas-num block font-sans tabular-nums text-2xl sm:text-[1.75rem] font-extrabold leading-none text-foil-gold">23</span>
+          <span class="xmas-unit block mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory/75">HRS</span>
         </div>
-        <div class="w-[62px] sm:w-[74px] rounded-xl bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-2 sm:py-2.5 px-1 shadow-[0_8px_18px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(247,217,130,0.22)]">
-          <span data-cd-mins class="block font-sans tabular-nums text-2xl sm:text-[1.75rem] font-extrabold leading-none text-foil-gold">59</span>
-          <span class="block mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory/75">MIN</span>
+        <div class="xmas-tile w-[62px] sm:w-[74px] rounded-xl bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-2 sm:py-2.5 px-1 shadow-[0_8px_18px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(247,217,130,0.22)]">
+          <span data-cd-mins class="xmas-num block font-sans tabular-nums text-2xl sm:text-[1.75rem] font-extrabold leading-none text-foil-gold">59</span>
+          <span class="xmas-unit block mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory/75">MIN</span>
         </div>
-        <div class="w-[62px] sm:w-[74px] rounded-xl bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-2 sm:py-2.5 px-1 shadow-[0_8px_18px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(247,217,130,0.22)]">
-          <span data-cd-secs class="block font-sans tabular-nums text-2xl sm:text-[1.75rem] font-extrabold leading-none text-foil-gold">59</span>
-          <span class="block mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory/75">SEC</span>
+        <div class="xmas-tile w-[62px] sm:w-[74px] rounded-xl bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-2 sm:py-2.5 px-1 shadow-[0_8px_18px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(247,217,130,0.22)]">
+          <span data-cd-secs class="xmas-num block font-sans tabular-nums text-2xl sm:text-[1.75rem] font-extrabold leading-none text-foil-gold">59</span>
+          <span class="xmas-unit block mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory/75">SEC</span>
         </div>
       </div>
     </div>
@@ -1858,6 +1931,24 @@
           }
           updateCountdown();
           setInterval(updateCountdown, 1000);
+        }
+
+        // Sticky shrinking Christmas banner on scroll (with hysteresis)
+        const xmasBanner = document.getElementById('christmasBanner');
+        if (xmasBanner) {
+          let bannerCompact = false;
+          function updateBannerSize() {
+            const y = window.scrollY || window.pageYOffset || 0;
+            if (!bannerCompact && y > 90) {
+              bannerCompact = true;
+              xmasBanner.classList.add('is-compact');
+            } else if (bannerCompact && y < 30) {
+              bannerCompact = false;
+              xmasBanner.classList.remove('is-compact');
+            }
+          }
+          window.addEventListener('scroll', updateBannerSize, { passive: true });
+          updateBannerSize();
         }
 
         // -------------------------------------------------------
