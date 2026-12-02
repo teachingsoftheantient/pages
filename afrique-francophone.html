@@ -348,6 +348,16 @@
       box-sizing: border-box !important;
     }
 
+    /* Empeche tout residu visuel de l'iframe Chariow lorsque la modale est fermee */
+    #checkoutModal.invisible {
+      transform: translate3d(-200vw, 0, 0);
+      clip-path: inset(100%);
+    }
+    #checkoutModal.invisible #chariow-widget iframe {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
     /* Sticky Shrinking Christmas Offer Countdown Banner */
     #christmasBanner {
       transition: padding 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
@@ -1062,7 +1072,9 @@
               <div class="flex items-center gap-0.5" aria-label="5 / 5">
                 <svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
               </div>
-              <span class="text-[11px] font-medium text-ink-muted/75">Il y a 3 jours</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
+                <span aria-hidden="true">&#10003;</span> Achat vérifié
+              </span>
             </div>
             <h3 class="font-serif text-lg font-bold text-ink leading-snug mb-2.5">
               &laquo;&nbsp;À la 4e nuit du plan, mon épouse m&rsquo;a demandé en souriant où j&rsquo;avais appris ça.&nbsp;&raquo;
@@ -1071,19 +1083,14 @@
               Honnêtement j&rsquo;ai failli fermer la page en pensant que c&rsquo;était encore du blabla internet. Mais dès le Diagnostic des 5 Erreurs, j&rsquo;ai compris exactement ce que je faisais trop vite depuis 8 ans de mariage. Le ton est très respectueux, aucune vulgarité, et chaque étape est expliquée simplement. En quatre nuits, toute l&rsquo;atmosphère entre nous a changé.
             </p>
           </div>
-          <div class="pt-4 border-t border-gold-deep/15 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-sm flex items-center justify-center shrink-0 border">
-                K.M.
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-ink truncate">K. M. &bull; Marié depuis 8 ans</p>
-                <p class="text-[11px] text-ink-muted truncate">Abidjan, Côte d&rsquo;Ivoire</p>
-              </div>
+          <div class="pt-4 border-t border-gold-deep/15 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-xs tracking-wider flex items-center justify-center shrink-0 border">
+              KM
             </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
-              <span aria-hidden="true">&#10003;</span> Achat vérifié
-            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ink leading-snug">K. M. &bull; Marié depuis 8 ans</p>
+              <p class="text-[11px] text-ink-muted leading-snug mt-0.5">Abidjan, Côte d&rsquo;Ivoire &bull; Il y a 3 jours</p>
+            </div>
           </div>
         </article>
 
@@ -1093,7 +1100,9 @@
               <div class="flex items-center gap-0.5" aria-label="5 / 5">
                 <svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
               </div>
-              <span class="text-[11px] font-medium text-ink-muted/75">Il y a 5 jours</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
+                <span aria-hidden="true">&#10003;</span> Achat vérifié
+              </span>
             </div>
             <h3 class="font-serif text-lg font-bold text-ink leading-snug mb-2.5">
               &laquo;&nbsp;Le Chapitre à Partager m&rsquo;a permis d&rsquo;en parler à mon mari sans aucune gêne.&nbsp;&raquo;
@@ -1102,19 +1111,14 @@
               Dans notre culture, une femme a souvent de la pudeur à exprimer ce dont elle a besoin pour s&rsquo;épanouir pleinement avec son mari. J&rsquo;ai commandé le guide discrètement et nous avons lu le Chapitre à Partager ensemble un dimanche soir. Mon mari a adoré l&rsquo;approche digne et ancestrale des Grands Lacs. Aujourd&rsquo;hui il prend enfin son temps et tout est plus doux.
             </p>
           </div>
-          <div class="pt-4 border-t border-gold-deep/15 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-emerald-900 text-emerald-100 border-emerald-400/40 font-serif font-bold text-sm flex items-center justify-center shrink-0 border">
-                A.D.
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-ink truncate">A. D. &bull; Épouse, 34 ans</p>
-                <p class="text-[11px] text-ink-muted truncate">Dakar, Sénégal</p>
-              </div>
+          <div class="pt-4 border-t border-gold-deep/15 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-900 text-emerald-100 border-emerald-400/40 font-serif font-bold text-xs tracking-wider flex items-center justify-center shrink-0 border">
+              AD
             </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
-              <span aria-hidden="true">&#10003;</span> Achat vérifié
-            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ink leading-snug">A. D. &bull; Épouse, 34 ans</p>
+              <p class="text-[11px] text-ink-muted leading-snug mt-0.5">Dakar, Sénégal &bull; Il y a 5 jours</p>
+            </div>
           </div>
         </article>
 
@@ -1124,7 +1128,9 @@
               <div class="flex items-center gap-0.5" aria-label="5 / 5">
                 <svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
               </div>
-              <span class="text-[11px] font-medium text-ink-muted/75">Il y a 1 semaine</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
+                <span aria-hidden="true">&#10003;</span> Achat vérifié
+              </span>
             </div>
             <h3 class="font-serif text-lg font-bold text-ink leading-snug mb-2.5">
               &laquo;&nbsp;Fini l&rsquo;improvisation et la pression&nbsp;: on sait exactement lire les signaux.&nbsp;&raquo;
@@ -1133,19 +1139,14 @@
               Avant, je pensais que tout reposait sur la force ou la durée. Ce guide m&rsquo;a fait réaliser à quel point la précision, la cadence et l&rsquo;écoute comptent beaucoup plus. La Checklist Express avant la nuit et les 4 Piliers sont d&rsquo;une clarté remarquable. Aucune pilule, aucun produit risqué, juste un vrai savoir-faire.
             </p>
           </div>
-          <div class="pt-4 border-t border-gold-deep/15 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-sm flex items-center justify-center shrink-0 border">
-                C.N.
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-ink truncate">C. N. &bull; Ingénieur, 41 ans</p>
-                <p class="text-[11px] text-ink-muted truncate">Douala, Cameroun</p>
-              </div>
+          <div class="pt-4 border-t border-gold-deep/15 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-xs tracking-wider flex items-center justify-center shrink-0 border">
+              CN
             </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
-              <span aria-hidden="true">&#10003;</span> Achat vérifié
-            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ink leading-snug">C. N. &bull; Ingénieur, 41 ans</p>
+              <p class="text-[11px] text-ink-muted leading-snug mt-0.5">Douala, Cameroun &bull; Il y a 1 semaine</p>
+            </div>
           </div>
         </article>
 
@@ -1155,7 +1156,9 @@
               <div class="flex items-center gap-0.5" aria-label="4 / 5">
                 <svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-gold-deep/25 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
               </div>
-              <span class="text-[11px] font-medium text-ink-muted/75">Il y a 10 jours</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
+                <span aria-hidden="true">&#10003;</span> Achat vérifié
+              </span>
             </div>
             <h3 class="font-serif text-lg font-bold text-ink leading-snug mb-2.5">
               &laquo;&nbsp;Ce n&rsquo;est pas magique en 30 secondes&nbsp;: il faut vraiment suivre le Plan 7 Nuits.&nbsp;&raquo;
@@ -1164,19 +1167,14 @@
               Je mets 4 étoiles uniquement parce qu&rsquo;il faut accepter de ralentir les deux premiers soirs pour casser ses vieux réflexes. Si vous sautez les étapes, vous ratez le meilleur. Mais en appliquant calmement les nuits 1 à 7, la réponse de mon épouse m&rsquo;a totalement bluffé. Mon seul regret est de ne pas avoir lu Kachabali il y a cinq ans.
             </p>
           </div>
-          <div class="pt-4 border-t border-gold-deep/15 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-sm flex items-center justify-center shrink-0 border">
-                H.A.
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-ink truncate">H. A. &bull; Marié depuis 11 ans</p>
-                <p class="text-[11px] text-ink-muted truncate">Cotonou, Bénin</p>
-              </div>
+          <div class="pt-4 border-t border-gold-deep/15 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-xs tracking-wider flex items-center justify-center shrink-0 border">
+              HA
             </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
-              <span aria-hidden="true">&#10003;</span> Achat vérifié
-            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ink leading-snug">H. A. &bull; Marié depuis 11 ans</p>
+              <p class="text-[11px] text-ink-muted leading-snug mt-0.5">Cotonou, Bénin &bull; Il y a 10 jours</p>
+            </div>
           </div>
         </article>
 
@@ -1186,7 +1184,9 @@
               <div class="flex items-center gap-0.5" aria-label="5 / 5">
                 <svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
               </div>
-              <span class="text-[11px] font-medium text-ink-muted/75">Il y a 2 semaines</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
+                <span aria-hidden="true">&#10003;</span> Achat vérifié
+              </span>
             </div>
             <h3 class="font-serif text-lg font-bold text-ink leading-snug mb-2.5">
               &laquo;&nbsp;Ultra discret sur le téléphone et écrit avec une vraie élégance.&nbsp;&raquo;
@@ -1195,19 +1195,14 @@
               Je craignais un texte mal écrit ou vulgaire, et c&rsquo;est tout l&rsquo;inverse&nbsp;: c&rsquo;est posé, respectueux de l&rsquo;épouse, structuré comme un manuel sérieux. La Variante Manuelle m&rsquo;a beaucoup aidé à installer une confiance immédiate avant même d&rsquo;aller plus loin. Téléchargement immédiat après paiement Mobile Money.
             </p>
           </div>
-          <div class="pt-4 border-t border-gold-deep/15 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-emerald-900 text-emerald-100 border-emerald-400/40 font-serif font-bold text-sm flex items-center justify-center shrink-0 border">
-                S.O.
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-ink truncate">S. O. &bull; Cadre, 46 ans</p>
-                <p class="text-[11px] text-ink-muted truncate">Ouagadougou, Burkina Faso</p>
-              </div>
+          <div class="pt-4 border-t border-gold-deep/15 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-900 text-emerald-100 border-emerald-400/40 font-serif font-bold text-xs tracking-wider flex items-center justify-center shrink-0 border">
+              SO
             </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
-              <span aria-hidden="true">&#10003;</span> Achat vérifié
-            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ink leading-snug">S. O. &bull; Cadre, 46 ans</p>
+              <p class="text-[11px] text-ink-muted leading-snug mt-0.5">Ouagadougou, Burkina Faso &bull; Il y a 2 semaines</p>
+            </div>
           </div>
         </article>
 
@@ -1217,7 +1212,9 @@
               <div class="flex items-center gap-0.5" aria-label="5 / 5">
                 <svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
               </div>
-              <span class="text-[11px] font-medium text-ink-muted/75">Il y a 2 semaines</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
+                <span aria-hidden="true">&#10003;</span> Achat vérifié
+              </span>
             </div>
             <h3 class="font-serif text-lg font-bold text-ink leading-snug mb-2.5">
               &laquo;&nbsp;Nous vivions comme deux colocataires… notre complicité est revenue en une semaine.&nbsp;&raquo;
@@ -1226,19 +1223,14 @@
               Entre le travail et les enfants, nos nuits étaient devenues rapides et mécaniques. Suivre la progression du guide a ramené de la tendresse, du rire et une vraie présence entre nous deux. Ma femme est radieuse même le lendemain matin. Pour ce tarif en FCFA, c&rsquo;est le meilleur investissement qu&rsquo;un mari puisse faire.
             </p>
           </div>
-          <div class="pt-4 border-t border-gold-deep/15 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-sm flex items-center justify-center shrink-0 border">
-                E.&M.
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-ink truncate">E. &amp; M. &bull; Mariés depuis 6 ans</p>
-                <p class="text-[11px] text-ink-muted truncate">Lomé, Togo</p>
-              </div>
+          <div class="pt-4 border-t border-gold-deep/15 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-xs tracking-wider flex items-center justify-center shrink-0 border">
+              EM
             </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
-              <span aria-hidden="true">&#10003;</span> Achat vérifié
-            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ink leading-snug">E. &amp; M. &bull; Mariés depuis 6 ans</p>
+              <p class="text-[11px] text-ink-muted leading-snug mt-0.5">Lomé, Togo &bull; Il y a 2 semaines</p>
+            </div>
           </div>
         </article>
       </div>

@@ -393,6 +393,16 @@
       box-sizing: border-box !important;
     }
 
+    /* Empeche tout residu visuel de l'iframe Chariow lorsque la modale est fermee */
+    #checkoutModal.invisible {
+      transform: translate3d(-200vw, 0, 0);
+      clip-path: inset(100%);
+    }
+    #checkoutModal.invisible #chariow-widget iframe {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
     /* Sticky Shrinking Christmas Offer Countdown Banner */
     #christmasBanner {
       transition: padding 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
@@ -1267,7 +1277,9 @@
               <div class="flex items-center gap-0.5" aria-label="5 / 5">
                 <svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
               </div>
-              <span class="text-[11px] font-medium text-ink-muted/75">Il y a 3 jours</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
+                <span aria-hidden="true">&#10003;</span> Pack 2 Livres
+              </span>
             </div>
             <h3 class="font-serif text-lg font-bold text-ink leading-snug mb-2.5">
               &laquo;&nbsp;À la 4e nuit du plan, mon épouse m&rsquo;a demandé en souriant où j&rsquo;avais appris ça.&nbsp;&raquo;
@@ -1276,19 +1288,14 @@
               Honnêtement j&rsquo;ai failli fermer la page en pensant que c&rsquo;était encore du blabla internet. Mais dès le Diagnostic des 5 Erreurs, j&rsquo;ai compris exactement ce que je faisais trop vite depuis 8 ans de mariage. Le ton est très respectueux, aucune vulgarité, et les illustrations rendent tout évident. Le deuxième livre sur les boissons naturelles a aussi remplacé mes cafés du matin par le Bissap infusé 16 minutes&nbsp;: je rentre du travail avec une vraie énergie.
             </p>
           </div>
-          <div class="pt-4 border-t border-gold-deep/15 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-sm flex items-center justify-center shrink-0 border">
-                K.M.
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-ink truncate">K. M. &bull; Marié depuis 8 ans</p>
-                <p class="text-[11px] text-ink-muted truncate">Abidjan, Côte d&rsquo;Ivoire</p>
-              </div>
+          <div class="pt-4 border-t border-gold-deep/15 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-xs tracking-wider flex items-center justify-center shrink-0 border">
+              KM
             </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
-              <span aria-hidden="true">&#10003;</span> Pack 2 Livres
-            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ink leading-snug">K. M. &bull; Marié depuis 8 ans</p>
+              <p class="text-[11px] text-ink-muted leading-snug mt-0.5">Abidjan, Côte d&rsquo;Ivoire &bull; Il y a 3 jours</p>
+            </div>
           </div>
         </article>
 
@@ -1298,7 +1305,9 @@
               <div class="flex items-center gap-0.5" aria-label="5 / 5">
                 <svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
               </div>
-              <span class="text-[11px] font-medium text-ink-muted/75">Il y a 5 jours</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
+                <span aria-hidden="true">&#10003;</span> Pack 2 Livres
+              </span>
             </div>
             <h3 class="font-serif text-lg font-bold text-ink leading-snug mb-2.5">
               &laquo;&nbsp;C&rsquo;est moi l&rsquo;épouse qui ai commandé le pack, et nous avons lu le Chapitre à Partager ensemble.&nbsp;&raquo;
@@ -1307,19 +1316,14 @@
               Dans notre culture, une femme a souvent de la pudeur à expliquer à son mari ce dont elle a besoin pour être pleinement à l&rsquo;aise. Le Chapitre à Partager de Kachabali a ouvert la discussion entre nous sans aucune gêne. Et côté santé, j&rsquo;adore Secrets Cachés Naturels&nbsp;: la boisson soja-dattes et l&rsquo;élixir gingembre-cannelle de Ceylan m&rsquo;ont énormément soulagée pendant mes cycles. Deux livres précieux à garder toute la vie.
             </p>
           </div>
-          <div class="pt-4 border-t border-gold-deep/15 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-emerald-900 text-emerald-100 border-emerald-400/40 font-serif font-bold text-sm flex items-center justify-center shrink-0 border">
-                A.D.
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-ink truncate">A. D. &bull; Épouse, 34 ans</p>
-                <p class="text-[11px] text-ink-muted truncate">Dakar, Sénégal</p>
-              </div>
+          <div class="pt-4 border-t border-gold-deep/15 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-900 text-emerald-100 border-emerald-400/40 font-serif font-bold text-xs tracking-wider flex items-center justify-center shrink-0 border">
+              AD
             </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
-              <span aria-hidden="true">&#10003;</span> Pack 2 Livres
-            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ink leading-snug">A. D. &bull; Épouse, 34 ans</p>
+              <p class="text-[11px] text-ink-muted leading-snug mt-0.5">Dakar, Sénégal &bull; Il y a 5 jours</p>
+            </div>
           </div>
         </article>
 
@@ -1329,7 +1333,9 @@
               <div class="flex items-center gap-0.5" aria-label="5 / 5">
                 <svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
               </div>
-              <span class="text-[11px] font-medium text-ink-muted/75">Il y a 1 semaine</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
+                <span aria-hidden="true">&#10003;</span> Pack 2 Livres
+              </span>
             </div>
             <h3 class="font-serif text-lg font-bold text-ink leading-snug mb-2.5">
               &laquo;&nbsp;La Liste Noire du livre bonus m&rsquo;a ouvert les yeux sur les bouteilles vendues au quartier.&nbsp;&raquo;
@@ -1338,19 +1344,14 @@
               Avant, je payais cher des décoctions sans étiquette qui me donnaient des palpitations et mal à la tête le lendemain. En lisant Secrets Cachés Naturels, j&rsquo;ai tout jeté. Avec la pastèque (en gardant bien la partie blanche&nbsp;!) et le Kunun Aya au souchet, dattes et gingembre, mon corps répond naturellement et calmement. Combiné à la cadence douce de Kachabali, l&rsquo;ambiance dans notre chambre n&rsquo;a plus rien à voir.
             </p>
           </div>
-          <div class="pt-4 border-t border-gold-deep/15 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-sm flex items-center justify-center shrink-0 border">
-                C.N.
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-ink truncate">C. N. &bull; Ingénieur, 41 ans</p>
-                <p class="text-[11px] text-ink-muted truncate">Douala, Cameroun</p>
-              </div>
+          <div class="pt-4 border-t border-gold-deep/15 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-xs tracking-wider flex items-center justify-center shrink-0 border">
+              CN
             </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
-              <span aria-hidden="true">&#10003;</span> Pack 2 Livres
-            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ink leading-snug">C. N. &bull; Ingénieur, 41 ans</p>
+              <p class="text-[11px] text-ink-muted leading-snug mt-0.5">Douala, Cameroun &bull; Il y a 1 semaine</p>
+            </div>
           </div>
         </article>
 
@@ -1360,7 +1361,9 @@
               <div class="flex items-center gap-0.5" aria-label="4 / 5">
                 <svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-gold-deep/25 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
               </div>
-              <span class="text-[11px] font-medium text-ink-muted/75">Il y a 10 jours</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
+                <span aria-hidden="true">&#10003;</span> Pack 2 Livres
+              </span>
             </div>
             <h3 class="font-serif text-lg font-bold text-ink leading-snug mb-2.5">
               &laquo;&nbsp;Ce n&rsquo;est pas de la magie instantanée&nbsp;: il faut suivre les étapes, et là le résultat bluffe.&nbsp;&raquo;
@@ -1369,19 +1372,14 @@
               Je mets 4 étoiles uniquement parce qu&rsquo;il faut un minimum de patience les deux premiers soirs pour perdre l&rsquo;habitude de se précipiter, et les préparations du livre santé demandent 10 à 15 minutes en cuisine. Mais une fois qu&rsquo;on respecte vraiment le Plan sur 7 Nuits et les recettes illustrées, la différence est incroyable. Mon seul vrai regret est de ne pas avoir trouvé ce pack il y a cinq ans.
             </p>
           </div>
-          <div class="pt-4 border-t border-gold-deep/15 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-sm flex items-center justify-center shrink-0 border">
-                H.A.
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-ink truncate">H. A. &bull; Marié depuis 11 ans</p>
-                <p class="text-[11px] text-ink-muted truncate">Cotonou, Bénin</p>
-              </div>
+          <div class="pt-4 border-t border-gold-deep/15 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-xs tracking-wider flex items-center justify-center shrink-0 border">
+              HA
             </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
-              <span aria-hidden="true">&#10003;</span> Pack 2 Livres
-            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ink leading-snug">H. A. &bull; Marié depuis 11 ans</p>
+              <p class="text-[11px] text-ink-muted leading-snug mt-0.5">Cotonou, Bénin &bull; Il y a 10 jours</p>
+            </div>
           </div>
         </article>
 
@@ -1391,7 +1389,9 @@
               <div class="flex items-center gap-0.5" aria-label="5 / 5">
                 <svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
               </div>
-              <span class="text-[11px] font-medium text-ink-muted/75">Il y a 2 semaines</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
+                <span aria-hidden="true">&#10003;</span> Pack 2 Livres
+              </span>
             </div>
             <h3 class="font-serif text-lg font-bold text-ink leading-snug mb-2.5">
               &laquo;&nbsp;Très bien illustré, zéro lourdeur, et des ingrédients qu&rsquo;on trouve au marché à 500 FCFA.&nbsp;&raquo;
@@ -1400,19 +1400,14 @@
               Ce qui m&rsquo;a le plus rassuré dans Secrets Cachés Naturels, ce sont les photos couleur &laquo;&nbsp;À quoi cela doit ressembler&nbsp;&raquo; et les références scientifiques. Rien d&rsquo;introuvable&nbsp;: gombo, moringa, graines de courge grillées, ail reposé 10 minutes. Ma tension de fatigue le soir a disparu et ma femme dit que je suis beaucoup plus présent et attentif. Le téléchargement sur téléphone a pris moins de deux minutes.
             </p>
           </div>
-          <div class="pt-4 border-t border-gold-deep/15 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-emerald-900 text-emerald-100 border-emerald-400/40 font-serif font-bold text-sm flex items-center justify-center shrink-0 border">
-                S.O.
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-ink truncate">S. O. &bull; Commerçant, 46 ans</p>
-                <p class="text-[11px] text-ink-muted truncate">Ouagadougou, Burkina Faso</p>
-              </div>
+          <div class="pt-4 border-t border-gold-deep/15 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-emerald-900 text-emerald-100 border-emerald-400/40 font-serif font-bold text-xs tracking-wider flex items-center justify-center shrink-0 border">
+              SO
             </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
-              <span aria-hidden="true">&#10003;</span> Pack 2 Livres
-            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ink leading-snug">S. O. &bull; Commerçant, 46 ans</p>
+              <p class="text-[11px] text-ink-muted leading-snug mt-0.5">Ouagadougou, Burkina Faso &bull; Il y a 2 semaines</p>
+            </div>
           </div>
         </article>
 
@@ -1422,7 +1417,9 @@
               <div class="flex items-center gap-0.5" aria-label="5 / 5">
                 <svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg><svg class="w-4 h-4 text-[#D99B26] shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
               </div>
-              <span class="text-[11px] font-medium text-ink-muted/75">Il y a 2 semaines</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
+                <span aria-hidden="true">&#10003;</span> Pack 2 Livres
+              </span>
             </div>
             <h3 class="font-serif text-lg font-bold text-ink leading-snug mb-2.5">
               &laquo;&nbsp;Nous avions l&rsquo;impression de vivre comme deux colocataires… tout est revenu naturellement.&nbsp;&raquo;
@@ -1431,19 +1428,14 @@
               Avec les enfants et la pression du boulot, nos nuits étaient devenues rapides et routinières. La Variante Manuelle et la lecture des signaux expliquées dans Kachabali m&rsquo;ont appris la tendresse et le contrôle sans stress. Aujourd&rsquo;hui on prépare notre Kunun Aya frais ensemble le week-end et on retrouve une vraie complicité de jeunes mariés. Pour ce prix en FCFA, c&rsquo;est presque donné.
             </p>
           </div>
-          <div class="pt-4 border-t border-gold-deep/15 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-sm flex items-center justify-center shrink-0 border">
-                E.&M.
-              </div>
-              <div class="min-w-0">
-                <p class="text-sm font-bold text-ink truncate">E. &amp; M. &bull; Mariés depuis 6 ans</p>
-                <p class="text-[11px] text-ink-muted truncate">Lomé, Togo</p>
-              </div>
+          <div class="pt-4 border-t border-gold-deep/15 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-crimson-deep text-gold-light border-gold/40 font-serif font-bold text-xs tracking-wider flex items-center justify-center shrink-0 border">
+              EM
             </div>
-            <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap shrink-0">
-              <span aria-hidden="true">&#10003;</span> Pack 2 Livres
-            </span>
+            <div class="min-w-0">
+              <p class="text-sm font-bold text-ink leading-snug">E. &amp; M. &bull; Mariés depuis 6 ans</p>
+              <p class="text-[11px] text-ink-muted leading-snug mt-0.5">Lomé, Togo &bull; Il y a 2 semaines</p>
+            </div>
           </div>
         </article>
       </div>
