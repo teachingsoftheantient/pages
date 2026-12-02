@@ -359,20 +359,32 @@
   <!-- =========================================================
        BANDEAU D'URGENCE 24 HEURES
        ========================================================= -->
-  <div class="bg-obsidian border-b border-gold/30 text-ivory py-2.5 px-4 text-center sticky top-0 z-40 backdrop-blur-md bg-obsidian/95">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs sm:text-sm font-medium">
-      <span class="inline-flex items-center gap-1.5 text-gold-light font-semibold uppercase tracking-wider text-[11px] sm:text-xs">
-        <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
-        Offre de Lancement Privée 24H
-      </span>
-      <span class="hidden sm:inline text-ivory/40">|</span>
-      <span class="text-ivory/85">Le prix repasse à <strong class="price-old text-gold-light">8 800 FCFA</strong> dans&nbsp;:</span>
-      <span
-        id="topCountdown"
-        class="offer-countdown font-mono font-bold text-gold bg-crimson-deep/90 border border-gold/40 px-2.5 py-0.5 rounded-full tracking-wider text-xs sm:text-sm"
-      >
-        23:59:59
-      </span>
+  <div class="relative z-40 bg-gradient-to-b from-[#0A0204] via-[#1C040A] to-[#120306] border-b border-gold/40 px-4 py-3.5 sm:py-4 text-center shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+    <div class="max-w-3xl mx-auto flex flex-col items-center justify-center gap-2.5">
+      <p class="font-display text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-gold-light flex items-center justify-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse shrink-0"></span>
+        <span>OFFRE SPÉCIALE DE NOËL SE TERMINE DANS</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse shrink-0"></span>
+      </p>
+
+      <div id="topCountdown" class="flex items-center justify-center gap-2 sm:gap-3" role="timer" aria-live="off">
+        <div class="w-[62px] sm:w-[74px] rounded-xl bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-2 sm:py-2.5 px-1 shadow-[0_8px_18px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(247,217,130,0.22)]">
+          <span data-cd-days class="block font-sans tabular-nums text-2xl sm:text-[1.75rem] font-extrabold leading-none text-foil-gold">00</span>
+          <span class="block mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory/75">JOURS</span>
+        </div>
+        <div class="w-[62px] sm:w-[74px] rounded-xl bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-2 sm:py-2.5 px-1 shadow-[0_8px_18px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(247,217,130,0.22)]">
+          <span data-cd-hrs class="block font-sans tabular-nums text-2xl sm:text-[1.75rem] font-extrabold leading-none text-foil-gold">23</span>
+          <span class="block mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory/75">HRS</span>
+        </div>
+        <div class="w-[62px] sm:w-[74px] rounded-xl bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-2 sm:py-2.5 px-1 shadow-[0_8px_18px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(247,217,130,0.22)]">
+          <span data-cd-mins class="block font-sans tabular-nums text-2xl sm:text-[1.75rem] font-extrabold leading-none text-foil-gold">59</span>
+          <span class="block mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory/75">MIN</span>
+        </div>
+        <div class="w-[62px] sm:w-[74px] rounded-xl bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-2 sm:py-2.5 px-1 shadow-[0_8px_18px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(247,217,130,0.22)]">
+          <span data-cd-secs class="block font-sans tabular-nums text-2xl sm:text-[1.75rem] font-extrabold leading-none text-foil-gold">59</span>
+          <span class="block mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-ivory/75">SEC</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1505,34 +1517,35 @@
         }
 
         // -------------------------------------------------------
-        // Compte à Rebours 24 Heures (Bandeau + Modale Chariow)
+        // Live 24-Hour Christmas Offer Countdown (Tiles + Modal)
         // -------------------------------------------------------
-        const countdownEls = document.querySelectorAll('.offer-countdown');
-        if (countdownEls.length > 0) {
+        const cdDaysEls = document.querySelectorAll('[data-cd-days]');
+        const cdHrsEls = document.querySelectorAll('[data-cd-hrs]');
+        const cdMinsEls = document.querySelectorAll('[data-cd-mins]');
+        const cdSecsEls = document.querySelectorAll('[data-cd-secs]');
+        const inlineCountdownEls = document.querySelectorAll('.offer-countdown');
+        if (cdDaysEls.length > 0 || inlineCountdownEls.length > 0) {
           let deadline = 0;
-          try {
-            deadline = parseInt(localStorage.getItem(MARKET_CONFIG.storageKey) || '0', 10);
-          } catch (_) {}
-
+          try { deadline = parseInt(localStorage.getItem(MARKET_CONFIG.storageKey) || '0', 10); } catch (_) {}
           const now = Date.now();
           if (!deadline || deadline <= now) {
             deadline = now + 24 * 60 * 60 * 1000;
-            try {
-              localStorage.setItem(MARKET_CONFIG.storageKey, String(deadline));
-            } catch (_) {}
+            try { localStorage.setItem(MARKET_CONFIG.storageKey, String(deadline)); } catch (_) {}
           }
 
           function updateCountdown() {
             const diff = Math.max(0, deadline - Date.now());
-            const hrs = String(Math.floor(diff / 3600000)).padStart(2, '0');
+            const days = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            const hrs = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
             const mins = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
             const secs = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
-            const formatted = `${hrs}:${mins}:${secs}`;
-            countdownEls.forEach((el) => {
-              el.textContent = formatted;
-            });
+            cdDaysEls.forEach((el) => (el.textContent = days));
+            cdHrsEls.forEach((el) => (el.textContent = hrs));
+            cdMinsEls.forEach((el) => (el.textContent = mins));
+            cdSecsEls.forEach((el) => (el.textContent = secs));
+            const formatted = ${hrs}::;
+            inlineCountdownEls.forEach((el) => (el.textContent = formatted));
           }
-
           updateCountdown();
           setInterval(updateCountdown, 1000);
         }
