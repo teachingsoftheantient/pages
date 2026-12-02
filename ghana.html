@@ -1529,7 +1529,7 @@
             cdHrsEls.forEach((el) => (el.textContent = hrs));
             cdMinsEls.forEach((el) => (el.textContent = mins));
             cdSecsEls.forEach((el) => (el.textContent = secs));
-            const formatted = ${hrs}::;
+            const formatted = hrs + ':' + mins + ':' + secs;
             inlineCountdownEls.forEach((el) => (el.textContent = formatted));
           }
           updateCountdown();
