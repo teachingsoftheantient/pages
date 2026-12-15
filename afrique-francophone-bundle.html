@@ -476,7 +476,7 @@
       }
     }
   </style>
-<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+</head>
 
 <body class="antialiased selection:bg-crimson selection:text-gold-light pb-20 lg:pb-0">
   <!-- Meta Pixel noscript fallback -->
@@ -1878,21 +1878,25 @@
   </div>
 
   <!-- =========================================================
-       MODALE DE PAIEMENT CHARIOW (PLEIN ÉCRAN MOBILE 100dvh + COMPTE À REBOURS)
+       MODALE 2 ÉTAPES (ÉTAPE 1 : UPSELL VOLUME 2 -> ÉTAPE 2 : CHARIOW)
        ========================================================= -->
   <div
     id="checkoutModal"
-    class="opacity-0 invisible pointer-events-none transition-opacity duration-200 fixed inset-0 z-50 bg-obsidian/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+    class="opacity-0 invisible pointer-events-none transition-opacity duration-200 fixed inset-0 z-50 bg-obsidian/90 flex items-end sm:items-center justify-center p-0 sm:p-4"
     role="dialog"
     aria-modal="true"
     aria-labelledby="modalTitle"
   >
-    <div class="chariow-modal-sheet relative w-full sm:max-w-lg rounded-none sm:rounded-3xl bg-white border-0 sm:border-2 sm:border-gold/60 shadow-2xl overflow-hidden flex flex-col">
+    <div class="chariow-modal-sheet relative w-full sm:max-w-xl rounded-none sm:rounded-3xl bg-ivory border-0 sm:border-2 sm:border-gold/60 shadow-2xl overflow-hidden flex flex-col">
       <!-- En-tête Compact -->
-      <div class="relative z-20 shrink-0 bg-crimson-deep text-ivory px-4 py-3 sm:px-6 sm:py-4 flex items-center justify-between border-b border-gold/30">
+      <div class="relative z-20 shrink-0 bg-crimson-deep text-ivory px-4 py-3 sm:px-6 sm:py-3.5 flex items-center justify-between border-b border-gold/30">
         <div class="min-w-0 pr-2">
-          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-gold-light font-bold truncate">Pack 2 Livres Illustrés &bull; 100&nbsp;% Discret</p>
-          <h3 id="modalTitle" class="font-serif text-base sm:text-xl font-bold text-ivory truncate">Kachabali + Secrets Cachés Naturels</h3>
+          <p id="modalStepEyebrow" class="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-gold-light font-bold truncate">
+            &Eacute;tape 1 sur 2 &bull; Offre Unique de Mise &agrave; Niveau
+          </p>
+          <h3 id="modalTitle" class="font-serif text-base sm:text-xl font-bold text-ivory truncate">
+            Secrets Cach&eacute;s &mdash; Offre Volume&nbsp;2
+          </h3>
         </div>
         <button
           type="button"
@@ -1904,64 +1908,261 @@
         </button>
       </div>
 
-      <!-- Compte à Rebours 4 Tuiles (Même Design que la Bannière Noël) -->
-      <div class="relative z-20 shrink-0 bg-gradient-to-b from-[#0A0204] via-[#180409] to-[#0D0205] text-ivory px-3 py-2.5 border-b border-gold/40 flex flex-col items-center justify-center gap-1.5 text-center">
-        <p class="font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.15em] text-gold-light flex items-center justify-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse shrink-0"></span>
-          <span>Le prix repasse à <strong class="price-old text-gold">8 800 FCFA</strong> dans</span>
+      <!-- Compte à Rebours 4 Tuiles -->
+      <div class="relative z-20 shrink-0 bg-gradient-to-b from-[#0A0204] via-[#180409] to-[#0D0205] text-ivory px-3 py-2 border-b border-gold/40 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-center">
+        <p class="font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.15em] text-gold-light">
+          L&rsquo;Offre Sp&eacute;ciale Expire Dans
         </p>
-        <div id="modalCountdown" class="flex items-center justify-center gap-1.5 sm:gap-2">
-          <div class="w-[48px] sm:w-[54px] rounded-lg bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-1 px-1 shadow-[0_6px_14px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(247,217,130,0.2)]">
-            <span data-cd-days class="block font-sans tabular-nums text-base sm:text-lg font-extrabold leading-none text-foil-gold">00</span>
-            <span class="block mt-0.5 text-[7.5px] sm:text-[8px] font-semibold uppercase tracking-[0.16em] text-ivory/75">JOURS</span>
+        <div id="modalCountdown" class="flex items-center justify-center gap-1.5">
+          <div class="w-[44px] sm:w-[48px] rounded-lg bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-1 px-1">
+            <span data-cd-days class="block font-sans tabular-nums text-sm sm:text-base font-extrabold leading-none text-foil-gold">00</span>
+            <span class="block mt-0.5 text-[7px] font-semibold uppercase tracking-[0.14em] text-ivory/75">JOURS</span>
           </div>
-          <div class="w-[48px] sm:w-[54px] rounded-lg bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-1 px-1 shadow-[0_6px_14px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(247,217,130,0.2)]">
-            <span data-cd-hrs class="block font-sans tabular-nums text-base sm:text-lg font-extrabold leading-none text-foil-gold">23</span>
-            <span class="block mt-0.5 text-[7.5px] sm:text-[8px] font-semibold uppercase tracking-[0.16em] text-ivory/75">HRS</span>
+          <div class="w-[44px] sm:w-[48px] rounded-lg bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-1 px-1">
+            <span data-cd-hrs class="block font-sans tabular-nums text-sm sm:text-base font-extrabold leading-none text-foil-gold">23</span>
+            <span class="block mt-0.5 text-[7px] font-semibold uppercase tracking-[0.14em] text-ivory/75">HRS</span>
           </div>
-          <div class="w-[48px] sm:w-[54px] rounded-lg bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-1 px-1 shadow-[0_6px_14px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(247,217,130,0.2)]">
-            <span data-cd-mins class="block font-sans tabular-nums text-base sm:text-lg font-extrabold leading-none text-foil-gold">59</span>
-            <span class="block mt-0.5 text-[7.5px] sm:text-[8px] font-semibold uppercase tracking-[0.16em] text-ivory/75">MIN</span>
+          <div class="w-[44px] sm:w-[48px] rounded-lg bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-1 px-1">
+            <span data-cd-mins class="block font-sans tabular-nums text-sm sm:text-base font-extrabold leading-none text-foil-gold">59</span>
+            <span class="block mt-0.5 text-[7px] font-semibold uppercase tracking-[0.14em] text-ivory/75">MIN</span>
           </div>
-          <div class="w-[48px] sm:w-[54px] rounded-lg bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-1 px-1 shadow-[0_6px_14px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(247,217,130,0.2)]">
-            <span data-cd-secs class="block font-sans tabular-nums text-base sm:text-lg font-extrabold leading-none text-foil-gold">59</span>
-            <span class="block mt-0.5 text-[7.5px] sm:text-[8px] font-semibold uppercase tracking-[0.16em] text-ivory/75">SEC</span>
+          <div class="w-[44px] sm:w-[48px] rounded-lg bg-gradient-to-b from-[#160408] to-[#070102] border border-gold/45 py-1 px-1">
+            <span data-cd-secs class="block font-sans tabular-nums text-sm sm:text-base font-extrabold leading-none text-foil-gold">59</span>
+            <span class="block mt-0.5 text-[7px] font-semibold uppercase tracking-[0.14em] text-ivory/75">SEC</span>
           </div>
         </div>
       </div>
 
-      <!-- Zone Chariow Adaptative Mobile Sans Découpage -->
-      <div class="chariow-scroll-area relative z-0 flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-2 py-3 sm:p-5 bg-white">
-        <!-- Chariow Widget -->
-        <div id="chariow-widget" data-product-id="prd_w4gt590u"
-            data-store-domain="jqxyrhxv.mychariow.store"
-            data-style="showcase"
-            data-border-style="rounded"
-            data-cta-width="xs"
-            data-cta-animation="shine"
-            data-locale="fr"
-            data-primary-color="#FFCC00"
-            data-background-color="#FFFFFF"></div>
+      <!-- =====================================================
+           ÉTAPE 1 : OFFRE UPSELL VOLUME 2
+           ===================================================== -->
+      <div id="upsellStep" class="flex-1 min-h-0 flex flex-col bg-ivory">
+        <div class="chariow-scroll-area flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4 space-y-3.5">
+          <!-- Titre d'Arrêt Fort Au-Dessus de la Carte -->
+          <div class="text-center px-1 pt-0.5">
+            <p class="font-display text-lg sm:text-[21px] font-extrabold uppercase tracking-[0.04em] text-crimson leading-tight [text-wrap:balance]">
+              Attendez &mdash; Compl&eacute;tez Votre Collection (-56&nbsp;%)
+            </p>
+          </div>
 
-        <p class="text-center text-[11px] text-ink-muted mt-3 pb-3">
-          Mobile Money &amp; Carte &bull; Livraison numérique immédiate des 2 PDF &bull; 18+
-        </p>
+          <!-- Carte d'Offre Principale -->
+          <div class="rounded-2xl bg-gradient-to-br from-[#0A1810] via-[#102419] to-[#0D0406] border border-gold/45 p-4 text-ivory shadow-lg">
+            <div class="flex items-start gap-3.5">
+              <div class="relative shrink-0 w-16 sm:w-20">
+                <img
+                  src="assets/natural-hidden-secrets-fr.jpg"
+                  alt="Les Secrets Cachés de la Nature Volume 2"
+                  class="w-full aspect-[2/3] object-cover rounded-lg border border-gold/55 shadow-md"
+                />
+                <span class="absolute -bottom-1.5 inset-x-1 text-center rounded bg-gold text-obsidian text-[9px] font-extrabold uppercase tracking-wider py-0.5 shadow">
+                  VOL. 2
+                </span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h4 class="font-serif text-lg sm:text-xl font-bold text-ivory leading-snug [text-wrap:balance]">
+                  Inclure Les Secrets Cach&eacute;s de la Nature &mdash; Volume&nbsp;2
+                </h4>
+                <div class="mt-2 flex flex-wrap items-baseline gap-2.5">
+                  <span class="text-sm text-ivory/50 line-through font-medium tabular-nums whitespace-nowrap">4 500 FCFA</span>
+                  <span class="font-display text-2xl sm:text-3xl font-extrabold text-gold tabular-nums whitespace-nowrap">+1 999 FCFA</span>
+                  <span class="text-[11px] font-semibold text-emerald-300 whitespace-nowrap">Ajout Unique</span>
+                </div>
+                <p class="mt-1.5 text-xs text-ivory/75 leading-relaxed">
+                  Ajoutez d&egrave;s maintenant les 100 recettes de cuisine cliniques et les 5 astuces scientifiques de pr&eacute;paration &agrave; votre commande avant le paiement.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ce Que Contient le Volume 2 -->
+          <div class="space-y-3">
+            <h5 class="font-serif text-base sm:text-lg font-extrabold text-obsidian leading-snug [text-wrap:balance]">
+              Ce Que Vous Recevez Dans Les Secrets Cach&eacute;s de la Nature &mdash; Volume&nbsp;2&nbsp;:
+            </h5>
+
+            <!-- 2 Points Forts Principaux -->
+            <div class="space-y-3">
+              <div class="rounded-xl bg-white border-2 border-gold-deep/35 p-4 shadow-sm">
+                <p class="flex items-start gap-2.5 text-[15px] sm:text-base font-extrabold text-obsidian leading-snug">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center justify-center shrink-0" aria-hidden="true">&#10003;</span>
+                  <span>100 Recettes des Secrets Cach&eacute;s Naturels</span>
+                </p>
+                <p class="mt-2 pl-7 text-[13.5px] sm:text-sm text-[#2A1C1F] leading-relaxed">
+                  Boissons, repas et collations du quotidien pr&ecirc;ts en 5 &agrave; 20 minutes avec des ingr&eacute;dients abordables du march&eacute; local pour aider &agrave; g&eacute;rer et pr&eacute;venir le diab&egrave;te, l&rsquo;hypertension art&eacute;rielle, l&rsquo;arthrite et bien plus encore&hellip; Compil&eacute;es &agrave; partir d&rsquo;&eacute;tudes scientifiques d&rsquo;experts m&eacute;dicaux du monde entier.
+                </p>
+              </div>
+
+              <div class="rounded-xl bg-white border-2 border-gold-deep/35 p-4 shadow-sm">
+                <p class="flex items-start gap-2.5 text-[15px] sm:text-base font-extrabold text-obsidian leading-snug">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-700 text-white text-xs font-bold flex items-center justify-center shrink-0" aria-hidden="true">&#10003;</span>
+                  <span>Les 5 Astuces Scientifiques de Cuisine</span>
+                </p>
+                <p class="mt-2 pl-7 text-[13.5px] sm:text-sm text-[#2A1C1F] leading-relaxed">
+                  Des secrets de pr&eacute;paration pr&eacute;cis (comme la r&egrave;gle d&rsquo;activation de l&rsquo;ail en 10 minutes et l&rsquo;astuce d&rsquo;absorption du curcuma &agrave; 2&nbsp;000&nbsp;%) pour que votre corps absorbe r&eacute;ellement les nutriments contenus dans vos aliments.
+                </p>
+              </div>
+            </div>
+
+            <!-- 7 Catégories Ciblées (Cartes Pleine Largeur Haute Lisibilité) -->
+            <div class="space-y-2.5">
+              <div class="rounded-xl bg-white border border-ink/15 p-3.5 sm:p-4 shadow-sm">
+                <p class="flex items-start gap-2.5 text-[14.5px] sm:text-[15px] font-extrabold text-crimson-deep leading-snug">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-crimson/15 text-crimson-deep text-xs font-extrabold flex items-center justify-center shrink-0" aria-hidden="true">&#10003;</span>
+                  <span>20 Recettes Voies Respiratoires &amp; R&eacute;cup&eacute;ration</span>
+                </p>
+                <p class="mt-1.5 pl-7 text-[13.5px] sm:text-sm text-[#2A1C1F] leading-relaxed">
+                  Recettes de cuisine scientifiquement prouv&eacute;es pour pr&eacute;venir et soulager le rhume, le catarrhe, d&eacute;gager les voies respiratoires li&eacute;es &agrave; l&rsquo;asthme et retrouver vos forces apr&egrave;s le paludisme ou la tuberculose.
+                </p>
+              </div>
+
+              <div class="rounded-xl bg-white border border-ink/15 p-3.5 sm:p-4 shadow-sm">
+                <p class="flex items-start gap-2.5 text-[14.5px] sm:text-[15px] font-extrabold text-crimson-deep leading-snug">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-crimson/15 text-crimson-deep text-xs font-extrabold flex items-center justify-center shrink-0" aria-hidden="true">&#10003;</span>
+                  <span>20 Recettes Tension Art&eacute;rielle &amp; C&oelig;ur</span>
+                </p>
+                <p class="mt-1.5 pl-7 text-[13.5px] sm:text-sm text-[#2A1C1F] leading-relaxed">
+                  Recettes de cuisine scientifiquement prouv&eacute;es pour pr&eacute;venir et g&eacute;rer l&rsquo;hypertension art&eacute;rielle et d&rsquo;autres maladies cardiaques.
+                </p>
+              </div>
+
+              <div class="rounded-xl bg-white border border-ink/15 p-3.5 sm:p-4 shadow-sm">
+                <p class="flex items-start gap-2.5 text-[14.5px] sm:text-[15px] font-extrabold text-crimson-deep leading-snug">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-crimson/15 text-crimson-deep text-xs font-extrabold flex items-center justify-center shrink-0" aria-hidden="true">&#10003;</span>
+                  <span>20 Recettes Glyc&eacute;mie &amp; Diab&egrave;te</span>
+                </p>
+                <p class="mt-1.5 pl-7 text-[13.5px] sm:text-sm text-[#2A1C1F] leading-relaxed">
+                  Recettes de cuisine scientifiquement prouv&eacute;es pour pr&eacute;venir et g&eacute;rer le diab&egrave;te et d&rsquo;autres troubles li&eacute;s &agrave; la glyc&eacute;mie.
+                </p>
+              </div>
+
+              <div class="rounded-xl bg-white border border-ink/15 p-3.5 sm:p-4 shadow-sm">
+                <p class="flex items-start gap-2.5 text-[14.5px] sm:text-[15px] font-extrabold text-crimson-deep leading-snug">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-crimson/15 text-crimson-deep text-xs font-extrabold flex items-center justify-center shrink-0" aria-hidden="true">&#10003;</span>
+                  <span>10 Recettes Articulations &amp; Douleurs Corporelles</span>
+                </p>
+                <p class="mt-1.5 pl-7 text-[13.5px] sm:text-sm text-[#2A1C1F] leading-relaxed">
+                  Recettes de cuisine scientifiquement prouv&eacute;es pour pr&eacute;venir et soulager les articulations raides, l&rsquo;arthrite et les crampes menstruelles.
+                </p>
+              </div>
+
+              <div class="rounded-xl bg-white border border-ink/15 p-3.5 sm:p-4 shadow-sm">
+                <p class="flex items-start gap-2.5 text-[14.5px] sm:text-[15px] font-extrabold text-crimson-deep leading-snug">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-crimson/15 text-crimson-deep text-xs font-extrabold flex items-center justify-center shrink-0" aria-hidden="true">&#10003;</span>
+                  <span>10 Recettes Maux de T&ecirc;te &amp; Migraines</span>
+                </p>
+                <p class="mt-1.5 pl-7 text-[13.5px] sm:text-sm text-[#2A1C1F] leading-relaxed">
+                  Recettes de collations scientifiquement prouv&eacute;es ciblant les d&eacute;clencheurs quotidiens des maux de t&ecirc;te.
+                </p>
+              </div>
+
+              <div class="rounded-xl bg-white border border-ink/15 p-3.5 sm:p-4 shadow-sm">
+                <p class="flex items-start gap-2.5 text-[14.5px] sm:text-[15px] font-extrabold text-crimson-deep leading-snug">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-crimson/15 text-crimson-deep text-xs font-extrabold flex items-center justify-center shrink-0" aria-hidden="true">&#10003;</span>
+                  <span>10 Recettes Sant&eacute; des Yeux &amp; Vision</span>
+                </p>
+                <p class="mt-1.5 pl-7 text-[13.5px] sm:text-sm text-[#2A1C1F] leading-relaxed">
+                  Recettes de cuisine scientifiquement prouv&eacute;es pour une meilleure sant&eacute; oculaire.
+                </p>
+              </div>
+
+              <div class="rounded-xl bg-white border border-ink/15 p-3.5 sm:p-4 shadow-sm">
+                <p class="flex items-start gap-2.5 text-[14.5px] sm:text-[15px] font-extrabold text-crimson-deep leading-snug">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-crimson/15 text-crimson-deep text-xs font-extrabold flex items-center justify-center shrink-0" aria-hidden="true">&#10003;</span>
+                  <span>10 Recettes Nutrition &amp; Soutien Contre le Cancer</span>
+                </p>
+                <p class="mt-1.5 pl-7 text-[13.5px] sm:text-sm text-[#2A1C1F] leading-relaxed">
+                  Recettes de cuisine scientifiquement prouv&eacute;es pour aider &agrave; pr&eacute;venir le cancer et g&eacute;rer les effets secondaires des traitements.
+                </p>
+              </div>
+            </div>
+
+            <!-- 4 Bonus Pratiques Inclus -->
+            <div class="rounded-xl bg-[#EEF6F0] border-2 border-emerald-800/30 p-4 shadow-sm">
+              <p class="flex items-start gap-2.5 text-[15px] sm:text-base font-extrabold text-emerald-950 leading-snug">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-800 text-white text-xs font-bold flex items-center justify-center shrink-0" aria-hidden="true">&#10003;</span>
+                <span>4 Bonus Pratiques de R&eacute;f&eacute;rence Rapide Inclus</span>
+              </p>
+              <p class="mt-2 pl-7 text-[13.5px] sm:text-sm text-[#1E2E23] leading-relaxed">
+                Index Sympt&ocirc;me-vers-Recette, Liste de Courses du March&eacute; Local, Notes de S&eacute;curit&eacute; &amp; Interactions M&eacute;dicamenteuses, et r&eacute;f&eacute;rences d&rsquo;&eacute;tudes cliniques v&eacute;rifiables.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pied de Décision Fixe -->
+        <div class="shrink-0 bg-white border-t border-gold-deep/25 px-4 sm:px-6 py-3.5 space-y-2.5 shadow-[0_-8px_24px_rgba(33,19,22,0.06)]">
+          <div class="flex items-center justify-between gap-2 text-xs text-ink-muted">
+            <span class="truncate">Pack 3 Livres (+ Vol.&nbsp;2)</span>
+            <span class="font-bold text-ink tabular-nums whitespace-nowrap shrink-0">
+              <span class="line-through text-ink-muted/60 font-normal mr-1.5">13 300 FCFA</span>
+              5 989 FCFA
+            </span>
+          </div>
+          <button
+            type="button"
+            id="acceptUpsellBtn"
+            class="btn-royal-gold w-full rounded-full py-3.5 px-4 sm:px-5 text-xs sm:text-sm font-extrabold uppercase tracking-wide sm:tracking-wider leading-snug shadow-gold-glow cursor-pointer"
+          >
+            Oui&nbsp;! Ajouter le Volume&nbsp;2 (+1&nbsp;999&nbsp;FCFA)&nbsp;&rarr;
+          </button>
+          <button
+            type="button"
+            id="declineUpsellBtn"
+            class="w-full py-3 px-4 sm:px-5 rounded-full text-xs sm:text-[13px] font-bold leading-snug text-ink bg-ivory-warm hover:bg-[#EFE4D4] border-2 border-ink/25 hover:border-ink/45 shadow-sm transition-colors cursor-pointer"
+          >
+            Non merci, continuer ma commande normale (3&nbsp;990&nbsp;FCFA)&nbsp;&rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           ÉTAPE 2 : PAIEMENT CHARIOW INTÉGRÉ (DOUBLE ROUTAGE)
+           ===================================================== -->
+      <div id="chariowStep" class="hidden flex-1 min-h-0 flex-col bg-white">
+        <div class="shrink-0 bg-ivory-warm border-b border-gold-deep/25 px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p id="selectedOrderLabel" class="text-xs font-bold text-ink truncate">
+              Pack Complet 3 Livres (+ Volume 2) &bull; 5 989 FCFA
+            </p>
+            <p id="selectedOrderSub" class="text-[11px] text-ink-muted truncate">
+              Kachabali + Secrets Cach&eacute;s Naturels Vol. 1 &amp; Vol. 2
+            </p>
+          </div>
+          <button
+            type="button"
+            id="backToUpsellBtn"
+            class="shrink-0 text-xs font-semibold text-crimson hover:text-crimson-deep underline underline-offset-2 py-1 px-2 cursor-pointer"
+          >
+            &larr; Modifier
+          </button>
+        </div>
+
+        <div class="chariow-scroll-area relative z-0 flex-1 min-h-[420px] overflow-y-auto overflow-x-hidden px-2 py-3 sm:p-5 bg-white">
+          <!-- Hôte du Widget Chariow (Monté dynamiquement selon le choix : prd_w4gt590u normal vs prd_8ytluudr avec Vol. 2) -->
+          <div id="chariowWidgetWrap" class="w-full min-h-[380px]">
+            <div
+              id="chariow-widget"
+              data-product-id="prd_w4gt590u"
+              data-store-domain="jqxyrhxv.mychariow.store"
+              data-style="frame"
+              data-border-style="rounded"
+              data-cta-width="xs"
+              data-cta-animation="none"
+              data-locale="fr"
+              data-background-color="#FFFFFF"
+            ></div>
+          </div>
+
+          <p class="text-center text-[11px] text-ink-muted mt-3 pb-3">
+            Mobile Money &amp; Carte &bull; Livraison num&eacute;rique imm&eacute;diate des PDF &bull; 18+
+          </p>
+        </div>
       </div>
     </div>
   </div>
-  <script>
-  (function() {
-    var script = document.createElement('script');
-    script.src = 'https://js.chariowcdn.com/v1/widget.min.js';
-    script.async = true;
-    document.head.appendChild(script);
 
-    var link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'https://js.chariowcdn.com/v1/widget.min.css';
-    document.head.appendChild(link);
-  })();
-  </script>
+  <!-- Feuille de style Chariow (JS chargé à la demande à l'Étape 2 avec le bon produit) -->
+  <link rel="stylesheet" href="https://js.chariowcdn.com/v1/widget.min.css" />
 
   <!-- =========================================================
        SCRIPTS INTERACTIFS (CONFIG CFA / CHARIOW, 3D DUO, TIMER, FAQ, MODALE)
@@ -1971,23 +2172,30 @@
       'use strict';
 
       // =======================================================
-      // CONFIGURATION MARCHÉ — PACK AFRIQUE FRANCOPHONE (CHARIOW / CFA)
+      // CONFIGURATION MARCHÉ — PACK AFRIQUE FRANCOPHONE + UPSELL VOL. 2 (CHARIOW / CFA)
       // =======================================================
       const MARKET_CONFIG = {
         market: 'Afrique Francophone',
         currency: 'XOF/XAF (FCFA)',
         pixelCurrency: 'XOF',
         productId: 'prd_w4gt590u',
+        upsellProductId: 'prd_8ytluudr',
+        storeDomain: 'jqxyrhxv.mychariow.store',
+        locale: 'fr',
         contentName: 'Kachabali + Secrets Cachés Naturels Vol. 1',
+        upsellContentName: 'Kachabali + Secrets Cachés Naturels Vol. 1 & Vol. 2',
         priceCurrent: '3 990 FCFA',
         priceOld: '8 800 FCFA', // ≈ 20 000 NGN convertis en FCFA
         bonusValue: '13 200 FCFA', // ≈ 30 000+ NGN convertis en FCFA
         bundleTotalValue: '22 000+ FCFA',
+        upsellPriceValue: 1999,
+        basePriceValue: 3990,
+        combinedPriceValue: 5989,
         provider: 'Chariow',
         storageKey: 'kachabali_bundle_deadline_fr_cfa'
       };
 
-      const PIXEL_VALUE = parseFloat(String(MARKET_CONFIG.priceCurrent).replace(/[^\d.]/g, '')) || 0;
+      const PIXEL_VALUE = MARKET_CONFIG.basePriceValue;
 
       function trackMetaEvent(eventName, extraParams, prefix) {
         if (typeof window.fbq !== 'function') return;
@@ -2318,20 +2526,151 @@
         });
 
         // -------------------------------------------------------
-        // Modale de Paiement Chariow (Ouverture Immédiate au Clic CTA)
+        // Modale 2 Étapes : Upsell Volume 2 -> Paiement Chariow
         // -------------------------------------------------------
         const modal = document.getElementById('checkoutModal');
         const openBtns = document.querySelectorAll('[data-open-checkout]');
         const closeModalBtn = document.getElementById('closeModalBtn');
+        const upsellStep = document.getElementById('upsellStep');
+        const chariowStep = document.getElementById('chariowStep');
+        const acceptUpsellBtn = document.getElementById('acceptUpsellBtn');
+        const declineUpsellBtn = document.getElementById('declineUpsellBtn');
+        const backToUpsellBtn = document.getElementById('backToUpsellBtn');
+        const modalStepEyebrow = document.getElementById('modalStepEyebrow');
+        const modalTitle = document.getElementById('modalTitle');
+        const selectedOrderLabel = document.getElementById('selectedOrderLabel');
+        const selectedOrderSub = document.getElementById('selectedOrderSub');
+        const chariowWidgetWrap = document.getElementById('chariowWidgetWrap');
+
         let isModalOpen = false;
+        let lastAddToCartTs = 0;
         let lastInitiateCheckoutTs = 0;
+        let activeProductId = null;
+        let chariowScriptRequested = false;
+
+        function createFreshChariowNode(productId) {
+          const el = document.createElement('div');
+          el.id = 'chariow-widget';
+          el.setAttribute('data-product-id', productId);
+          el.setAttribute('data-store-domain', MARKET_CONFIG.storeDomain);
+          el.setAttribute('data-style', 'frame');
+          el.setAttribute('data-border-style', 'rounded');
+          el.setAttribute('data-cta-width', 'xs');
+          el.setAttribute('data-cta-animation', 'none');
+          el.setAttribute('data-locale', MARKET_CONFIG.locale);
+          el.setAttribute('data-background-color', '#FFFFFF');
+          return el;
+        }
+
+        function mountChariowWidget(productId) {
+          if (!chariowWidgetWrap) return;
+          const existing = chariowWidgetWrap.querySelector('#chariow-widget');
+          if (activeProductId === productId && existing && existing.querySelector('iframe')) {
+            return;
+          }
+
+          activeProductId = productId;
+          const freshNode = createFreshChariowNode(productId);
+          chariowWidgetWrap.replaceChildren(freshNode);
+
+          if (window.Chariow && typeof window.Chariow.initializeWidget === 'function') {
+            window.Chariow.initializeWidget({
+              productId: productId,
+              storeDomain: MARKET_CONFIG.storeDomain,
+              style: 'frame',
+              borderStyle: 'rounded',
+              ctaWidth: 'xs',
+              ctaAnimation: 'none',
+              locale: MARKET_CONFIG.locale,
+              backgroundColor: '#FFFFFF'
+            });
+            return;
+          }
+
+          if (!chariowScriptRequested) {
+            chariowScriptRequested = true;
+            const script = document.createElement('script');
+            script.src = 'https://js.chariowcdn.com/v1/widget.min.js';
+            script.async = true;
+            document.head.appendChild(script);
+          }
+        }
+
+        function showUpsellStep() {
+          if (upsellStep) {
+            upsellStep.classList.remove('hidden');
+            upsellStep.classList.add('flex');
+          }
+          if (chariowStep) {
+            chariowStep.classList.add('hidden');
+            chariowStep.classList.remove('flex');
+          }
+          if (modalStepEyebrow) {
+            modalStepEyebrow.textContent = 'Étape 1 sur 2 • Offre Unique de Mise à Niveau';
+          }
+          if (modalTitle) {
+            modalTitle.textContent = 'Secrets Cachés — Offre Volume 2';
+          }
+        }
+
+        function proceedToChariow(includeVolume2) {
+          const targetProductId = includeVolume2 ? MARKET_CONFIG.upsellProductId : MARKET_CONFIG.productId;
+          const targetValue = includeVolume2 ? MARKET_CONFIG.combinedPriceValue : MARKET_CONFIG.basePriceValue;
+          const targetName = includeVolume2 ? MARKET_CONFIG.upsellContentName : MARKET_CONFIG.contentName;
+          const targetItems = includeVolume2 ? 3 : 2;
+
+          if (upsellStep) {
+            upsellStep.classList.add('hidden');
+            upsellStep.classList.remove('flex');
+          }
+          if (chariowStep) {
+            chariowStep.classList.remove('hidden');
+            chariowStep.classList.add('flex');
+          }
+          if (modalStepEyebrow) {
+            modalStepEyebrow.textContent = 'Étape 2 sur 2 • Paiement Sécurisé Chariow';
+          }
+          if (modalTitle) {
+            modalTitle.textContent = includeVolume2
+              ? 'Pack Complet 3 Livres (+ Volume 2)'
+              : 'Kachabali + Secrets Cachés Naturels Vol. 1';
+          }
+          if (selectedOrderLabel) {
+            selectedOrderLabel.textContent = includeVolume2
+              ? 'Pack Complet 3 Livres (+ Volume 2) • 5 989 FCFA'
+              : 'Pack Normal 2 Livres • 3 990 FCFA';
+          }
+          if (selectedOrderSub) {
+            selectedOrderSub.textContent = includeVolume2
+              ? 'Kachabali + Secrets Cachés Naturels Vol. 1 & Vol. 2 (100 Recettes)'
+              : 'Kachabali + Secrets Cachés Naturels Vol. 1 Offert';
+          }
+
+          const nowTs = Date.now();
+          if (nowTs - lastInitiateCheckoutTs >= 350) {
+            lastInitiateCheckoutTs = nowTs;
+            trackMetaEvent(
+              'InitiateCheckout',
+              {
+                content_ids: [targetProductId],
+                content_name: targetName,
+                value: targetValue,
+                num_items: targetItems
+              },
+              includeVolume2 ? 'ic_v2' : 'ic_base'
+            );
+          }
+
+          mountChariowWidget(targetProductId);
+        }
 
         function openModal() {
           if (!modal) return;
+          showUpsellStep();
           const nowTs = Date.now();
-          if (nowTs - lastInitiateCheckoutTs >= 400) {
-            lastInitiateCheckoutTs = nowTs;
-            trackMetaEvent('InitiateCheckout', { num_items: 1 }, 'ic');
+          if (nowTs - lastAddToCartTs >= 400) {
+            lastAddToCartTs = nowTs;
+            trackMetaEvent('AddToCart', { num_items: 2 }, 'atc');
           }
           isModalOpen = true;
           modal.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
@@ -2349,6 +2688,9 @@
 
         openBtns.forEach((btn) => btn.addEventListener('click', openModal));
         if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+        if (acceptUpsellBtn) acceptUpsellBtn.addEventListener('click', () => proceedToChariow(true));
+        if (declineUpsellBtn) declineUpsellBtn.addEventListener('click', () => proceedToChariow(false));
+        if (backToUpsellBtn) backToUpsellBtn.addEventListener('click', showUpsellStep);
 
         if (modal) {
           modal.addEventListener('click', (e) => {
