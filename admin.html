@@ -2,10 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kachabali" />
+  <link rel="manifest" href="./admin-manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <title>Admin Visitor Analytics &amp; Heatmap — Kachabali</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.__deferredAdminPwaPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (event) {
+      event.preventDefault();
+      window.__deferredAdminPwaPrompt = event;
+    });
+  </script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -19,68 +34,250 @@
 </head>
 <body class="min-h-screen bg-[#0B1120] text-slate-100 antialiased">
   <!-- Top Admin Header -->
-  <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur border-b border-slate-800 px-4 sm:px-6 py-3">
-    <div class="max-w-[1520px] mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
+  <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur border-b border-slate-800 px-3.5 sm:px-6 py-2.5 sm:py-3">
+    <div class="max-w-[1520px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-8 h-8 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-300 flex items-center justify-center font-bold text-sm shrink-0">
           K
         </div>
         <div class="min-w-0">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-300/90 truncate">
+          <p class="hidden sm:block text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-300/90 truncate">
             Admin Console &bull; Visitor Intelligence &amp; Heatmap
           </p>
           <h1 class="text-sm sm:text-base font-bold text-white truncate">
-            Sales Funnel Traffic, Exit Depth &amp; Full-Page Heatmap
+            Kachabali Analytics
           </h1>
         </div>
       </div>
 
-      <div id="headerControls" class="hidden flex flex-wrap items-center gap-2">
-        <select
-          id="pageFilterSelect"
-          aria-label="Filter analytics by page"
-          class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 focus:outline-none focus:border-amber-400"
-        >
-          <option value="all">All Tracked Pages</option>
-        </select>
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
         <button
-          id="seedBtn"
+          id="pwaInstallBtn"
           type="button"
-          class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 cursor-pointer"
+          class="px-2.5 sm:px-3 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg bg-slate-900 hover:bg-slate-800 border border-amber-400/40 text-xs font-semibold text-amber-300 cursor-pointer"
         >
-          Seed 10 Samples
+          Install App
         </button>
-        <button
-          id="clearSamplesBtn"
-          type="button"
-          class="hidden px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-rose-300 cursor-pointer"
-        >
-          Clear Samples
-        </button>
-        <button
-          id="refreshBtn"
-          type="button"
-          class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white cursor-pointer"
-        >
-          Refresh
-        </button>
-        <button
-          id="signInFromDemoBtn"
-          type="button"
-          class="hidden px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-xs font-semibold text-slate-950 cursor-pointer"
-        >
-          Sign In For Live Data
-        </button>
-        <button
-          id="signOutBtn"
-          type="button"
-          class="hidden px-2.5 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-xs text-slate-300 cursor-pointer"
-        >
-          Sign Out
-        </button>
+
+        <div id="headerControls" class="hidden flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- Export Dropdown -->
+          <div class="relative">
+            <button
+              id="exportBtn"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              class="px-2.5 sm:px-3 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-xs font-semibold text-emerald-200 cursor-pointer"
+            >
+              Export
+            </button>
+            <div
+              id="exportMenu"
+              role="menu"
+              class="hidden absolute right-0 mt-1.5 w-56 rounded-xl bg-[#0F172A] border border-slate-700 shadow-2xl p-1.5 z-50 space-y-1"
+            >
+              <button
+                id="exportVisitorsCsvBtn"
+                type="button"
+                role="menuitem"
+                class="w-full text-left px-3 py-2.5 rounded-lg text-xs hover:bg-slate-800 text-slate-100 cursor-pointer"
+              >
+                <span class="block font-semibold text-white">Visitor IPs (CSV)</span>
+                <span class="block text-[10px] text-slate-400">Sessions table for Excel / Sheets</span>
+              </button>
+              <button
+                id="exportSectionsCsvBtn"
+                type="button"
+                role="menuitem"
+                class="w-full text-left px-3 py-2.5 rounded-lg text-xs hover:bg-slate-800 text-slate-100 cursor-pointer"
+              >
+                <span class="block font-semibold text-white">Heatmap Zones (CSV)</span>
+                <span class="block text-[10px] text-slate-400">Section dwell, exits &amp; CTA clicks</span>
+              </button>
+              <button
+                id="exportJsonReportBtn"
+                type="button"
+                role="menuitem"
+                class="w-full text-left px-3 py-2.5 rounded-lg text-xs hover:bg-slate-800 text-slate-100 cursor-pointer"
+              >
+                <span class="block font-semibold text-white">Full Report (JSON)</span>
+                <span class="block text-[10px] text-slate-400">KPIs, sections &amp; click coordinates</span>
+              </button>
+            </div>
+          </div>
+
+          <button
+            id="configureBtn"
+            type="button"
+            class="px-2.5 sm:px-3 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 cursor-pointer"
+          >
+            Configure
+          </button>
+
+          <button
+            id="seedBtn"
+            type="button"
+            class="hidden sm:inline-flex px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 cursor-pointer"
+          >
+            Seed 10 Samples
+          </button>
+          <button
+            id="clearSamplesBtn"
+            type="button"
+            class="hidden px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-rose-300 cursor-pointer"
+          >
+            Clear Samples
+          </button>
+          <button
+            id="refreshBtn"
+            type="button"
+            class="hidden px-2.5 sm:px-3 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white cursor-pointer"
+          >
+            Refresh
+          </button>
+          <button
+            id="signInFromDemoBtn"
+            type="button"
+            class="hidden px-2.5 sm:px-3 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg bg-amber-400 hover:bg-amber-300 text-xs font-semibold text-slate-950 cursor-pointer"
+          >
+            Sign In
+          </button>
+          <button
+            id="signOutBtn"
+            type="button"
+            class="hidden px-2.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg border border-slate-700 hover:bg-slate-800 text-xs text-slate-300 cursor-pointer"
+          >
+            Sign Out
+          </button>
+        </div>
       </div>
     </div>
   </header>
+
+  <!-- PWA Install Guide Modal -->
+  <div id="pwaGuideModal" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-[#0F172A] border border-slate-700 p-6 shadow-2xl space-y-4 text-slate-100">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 id="pwaGuideTitle" class="text-sm font-bold text-white">Install Kachabali Admin</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">Add to your home screen for standalone access</p>
+        </div>
+        <button id="closePwaGuideBtn" type="button" aria-label="Close install instructions" class="px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">&times;</button>
+      </div>
+      <p id="pwaGuideBody" class="text-xs text-slate-300 leading-relaxed"></p>
+      <button id="okPwaGuideBtn" type="button" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-semibold cursor-pointer">
+        Got It
+      </button>
+    </div>
+  </div>
+
+  <!-- Configure & Export Bottom Sheet (Mobile) / Modal (Desktop) -->
+  <div id="configSheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="configSheetTitle" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-xs sm:p-4">
+    <div id="configSheet" class="w-full sm:max-w-lg max-h-[88vh] flex flex-col rounded-t-3xl sm:rounded-2xl bg-[#0F172A] border-t sm:border border-slate-700/90 shadow-2xl text-slate-100 overflow-hidden">
+      <div class="sm:hidden flex justify-center pt-2.5 pb-1">
+        <span class="w-10 h-1 rounded-full bg-slate-600"></span>
+      </div>
+
+      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div>
+          <h2 id="configSheetTitle" class="text-sm font-bold text-white">Configure &amp; Export</h2>
+          <p class="text-[11px] text-slate-400">Saved on this device for quick mobile checks</p>
+        </div>
+        <button id="closeConfigBtn" type="button" aria-label="Close configuration" class="w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer text-base">
+          &times;
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5 text-xs">
+        <!-- Export Section -->
+        <section class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">Export Analytics Data</h3>
+            <span id="sheetSessionCount" class="text-[11px] font-mono text-slate-400">0 sessions</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button id="sheetExportVisitorsBtn" type="button" class="flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 font-semibold cursor-pointer">
+              Visitor IPs (CSV)
+            </button>
+            <button id="sheetExportSectionsBtn" type="button" class="flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 font-semibold cursor-pointer">
+              Heatmap Zones (CSV)
+            </button>
+            <button id="sheetExportJsonBtn" type="button" class="flex items-center justify-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-200 font-semibold cursor-pointer">
+              Full Report (JSON)
+            </button>
+          </div>
+        </section>
+
+        <!-- Startup Defaults -->
+        <section class="space-y-2.5 border-t border-slate-800 pt-4">
+          <h3 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Startup Defaults</h3>
+          <div class="space-y-1.5">
+            <label for="cfgDefaultPage" class="block text-slate-300">Default Market Page</label>
+            <select id="cfgDefaultPage" class="w-full px-3 py-2.5 min-h-[44px] rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-100">
+              <option value="all">All Tracked Pages</option>
+              <option value="afrique-francophone-bundle">Afrique Francophone (3 990 FCFA)</option>
+              <option value="nigeria-bundle">Nigeria (₦7,500)</option>
+              <option value="ghana-bundle">Ghana (GH₵75)</option>
+              <option value="kenya-bundle">Kenya (KSh 750)</option>
+              <option value="english-bundle-upsell">English Africa (3,990 FCFA)</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <span class="block text-slate-300">Default Starting View</span>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-cfg-tab="heatmap" class="cfg-tab-btn px-2 py-2.5 min-h-[40px] rounded-xl border text-xs font-medium cursor-pointer">Heatmap</button>
+              <button type="button" data-cfg-tab="sections" class="cfg-tab-btn px-2 py-2.5 min-h-[40px] rounded-xl border text-xs font-medium cursor-pointer">Sections</button>
+              <button type="button" data-cfg-tab="visitors" class="cfg-tab-btn px-2 py-2.5 min-h-[40px] rounded-xl border text-xs font-medium cursor-pointer">Visitors</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI Layout & Visibility -->
+        <section class="space-y-2.5 border-t border-slate-800 pt-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">KPI Cards</h3>
+            <div class="inline-flex rounded-lg bg-slate-900 border border-slate-800 p-0.5 text-[11px]">
+              <button id="cfgDensityCompact" type="button" class="px-2.5 py-1 rounded-md font-semibold cursor-pointer">2-Col Compact</button>
+              <button id="cfgDensityComfortable" type="button" class="px-2.5 py-1 rounded-md font-semibold cursor-pointer">Full Stack</button>
+            </div>
+          </div>
+          <div id="cfgKpiToggles" class="space-y-1.5"></div>
+        </section>
+
+        <!-- Heatmap & Auto-Refresh -->
+        <section class="space-y-2.5 border-t border-slate-800 pt-4">
+          <h3 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Heatmap &amp; Live Refresh</h3>
+          <div id="cfgOverlayToggles" class="space-y-1.5"></div>
+          <div class="space-y-1.5 pt-1">
+            <span class="block text-slate-300">Auto-Refresh Live Visitors</span>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button type="button" data-cfg-refresh="0" class="cfg-refresh-btn px-2 py-2 min-h-[40px] rounded-xl border text-xs font-medium cursor-pointer">Manual</button>
+              <button type="button" data-cfg-refresh="30" class="cfg-refresh-btn px-2 py-2 min-h-[40px] rounded-xl border text-xs font-medium cursor-pointer">30s</button>
+              <button type="button" data-cfg-refresh="60" class="cfg-refresh-btn px-2 py-2 min-h-[40px] rounded-xl border text-xs font-medium cursor-pointer">60s</button>
+              <button type="button" data-cfg-refresh="300" class="cfg-refresh-btn px-2 py-2 min-h-[40px] rounded-xl border text-xs font-medium cursor-pointer">5m</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-slate-800 bg-[#0D1526] flex items-center justify-between gap-3 pb-[calc(0.875rem+env(safe-area-inset-bottom))]">
+        <button id="resetConfigBtn" type="button" class="px-3 py-2 min-h-[44px] rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-300 cursor-pointer">
+          Reset Defaults
+        </button>
+        <button id="doneConfigBtn" type="button" class="px-5 py-2 min-h-[44px] rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Toast -->
+  <div id="exportToast" role="status" aria-live="polite" class="hidden fixed bottom-20 md:bottom-5 right-4 z-50 rounded-xl bg-emerald-500 text-slate-950 px-3.5 py-2 text-xs font-semibold shadow-xl"></div>
+
+  <!-- Offline Indicator -->
+  <div id="offlineBanner" role="status" aria-live="polite" class="hidden fixed bottom-20 md:bottom-4 left-4 z-50 rounded-lg bg-amber-500 px-3 py-2 text-xs font-semibold text-slate-950 shadow-lg">
+    Offline Mode — Reconnect to load live visitor records.
+  </div>
 
   <!-- Loading Gate -->
   <section id="loadingView" class="min-h-[75vh] flex items-center justify-center px-4">
@@ -106,7 +303,7 @@
       <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5 text-xs space-y-1.5">
         <div class="flex items-center justify-between gap-2">
           <span class="text-slate-400">Authorized Admin</span>
-          <span class="font-mono text-amber-300">shittustore360@gmail.com</span>
+          <span class="font-mono text-amber-300 truncate">shittustore360@gmail.com</span>
         </div>
         <div class="flex items-center justify-between gap-2">
           <span class="text-slate-400">Tracked Telemetry</span>
@@ -121,7 +318,7 @@
         <button
           id="switchAccountBtn"
           type="button"
-          class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold cursor-pointer"
+          class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold cursor-pointer"
         >
           Sign Out &amp; Switch Account
         </button>
@@ -131,7 +328,7 @@
         <button
           id="signInBtn"
           type="button"
-          class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+          class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
         >
           Sign In With Google (Admin)
         </button>
@@ -147,10 +344,22 @@
   </section>
 
   <!-- Main Dashboard -->
-  <main id="dashboardView" class="hidden max-w-[1520px] mx-auto px-4 sm:px-6 py-5 space-y-5">
+  <main id="dashboardView" class="hidden max-w-[1520px] mx-auto px-3.5 sm:px-6 pt-4 pb-24 md:pb-6 space-y-4 sm:space-y-5">
+    <!-- Filter Strip -->
+    <div class="flex flex-wrap items-center justify-between gap-2.5">
+      <select
+        id="pageFilterSelect"
+        aria-label="Filter analytics by page"
+        class="flex-1 sm:flex-initial min-w-[180px] px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-lg bg-[#0F172A] border border-slate-700 text-xs text-slate-100 focus:outline-none focus:border-amber-400"
+      >
+        <option value="all">All Tracked Pages</option>
+      </select>
+      <p id="autoRefreshLabel" class="text-[11px] font-mono text-slate-400 hidden sm:block"></p>
+    </div>
+
     <!-- Demo Banner -->
-    <div id="demoBanner" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/35 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
-      <span>Viewing local sample sessions only. Sign in with shittustore360@gmail.com to view live visitor IPs and Firestore telemetry.</span>
+    <div id="demoBanner" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/35 px-3.5 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
+      <span>Viewing sample sessions. Sign in with shittustore360@gmail.com for live visitor IPs.</span>
       <button id="backToGateBtn" type="button" class="underline font-semibold text-amber-100 hover:text-white cursor-pointer">
         Back to Sign-In Gate
       </button>
@@ -160,53 +369,53 @@
     <div id="dashboardErrorBanner" class="hidden rounded-xl bg-rose-950/60 border border-rose-500/40 px-4 py-3 text-xs text-rose-200"></div>
 
     <!-- Empty Live Data Banner -->
-    <div id="emptyLiveBanner" class="hidden rounded-xl bg-[#0F172A] border border-slate-800 p-5 flex flex-wrap items-center justify-between gap-4">
+    <div id="emptyLiveBanner" class="hidden rounded-xl bg-[#0F172A] border border-slate-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
       <div class="space-y-1">
         <h3 class="text-sm font-semibold text-white">No live visitor sessions recorded yet</h3>
         <p class="text-xs text-slate-400">
-          Once visitors open your updated GitHub Pages sales pages, their IP, dwell time, exit zone, and clicks appear here automatically. You can also load 10 sample sessions to verify the heatmap right away.
+          Once visitors open your updated GitHub Pages sales pages, their IP, dwell time, exit zone, and clicks appear here automatically.
         </p>
       </div>
       <button
         id="emptySeedBtn"
         type="button"
-        class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-semibold cursor-pointer"
+        class="px-3.5 py-2.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-semibold cursor-pointer"
       >
         Load 10 Sample Sessions
       </button>
     </div>
 
     <!-- Executive KPI Strip -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">
-      <div class="rounded-xl bg-[#0F172A] border border-slate-800 p-4">
-        <p class="text-xs text-slate-400">Visitors &amp; Unique IPs</p>
-        <p id="kpiTotalVisits" class="mt-1.5 text-2xl font-bold text-white tabular-nums">0</p>
-        <p id="kpiUniqueIps" class="mt-1 text-xs text-slate-400">0 unique IPs &bull; 0 mobile</p>
+    <section id="kpiStrip" class="grid grid-cols-2 xl:grid-cols-5 gap-2.5 sm:gap-3">
+      <div id="kpiCardVisitors" class="rounded-xl bg-[#0F172A] border border-slate-800 p-3 sm:p-4">
+        <p class="text-[11px] sm:text-xs text-slate-400 truncate">Visitors &amp; IPs</p>
+        <p id="kpiTotalVisits" class="mt-1.5 text-xl sm:text-2xl font-bold text-white tabular-nums">0</p>
+        <p id="kpiUniqueIps" class="mt-1 text-[11px] sm:text-xs text-slate-400 truncate">0 IPs &bull; 0 mobile</p>
       </div>
-      <div class="rounded-xl bg-[#0F172A] border border-slate-800 p-4">
-        <p class="text-xs text-slate-400">CTA Click-Through Rate</p>
-        <p id="kpiCtr" class="mt-1.5 text-2xl font-bold text-emerald-400 tabular-nums">0%</p>
-        <p id="kpiCtrSub" class="mt-1 text-xs text-slate-400">0 clicked &bull; Vol. 2 accept 0%</p>
+      <div id="kpiCardCtr" class="rounded-xl bg-[#0F172A] border border-slate-800 p-3 sm:p-4">
+        <p class="text-[11px] sm:text-xs text-slate-400 truncate">CTA Click Rate</p>
+        <p id="kpiCtr" class="mt-1.5 text-xl sm:text-2xl font-bold text-emerald-400 tabular-nums">0%</p>
+        <p id="kpiCtrSub" class="mt-1 text-[11px] sm:text-xs text-slate-400 truncate">0 clicked &bull; Vol. 2 0%</p>
       </div>
-      <div class="rounded-xl bg-[#0F172A] border border-slate-800 p-4">
-        <p class="text-xs text-slate-400">Avg. Point Before Leaving</p>
-        <p id="kpiExitDepth" class="mt-1.5 text-2xl font-bold text-rose-400 tabular-nums">0%</p>
-        <p id="kpiExitSub" class="mt-1 text-xs text-slate-400">No exits yet</p>
+      <div id="kpiCardExitDepth" class="rounded-xl bg-[#0F172A] border border-slate-800 p-3 sm:p-4">
+        <p class="text-[11px] sm:text-xs text-slate-400 truncate">Avg. Exit Point</p>
+        <p id="kpiExitDepth" class="mt-1.5 text-xl sm:text-2xl font-bold text-rose-400 tabular-nums">0%</p>
+        <p id="kpiExitSub" class="mt-1 text-[11px] sm:text-xs text-slate-400 truncate">No exits yet</p>
       </div>
-      <div class="rounded-xl bg-[#0F172A] border border-slate-800 p-4">
-        <p class="text-xs text-slate-400">Avg. Point Before Clicking</p>
-        <p id="kpiClickDepth" class="mt-1.5 text-2xl font-bold text-amber-300 tabular-nums">—</p>
-        <p id="kpiClickSub" class="mt-1 text-xs text-slate-400">No CTA clicks yet</p>
+      <div id="kpiCardClickDepth" class="rounded-xl bg-[#0F172A] border border-slate-800 p-3 sm:p-4">
+        <p class="text-[11px] sm:text-xs text-slate-400 truncate">Avg. Click Point</p>
+        <p id="kpiClickDepth" class="mt-1.5 text-xl sm:text-2xl font-bold text-amber-300 tabular-nums">—</p>
+        <p id="kpiClickSub" class="mt-1 text-[11px] sm:text-xs text-slate-400 truncate">No CTA clicks yet</p>
       </div>
-      <div class="rounded-xl bg-[#0F172A] border border-slate-800 p-4">
-        <p class="text-xs text-slate-400">Avg. Dwell &amp; Top Zone</p>
-        <p id="kpiDwell" class="mt-1.5 text-2xl font-bold text-sky-300 tabular-nums">0s</p>
-        <p id="kpiDwellSub" class="mt-1 text-xs text-slate-400">Most stayed: —</p>
+      <div id="kpiCardDwell" class="rounded-xl bg-[#0F172A] border border-slate-800 p-3 sm:p-4">
+        <p class="text-[11px] sm:text-xs text-slate-400 truncate">Avg. Dwell Zone</p>
+        <p id="kpiDwell" class="mt-1.5 text-xl sm:text-2xl font-bold text-sky-300 tabular-nums">0s</p>
+        <p id="kpiDwellSub" class="mt-1 text-[11px] sm:text-xs text-slate-400 truncate">Most stayed: —</p>
       </div>
     </section>
 
-    <!-- Sub-Tab Navigation -->
-    <div class="flex items-center gap-5 border-b border-slate-800 text-xs sm:text-sm">
+    <!-- Desktop Sub-Tab Navigation -->
+    <div class="hidden md:flex items-center gap-5 border-b border-slate-800 text-xs sm:text-sm">
       <button
         id="subTabHeatmap"
         type="button"
@@ -223,17 +432,17 @@
       </button>
     </div>
 
-    <!-- PANEL 1: Full-Page Visual Heatmap + Section Engagement -->
+    <!-- PANEL 1: Full-Page Visual Heatmap + Desktop Section Engagement -->
     <section id="panelHeatmap" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       <!-- Heatmap Canvas -->
-      <div class="lg:col-span-8 rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden">
-        <div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <h2 class="text-sm font-semibold text-white">Full-Page Visual Heatmap</h2>
+      <div id="heatmapCard" class="lg:col-span-8 rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden">
+        <div class="px-3.5 sm:px-4 py-3 border-b border-slate-800 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2.5">
+          <div class="flex flex-wrap items-center justify-between sm:justify-start gap-2 w-full sm:w-auto">
+            <h2 class="text-sm font-semibold text-white shrink-0">Full-Page Heatmap</h2>
             <select
               id="heatmapPageSelect"
               aria-label="Heatmap page preview"
-              class="rounded-lg bg-slate-900 border border-slate-700 text-xs font-medium text-slate-100 px-2.5 py-1.5 cursor-pointer"
+              class="w-full sm:w-auto sm:min-w-[190px] rounded-lg bg-slate-900 border border-slate-700 text-xs font-medium text-slate-100 px-2.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 cursor-pointer"
             >
               <option value="afrique-francophone-bundle">Afrique Francophone (3 990 FCFA)</option>
               <option value="nigeria-bundle">Nigeria (₦7,500)</option>
@@ -243,41 +452,48 @@
             </select>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <button id="toggleDwellBtn" type="button" class="px-2.5 py-1.5 rounded-lg border bg-amber-500/15 border-amber-500/50 text-amber-200 font-medium cursor-pointer">
-              Dwell Heat
+          <div class="flex flex-wrap items-center gap-1.5 text-xs w-full sm:w-auto">
+            <button id="toggleDwellBtn" type="button" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg border bg-amber-500/15 border-amber-500/50 text-amber-200 font-medium cursor-pointer">
+              Dwell
             </button>
-            <button id="toggleClicksBtn" type="button" class="px-2.5 py-1.5 rounded-lg border bg-emerald-500/15 border-emerald-500/50 text-emerald-200 font-medium cursor-pointer">
-              Click Map (<span id="clickMapCount">0</span>)
+            <button id="toggleClicksBtn" type="button" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg border bg-emerald-500/15 border-emerald-500/50 text-emerald-200 font-medium cursor-pointer">
+              Clicks (<span id="clickMapCount">0</span>)
             </button>
-            <button id="toggleLinesBtn" type="button" class="px-2.5 py-1.5 rounded-lg border bg-rose-500/15 border-rose-500/50 text-rose-200 font-medium cursor-pointer">
-              Exit &amp; Click Lines
+            <button id="toggleLinesBtn" type="button" class="px-2.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg border bg-rose-500/15 border-rose-500/50 text-rose-200 font-medium cursor-pointer">
+              Lines
             </button>
-            <div class="inline-flex items-center rounded-lg bg-slate-900 border border-slate-800 px-1 py-0.5 ml-1">
-              <button id="zoomOutBtn" type="button" class="px-1.5 py-0.5 text-slate-300 hover:text-white cursor-pointer" aria-label="Zoom out">&minus;</button>
-              <span id="zoomLabel" class="px-1.5 font-mono text-[11px] text-slate-300">58%</span>
-              <button id="zoomInBtn" type="button" class="px-1.5 py-0.5 text-slate-300 hover:text-white cursor-pointer" aria-label="Zoom in">+</button>
+            <div class="inline-flex items-center rounded-lg bg-slate-900 border border-slate-800 px-1 py-0.5">
+              <button id="zoomOutBtn" type="button" class="px-2 py-1 text-slate-300 hover:text-white cursor-pointer" aria-label="Zoom out">&minus;</button>
+              <span id="zoomLabel" class="px-1 font-mono text-[11px] text-slate-300 tabular-nums">58%</span>
+              <button id="zoomInBtn" type="button" class="px-2 py-1 text-slate-300 hover:text-white cursor-pointer" aria-label="Zoom in">+</button>
+              <button id="zoomFitBtn" type="button" class="px-2 py-1 ml-0.5 border-l border-slate-800 text-[11px] font-semibold text-amber-300 hover:text-amber-200 cursor-pointer">Fit</button>
             </div>
           </div>
         </div>
 
         <!-- Legend Bar -->
-        <div class="px-4 py-2 bg-slate-950/60 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-          <div class="flex flex-wrap items-center gap-3">
-            <span>Dwell Intensity:</span>
+        <div class="px-3.5 sm:px-4 py-2 bg-slate-950/60 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <span class="hidden sm:inline">Dwell Intensity:</span>
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500/50 border border-indigo-400"></span>Low</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500/50 border border-sky-400"></span>Moderate</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500/50 border border-sky-400"></span>Mod</span>
             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500/60 border border-amber-400"></span>High</span>
-            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-red-500/65 border border-red-400"></span>Peak Attention</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-red-500/65 border border-red-400"></span>Peak</span>
           </div>
-          <div class="flex items-center gap-3 font-mono">
+          <div class="flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px]">
             <span id="legendExitLine" class="text-rose-300">-- Avg Exit: 0%</span>
             <span id="legendClickLine" class="text-emerald-300">&mdash; Avg Click: —</span>
           </div>
         </div>
 
+        <!-- Tap-to-inspect Click Hotspot Info Bar -->
+        <div id="clickInspectBar" class="hidden px-3.5 py-2 bg-emerald-950/60 border-b border-emerald-500/30 flex items-center justify-between gap-2 text-xs text-emerald-100">
+          <span id="clickInspectText" class="truncate"></span>
+          <button id="closeClickInspectBtn" type="button" class="text-emerald-300 hover:text-white px-2 py-0.5 cursor-pointer">&times;</button>
+        </div>
+
         <!-- Scaled Full-Page Viewport -->
-        <div id="heatmapScrollBox" class="relative overflow-auto bg-[#070B14] p-4 max-h-[760px]">
+        <div id="heatmapScrollBox" class="relative overflow-auto bg-[#070B14] p-2.5 sm:p-4 max-h-[68vh] sm:max-h-[760px]">
           <div id="heatmapCanvasWrap" class="relative mx-auto rounded-lg overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-950">
             <iframe
               id="heatmapIframe"
@@ -291,17 +507,17 @@
         </div>
       </div>
 
-      <!-- Right Sidebar: Ranked Section Engagement -->
-      <aside class="lg:col-span-4 rounded-xl bg-[#0F172A] border border-slate-800 p-4 space-y-3">
+      <!-- Ranked Section Engagement (Right column on lg+, full-width on mobile when Sections tab is active) -->
+      <aside id="sectionAside" class="hidden md:block lg:col-span-4 rounded-xl bg-[#0F172A] border border-slate-800 p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-semibold text-white">Section Engagement</h2>
-            <p class="text-[11px] text-slate-400">Click a section to jump on the heatmap</p>
+            <p class="text-[11px] text-slate-400">Tap a section to jump on the heatmap</p>
           </div>
           <select
             id="sectionSortSelect"
             aria-label="Sort sections"
-            class="rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 px-2 py-1 cursor-pointer"
+            class="rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 px-2.5 py-1.5 min-h-[36px] sm:min-h-0 cursor-pointer"
           >
             <option value="page-order">Page Order</option>
             <option value="dwell">Most Stayed</option>
@@ -310,25 +526,30 @@
           </select>
         </div>
 
-        <div id="sectionList" class="space-y-2 max-h-[680px] overflow-y-auto pr-1"></div>
+        <div id="sectionList" class="space-y-2 md:max-h-[680px] md:overflow-y-auto pr-0.5"></div>
       </aside>
     </section>
 
-    <!-- PANEL 2: Visitor IP Log -->
+    <!-- PANEL 2: Visitor IP Log (Mobile Touch Cards + Desktop Table) -->
     <section id="panelVisitors" class="hidden rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden">
-      <div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div class="px-3.5 sm:px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-sm font-semibold text-white">Visitor IP &amp; Session Log</h2>
-          <p class="text-xs text-slate-400">Individual visitor IP addresses, dwell duration, exit section, and CTA clicks</p>
+          <p class="text-xs text-slate-400">Tap any visitor to inspect section dwell &amp; recorded clicks</p>
         </div>
         <input
           id="visitorSearchInput"
           type="search"
           placeholder="Search IP, page, exit section..."
-          class="w-full sm:w-64 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+          class="w-full sm:w-64 px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
         />
       </div>
-      <div class="overflow-x-auto">
+
+      <!-- Mobile Touch Card List -->
+      <div id="visitorMobileList" class="md:hidden divide-y divide-slate-800/80"></div>
+
+      <!-- Desktop Table -->
+      <div class="hidden md:block overflow-x-auto">
         <table class="w-full text-left text-xs">
           <thead class="bg-slate-950/80 text-slate-400 border-b border-slate-800">
             <tr>
@@ -346,6 +567,30 @@
       </div>
     </section>
   </main>
+
+  <!-- Fixed Mobile Bottom Navigation Bar -->
+  <nav
+    id="mobileBottomNav"
+    aria-label="Mobile analytics navigation"
+    class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-t border-slate-800 grid grid-cols-4 h-16 pb-[env(safe-area-inset-bottom)]"
+  >
+    <button id="mobNavHeatmap" type="button" class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-semibold text-amber-300 cursor-pointer">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+      <span>Heatmap</span>
+    </button>
+    <button id="mobNavSections" type="button" class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-medium text-slate-400 cursor-pointer">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span>Sections</span>
+    </button>
+    <button id="mobNavVisitors" type="button" class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-medium text-slate-400 cursor-pointer">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Visitors</span>
+    </button>
+    <button id="mobNavConfigure" type="button" class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-medium text-slate-400 cursor-pointer">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+      <span>Configure</span>
+    </button>
+  </nav>
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
@@ -384,6 +629,7 @@
     const PAGE_SECTIONS = [{"id":"hero","order":1,"label":"Hero & Christmas Offer","shortLabel":"Hero","approxStartPct":0,"approxEndPct":9},{"id":"reflection","order":2,"label":"Honest Reflection Hook","shortLabel":"Reflection","approxStartPct":9,"approxEndPct":16},{"id":"heritage","order":3,"label":"East African Traditions","shortLabel":"Heritage","approxStartPct":16,"approxEndPct":24},{"id":"kachabali-inside","order":4,"label":"Inside Kachabali (6 Lessons)","shortLabel":"Inside Kachabali","approxStartPct":24,"approxEndPct":35},{"id":"all-ages","order":5,"label":"Never Too Young or Too Old","shortLabel":"All Ages","approxStartPct":35,"approxEndPct":41},{"id":"seven-nights","order":6,"label":"7-Night Practical Guide","shortLabel":"7-Night Guide","approxStartPct":41,"approxEndPct":49},{"id":"bonus-book","order":7,"label":"Free Gift: Nature’s Hidden Secrets Vol. 1","shortLabel":"Bonus Vol. 1","approxStartPct":49,"approxEndPct":63},{"id":"qualification","order":8,"label":"Is This Right For You?","shortLabel":"Qualification","approxStartPct":63,"approxEndPct":69},{"id":"testimonials","order":9,"label":"Verified Reader Testimonials","shortLabel":"Testimonials","approxStartPct":69,"approxEndPct":79},{"id":"offer","order":10,"label":"Complete Offer Box (3,990 FCFA)","shortLabel":"Offer Box","approxStartPct":79,"approxEndPct":86},{"id":"privacy","order":11,"label":"Privacy & Discreet Delivery","shortLabel":"Privacy","approxStartPct":86,"approxEndPct":90},{"id":"faq","order":12,"label":"Frequently Asked Questions","shortLabel":"FAQ","approxStartPct":90,"approxEndPct":96},{"id":"closing-cta","order":13,"label":"Closing Banner & Dual 3D Showcase","shortLabel":"Closing CTA","approxStartPct":96,"approxEndPct":100}];
     const SECTION_LABEL_MAP = new Map(PAGE_SECTIONS.map((s) => [s.id, s.shortLabel]));
     const IFRAME_VIRTUAL_WIDTH = 1120;
+    const PREFS_STORAGE_KEY = 'kachabali_admin_prefs_v1';
 
     const HEATMAP_URLS = {
       'afrique-francophone-bundle': './afrique-francophone-bundle.html?heatmap=1',
@@ -392,6 +638,121 @@
       'kenya-bundle': './kenya-bundle.html?heatmap=1',
       'english-bundle-upsell': './english-bundle-upsell.html?heatmap=1',
     };
+
+    const KPI_META = [
+      { id: 'visitors', elId: 'kpiCardVisitors', label: 'Visitors & Unique IPs' },
+      { id: 'ctr', elId: 'kpiCardCtr', label: 'CTA Click-Through Rate' },
+      { id: 'exitDepth', elId: 'kpiCardExitDepth', label: 'Avg. Point Before Leaving' },
+      { id: 'clickDepth', elId: 'kpiCardClickDepth', label: 'Avg. Point Before Clicking' },
+      { id: 'dwell', elId: 'kpiCardDwell', label: 'Avg. Dwell & Top Zone' },
+    ];
+
+    const DEFAULT_PREFS = {
+      defaultPageFilter: 'all',
+      defaultTab: 'heatmap',
+      kpiDensity: 'compact',
+      visibleKpis: {
+        visitors: true,
+        ctr: true,
+        exitDepth: true,
+        clickDepth: true,
+        dwell: true,
+      },
+      heatmapAutoFit: true,
+      defaultShowDwell: true,
+      defaultShowClicks: true,
+      defaultShowLines: true,
+      autoRefreshSeconds: 0,
+    };
+
+    function sanitizePrefs(raw) {
+      const src = raw && typeof raw === 'object' ? raw : {};
+      const vis = src.visibleKpis && typeof src.visibleKpis === 'object' ? src.visibleKpis : {};
+      const visibleKpis = {
+        visitors: typeof vis.visitors === 'boolean' ? vis.visitors : true,
+        ctr: typeof vis.ctr === 'boolean' ? vis.ctr : true,
+        exitDepth: typeof vis.exitDepth === 'boolean' ? vis.exitDepth : true,
+        clickDepth: typeof vis.clickDepth === 'boolean' ? vis.clickDepth : true,
+        dwell: typeof vis.dwell === 'boolean' ? vis.dwell : true,
+      };
+      if (!Object.values(visibleKpis).some(Boolean)) visibleKpis.visitors = true;
+      return {
+        defaultPageFilter:
+          src.defaultPageFilter === 'all' || HEATMAP_URLS[src.defaultPageFilter]
+            ? src.defaultPageFilter
+            : 'all',
+        defaultTab: ['heatmap', 'sections', 'visitors'].includes(src.defaultTab)
+          ? src.defaultTab
+          : 'heatmap',
+        kpiDensity: src.kpiDensity === 'comfortable' ? 'comfortable' : 'compact',
+        visibleKpis,
+        heatmapAutoFit: typeof src.heatmapAutoFit === 'boolean' ? src.heatmapAutoFit : true,
+        defaultShowDwell: typeof src.defaultShowDwell === 'boolean' ? src.defaultShowDwell : true,
+        defaultShowClicks: typeof src.defaultShowClicks === 'boolean' ? src.defaultShowClicks : true,
+        defaultShowLines: typeof src.defaultShowLines === 'boolean' ? src.defaultShowLines : true,
+        autoRefreshSeconds: [0, 30, 60, 300].includes(Number(src.autoRefreshSeconds))
+          ? Number(src.autoRefreshSeconds)
+          : 0,
+      };
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = window.localStorage.getItem(PREFS_STORAGE_KEY);
+        return raw ? sanitizePrefs(JSON.parse(raw)) : sanitizePrefs(DEFAULT_PREFS);
+      } catch {
+        return sanitizePrefs(DEFAULT_PREFS);
+      }
+    }
+
+    function savePrefs(p) {
+      try {
+        window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(p));
+      } catch {}
+    }
+
+    function computeFitScale(containerWidth) {
+      if (!Number.isFinite(containerWidth) || containerWidth <= 0) return 0.58;
+      const usable = Math.max(200, containerWidth - 24);
+      const raw = usable / IFRAME_VIRTUAL_WIDTH;
+      return Math.round(Math.max(0.24, Math.min(0.72, raw)) * 100) / 100;
+    }
+
+    // RFC 4180 + formula-injection safe CSV cell encoder
+    function escapeCsvCell(value) {
+      if (value === null || value === undefined) return '';
+      let str = String(value);
+      if (/^[=+\-@\t\r]/.test(str)) str = "'" + str;
+      if (/[",\n\r]/.test(str)) return '"' + str.replace(/"/g, '""') + '"';
+      return str;
+    }
+
+    function csvRow(cells) {
+      return cells.map(escapeCsvCell).join(',');
+    }
+
+    function formatExportStamp() {
+      const d = new Date();
+      return (
+        d.getFullYear() +
+        '-' +
+        String(d.getMonth() + 1).padStart(2, '0') +
+        '-' +
+        String(d.getDate()).padStart(2, '0')
+      );
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
 
     const app = initializeApp(FIREBASE_CONFIG);
     const db = getFirestore(app, FIREBASE_CONFIG.firestoreDatabaseId);
@@ -420,22 +781,31 @@
       }
     })();
 
+    const initialPrefs = loadPrefs();
+
     // State
     const state = {
+      prefs: initialPrefs,
       user: null,
       isAdmin: false,
       previewDemo: false,
       sessions: [],
-      pageFilter: 'all',
-      heatmapPage: 'afrique-francophone-bundle',
-      subTab: 'heatmap',
+      pageFilter: initialPrefs.defaultPageFilter,
+      heatmapPage: HEATMAP_URLS[initialPrefs.defaultPageFilter]
+        ? initialPrefs.defaultPageFilter
+        : 'afrique-francophone-bundle',
+      subTab: initialPrefs.defaultTab,
       sectionSort: 'page-order',
       searchQuery: '',
-      showDwell: true,
-      showClicks: true,
-      showLines: true,
+      expandedSessionId: null,
+      showDwell: initialPrefs.defaultShowDwell,
+      showClicks: initialPrefs.defaultShowClicks,
+      showLines: initialPrefs.defaultShowLines,
+      manualZoom: false,
       scale: 0.58,
       geometry: null,
+      lastSummary: null,
+      refreshTimerId: null,
     };
 
     // DOM refs
@@ -444,10 +814,20 @@
     const authGateView = el('authGateView');
     const dashboardView = el('dashboardView');
     const headerControls = el('headerControls');
+    const mobileBottomNav = el('mobileBottomNav');
     const authErrorBox = el('authErrorBox');
     const unauthorizedBox = el('unauthorizedBox');
     const unauthorizedText = el('unauthorizedText');
     const dashboardErrorBanner = el('dashboardErrorBanner');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = el('exportToast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
 
     function formatDuration(ms) {
       if (!Number.isFinite(ms) || ms <= 0) return '0s';
@@ -490,6 +870,9 @@
         pageKey: String(d.pageKey || 'unknown'),
         ip: String(d.ip || 'unknown'),
         deviceType: String(d.deviceType || 'desktop'),
+        viewportWidth: Number(d.viewportWidth || 0),
+        viewportHeight: Number(d.viewportHeight || 0),
+        referrer: String(d.referrer || 'direct'),
         startedAtMs: toMillis(d.startedAt),
         totalDwellMs: Number(d.totalDwellMs || 0),
         maxScrollPct: Number(d.maxScrollPct || 0),
@@ -526,6 +909,9 @@
           pageKey: r.pageKey,
           ip: r.ip,
           deviceType: r.device,
+          viewportWidth: r.device === 'mobile' ? 390 : 1440,
+          viewportHeight: r.device === 'mobile' ? 844 : 900,
+          referrer: 'https://m.facebook.com/',
           startedAtMs: now - (i + 1) * 18 * 60 * 1000,
           totalDwellMs,
           maxScrollPct: r.exitPct,
@@ -631,21 +1017,141 @@
       };
     }
 
+    function exportVisitorsCsv() {
+      if (!state.lastSummary) return;
+      const header = csvRow([
+        'Session ID',
+        'Started At (ISO)',
+        'Visitor IP',
+        'Page Key',
+        'Device',
+        'Viewport',
+        'Total Dwell (s)',
+        'Max Scroll (%)',
+        'Exit Scroll (%)',
+        'Exit Section',
+        'Clicked CTA',
+        'First Click Scroll (%)',
+        'First Click Section',
+        'Volume 2 Upsell',
+        'Total Clicks',
+        'Referrer',
+      ]);
+      const lines = state.lastSummary.filtered.map((s) =>
+        csvRow([
+          s.sessionId,
+          s.startedAtMs ? new Date(s.startedAtMs).toISOString() : '',
+          s.ip,
+          s.pageKey,
+          s.deviceType,
+          s.viewportWidth && s.viewportHeight ? s.viewportWidth + 'x' + s.viewportHeight : '',
+          Math.round((s.totalDwellMs / 1000) * 10) / 10,
+          Math.round(s.maxScrollPct * 10) / 10,
+          Math.round(s.exitScrollPct * 10) / 10,
+          SECTION_LABEL_MAP.get(s.exitSection) || s.exitSection,
+          s.didClickCta ? 'Yes' : 'No',
+          s.didClickCta && s.firstClickScrollPct >= 0 ? Math.round(s.firstClickScrollPct * 10) / 10 : '',
+          s.didClickCta && s.firstClickSection !== 'none'
+            ? SECTION_LABEL_MAP.get(s.firstClickSection) || s.firstClickSection
+            : '',
+          s.upsellChoice,
+          s.clicks.length,
+          s.referrer,
+        ])
+      );
+      const filename = 'kachabali-visitors-' + state.pageFilter + '-' + formatExportStamp() + '.csv';
+      triggerDownload([header, ...lines].join('\r\n'), filename, 'text/csv;charset=utf-8');
+      el('exportMenu').classList.add('hidden');
+      showToast('Exported ' + filename);
+    }
+
+    function exportSectionsCsv() {
+      if (!state.lastSummary) return;
+      const header = csvRow([
+        'Order',
+        'Section ID',
+        'Section Name',
+        'Avg Dwell (s)',
+        'Reach (%)',
+        'Exit Count',
+        'Exit Rate (%)',
+        'CTA Clicks',
+        'Dwell Intensity (0-100)',
+      ]);
+      const lines = state.lastSummary.sections.map((sec) =>
+        csvRow([
+          sec.order,
+          sec.id,
+          sec.shortLabel,
+          Math.round((sec.avgDwellMs / 1000) * 10) / 10,
+          sec.reachPct,
+          sec.exitCount,
+          sec.exitRatePct,
+          sec.ctaClickCount,
+          Math.round(sec.heatIntensity * 100),
+        ])
+      );
+      const filename = 'kachabali-heatmap-sections-' + state.pageFilter + '-' + formatExportStamp() + '.csv';
+      triggerDownload([header, ...lines].join('\r\n'), filename, 'text/csv;charset=utf-8');
+      el('exportMenu').classList.add('hidden');
+      showToast('Exported ' + filename);
+    }
+
+    function exportJsonReport() {
+      if (!state.lastSummary) return;
+      const s = state.lastSummary;
+      const report = {
+        exportedAt: new Date().toISOString(),
+        pageFilter: state.pageFilter,
+        overview: {
+          totalVisitors: s.total,
+          uniqueIps: s.uniqueIps,
+          mobileVisitors: s.mobile,
+          ctaClickers: s.clickers,
+          ctaClickRatePct: s.ctrPct,
+          upsellAcceptRatePct: s.upsellAcceptPct,
+          avgSessionDwellMs: s.avgDwellMs,
+          avgExitScrollPct: s.avgExitPct,
+          avgNonClickerExitScrollPct: s.avgNonClickExitPct,
+          avgClickScrollPct: s.avgClickPct,
+          topDwellSection: s.topDwellLabel,
+          topExitSection: s.topExitLabel,
+          topClickSection: s.topClickLabel,
+        },
+        sections: s.sections,
+        sessions: s.filtered,
+      };
+      const filename = 'kachabali-analytics-report-' + state.pageFilter + '-' + formatExportStamp() + '.json';
+      triggerDownload(JSON.stringify(report, null, 2), filename, 'application/json;charset=utf-8');
+      el('exportMenu').classList.add('hidden');
+      showToast('Exported ' + filename);
+    }
+
     function heatStyle(intensity) {
-      if (intensity >= 0.78) return { bg: 'rgba(239,68,68,0.34)', border: 'rgba(248,113,113,0.85)', tagBg: '#DC2626', label: 'PEAK DWELL' };
-      if (intensity >= 0.52) return { bg: 'rgba(245,158,11,0.30)', border: 'rgba(251,191,36,0.80)', tagBg: '#D97706', label: 'HIGH DWELL' };
-      if (intensity >= 0.25) return { bg: 'rgba(14,165,233,0.22)', border: 'rgba(56,189,248,0.65)', tagBg: '#0284C7', label: 'MODERATE' };
-      if (intensity > 0) return { bg: 'rgba(99,102,241,0.14)', border: 'rgba(129,140,248,0.45)', tagBg: '#4F46E5', label: 'LOW DWELL' };
-      return { bg: 'rgba(15,23,42,0.20)', border: 'rgba(148,163,184,0.28)', tagBg: '#334155', label: 'NO DATA' };
+      if (intensity >= 0.78) return { bg: 'rgba(239,68,68,0.34)', border: 'rgba(248,113,113,0.85)', tagBg: '#DC2626', label: 'PEAK' };
+      if (intensity >= 0.52) return { bg: 'rgba(245,158,11,0.30)', border: 'rgba(251,191,36,0.80)', tagBg: '#D97706', label: 'HIGH' };
+      if (intensity >= 0.25) return { bg: 'rgba(14,165,233,0.22)', border: 'rgba(56,189,248,0.65)', tagBg: '#0284C7', label: 'MOD' };
+      if (intensity > 0) return { bg: 'rgba(99,102,241,0.14)', border: 'rgba(129,140,248,0.45)', tagBg: '#4F46E5', label: 'LOW' };
+      return { bg: 'rgba(15,23,42,0.20)', border: 'rgba(148,163,184,0.28)', tagBg: '#334155', label: 'NONE' };
+    }
+
+    function applyAutoFitScale() {
+      if (!state.prefs.heatmapAutoFit || state.manualZoom) return;
+      const box = el('heatmapScrollBox');
+      if (!box) return;
+      const w = box.clientWidth;
+      if (w > 0) state.scale = computeFitScale(w);
     }
 
     function renderHeatmap(summary) {
+      applyAutoFitScale();
       const iframe = el('heatmapIframe');
       const wrap = el('heatmapCanvasWrap');
       const overlay = el('heatmapOverlayLayer');
       const docHeight = state.geometry ? state.geometry.docHeight : 7600;
       const scaledW = Math.round(IFRAME_VIRTUAL_WIDTH * state.scale);
       const scaledH = Math.round(docHeight * state.scale);
+      const compactLabels = scaledW < 480;
 
       wrap.style.width = scaledW + 'px';
       wrap.style.height = scaledH + 'px';
@@ -655,8 +1161,8 @@
 
       el('zoomLabel').textContent = Math.round(state.scale * 100) + '%';
       el('clickMapCount').textContent = String(summary.clicks.length);
-      el('legendExitLine').textContent = '-- Avg Exit: ' + summary.avgExitPct + '%';
-      el('legendClickLine').textContent = '— Avg Click: ' + (summary.avgClickPct !== null ? summary.avgClickPct + '%' : '—');
+      el('legendExitLine').textContent = '-- Exit: ' + summary.avgExitPct + '%';
+      el('legendClickLine').textContent = '— Click: ' + (summary.avgClickPct !== null ? summary.avgClickPct + '%' : '—');
 
       overlay.replaceChildren();
       const metricsById = new Map(summary.sections.map((s) => [s.id, s]));
@@ -682,22 +1188,27 @@
           band.style.background = hs.bg;
           band.style.borderTop = '1px solid ' + hs.border;
           band.style.borderBottom = '1px solid ' + hs.border;
-          band.style.padding = '6px 10px';
+          band.style.padding = compactLabels ? '3px 6px' : '6px 10px';
           band.style.display = 'flex';
           band.style.justifyContent = 'space-between';
           band.style.alignItems = 'flex-start';
+          band.style.gap = '4px';
 
           const leftBadge = document.createElement('span');
-          leftBadge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-950/90 border border-white/15 text-[11px] font-medium text-white shadow';
+          leftBadge.className = compactLabels
+            ? 'inline-flex items-center px-1.5 py-0.5 rounded bg-slate-950/90 border border-white/15 text-[10px] font-medium text-white shadow truncate max-w-[75%]'
+            : 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-950/90 border border-white/15 text-[11px] font-medium text-white shadow';
           const label = m ? m.shortLabel : r.id;
           const dwellStr = m ? formatDuration(m.avgDwellMs) : '0s';
           const exitStr = m ? m.exitRatePct + '% exits' : '0% exits';
           const ctaStr = m && m.ctaClickCount > 0 ? ' · ' + m.ctaClickCount + ' CTA' : '';
-          leftBadge.textContent = label + ' · ' + dwellStr + ' avg · ' + exitStr + ctaStr;
+          leftBadge.textContent = compactLabels
+            ? label + ' · ' + dwellStr
+            : label + ' · ' + dwellStr + ' avg · ' + exitStr + ctaStr;
 
           const rightBadge = document.createElement('span');
           rightBadge.style.background = hs.tagBg;
-          rightBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wider text-white shadow';
+          rightBadge.className = 'px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold tracking-wider text-white shadow shrink-0';
           rightBadge.textContent = hs.label;
 
           band.append(leftBadge, rightBadge);
@@ -707,18 +1218,34 @@
 
       if (state.showClicks) {
         for (const c of summary.clicks) {
-          const dot = document.createElement('div');
+          const dot = document.createElement('button');
+          dot.type = 'button';
           dot.title = c.label + ' (' + c.yPct.toFixed(1) + '% depth)';
+          dot.setAttribute('aria-label', c.label + ' at ' + c.yPct.toFixed(1) + '% page depth');
           dot.style.position = 'absolute';
           dot.style.left = c.xPct + '%';
           dot.style.top = c.yPct + '%';
           dot.style.transform = 'translate(-50%, -50%)';
-          dot.style.width = c.isCta ? '18px' : '12px';
-          dot.style.height = c.isCta ? '18px' : '12px';
+          dot.style.width = c.isCta ? '20px' : '14px';
+          dot.style.height = c.isCta ? '20px' : '14px';
           dot.style.borderRadius = '9999px';
-          dot.style.background = c.isCta ? 'rgba(16,185,129,0.88)' : 'rgba(251,191,36,0.78)';
+          dot.style.background = c.isCta ? 'rgba(16,185,129,0.9)' : 'rgba(251,191,36,0.82)';
           dot.style.border = '2px solid #FFFFFF';
           dot.style.boxShadow = c.isCta ? '0 0 14px rgba(16,185,129,0.9)' : '0 0 10px rgba(251,191,36,0.8)';
+          dot.style.cursor = 'pointer';
+          dot.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const secName = SECTION_LABEL_MAP.get(c.sectionId) || c.sectionId;
+            el('clickInspectText').textContent =
+              (c.isCta ? 'CTA Click: ' : 'Click: ') +
+              c.label +
+              ' · ' +
+              secName +
+              ' (' +
+              c.yPct.toFixed(1) +
+              '% depth)';
+            el('clickInspectBar').classList.remove('hidden');
+          });
           overlay.appendChild(dot);
         }
       }
@@ -734,14 +1261,14 @@
           line.style.pointerEvents = 'none';
           const pill = document.createElement('span');
           pill.style.background = color;
-          pill.className = 'inline-block ml-2 -mt-3 px-2 py-0.5 rounded text-[10px] font-bold text-slate-950 shadow';
+          pill.className = 'inline-block ml-2 -mt-3 px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-bold text-slate-950 shadow';
           pill.textContent = text;
           line.appendChild(pill);
           overlay.appendChild(line);
         };
-        makeLine(summary.avgExitPct, '#FB7185', 'AVG EXIT DEPTH · ' + summary.avgExitPct + '%', true);
+        makeLine(summary.avgExitPct, '#FB7185', 'AVG EXIT · ' + summary.avgExitPct + '%', true);
         if (summary.avgClickPct !== null) {
-          makeLine(summary.avgClickPct, '#34D399', 'AVG FIRST CTA CLICK · ' + summary.avgClickPct + '%', false);
+          makeLine(summary.avgClickPct, '#34D399', 'AVG CLICK · ' + summary.avgClickPct + '%', false);
         }
       }
     }
@@ -757,10 +1284,15 @@
       for (const s of sorted) {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'w-full text-left rounded-lg bg-slate-900/80 hover:bg-slate-800/80 border border-slate-800 px-3 py-2.5 space-y-1.5 transition-colors cursor-pointer';
+        btn.className = 'w-full text-left rounded-lg bg-slate-900/80 hover:bg-slate-800/80 border border-slate-800 px-3 py-2.5 min-h-[48px] space-y-1.5 transition-colors cursor-pointer';
         btn.addEventListener('click', () => {
-          const band = el('heatmapOverlayLayer').querySelector('[data-section-id="' + s.id + '"]');
-          if (band) band.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (state.subTab === 'sections') {
+            setSubTab('heatmap');
+          }
+          setTimeout(() => {
+            const band = el('heatmapOverlayLayer').querySelector('[data-section-id="' + s.id + '"]');
+            if (band) band.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 40);
         });
 
         const top = document.createElement('div');
@@ -797,9 +1329,12 @@
       }
     }
 
-    function renderVisitorTable(summary) {
+    function renderVisitorViews(summary) {
       const tbody = el('visitorTableBody');
+      const mobileList = el('visitorMobileList');
       tbody.replaceChildren();
+      mobileList.replaceChildren();
+
       const q = state.searchQuery.trim().toLowerCase();
       const rows = summary.filtered.filter((s) => {
         if (!q) return true;
@@ -819,10 +1354,16 @@
         td.textContent = 'No visitor sessions match this filter.';
         tr.appendChild(td);
         tbody.appendChild(tr);
+
+        const emptyMob = document.createElement('p');
+        emptyMob.className = 'px-4 py-8 text-center text-xs text-slate-500';
+        emptyMob.textContent = 'No visitor sessions match this filter.';
+        mobileList.appendChild(emptyMob);
         return;
       }
 
       for (const s of rows) {
+        // Desktop Table Row
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-900/60';
 
@@ -858,7 +1399,272 @@
 
         tr.append(tdIp, tdPage, tdDev, tdDwell, tdExit, tdClick, tdTime);
         tbody.appendChild(tr);
+
+        // Mobile Touch Card
+        const isExpanded = state.expandedSessionId === s.sessionId;
+        const card = document.createElement('div');
+        card.className = 'p-3.5';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left space-y-2 cursor-pointer';
+        btn.addEventListener('click', () => {
+          state.expandedSessionId = isExpanded ? null : s.sessionId;
+          renderVisitorViews(summary);
+        });
+
+        const row1 = document.createElement('div');
+        row1.className = 'flex items-center justify-between gap-2';
+        const ipSpan = document.createElement('span');
+        ipSpan.className = 'font-mono text-xs font-semibold text-white';
+        ipSpan.textContent = s.ip;
+        const devSpan = document.createElement('span');
+        devSpan.className = 'px-2 py-0.5 rounded bg-slate-800 text-[10px] font-medium text-slate-300 capitalize';
+        devSpan.textContent = s.deviceType + ' · ' + formatDuration(s.totalDwellMs);
+        row1.append(ipSpan, devSpan);
+
+        const row2 = document.createElement('div');
+        row2.className = 'flex items-center justify-between gap-2 text-[11px]';
+        const pageSpan = document.createElement('span');
+        pageSpan.className = 'font-mono text-slate-400 truncate';
+        pageSpan.textContent = s.pageKey;
+        const ctaSpan = document.createElement('span');
+        ctaSpan.className = s.didClickCta ? 'font-semibold text-emerald-300 shrink-0' : 'text-slate-500 shrink-0';
+        ctaSpan.textContent = s.didClickCta ? 'CTA ' + Math.round(Math.max(0, s.firstClickScrollPct)) + '%' : 'No CTA';
+        row2.append(pageSpan, ctaSpan);
+
+        const row3 = document.createElement('div');
+        row3.className = 'flex items-center justify-between gap-2 text-[11px] text-rose-300';
+        const exitSpan = document.createElement('span');
+        exitSpan.className = 'truncate';
+        exitSpan.textContent = 'Exit: ' + Math.round(s.exitScrollPct) + '% · ' + (SECTION_LABEL_MAP.get(s.exitSection) || s.exitSection);
+        const expandHint = document.createElement('span');
+        expandHint.className = 'text-slate-500 shrink-0';
+        expandHint.textContent = isExpanded ? 'Hide ▲' : 'Details ▼';
+        row3.append(exitSpan, expandHint);
+
+        btn.append(row1, row2, row3);
+        card.appendChild(btn);
+
+        if (isExpanded) {
+          const detail = document.createElement('div');
+          detail.className = 'mt-2.5 pt-2.5 border-t border-slate-800 space-y-2 text-[11px]';
+
+          const dwellEntries = Object.entries(s.sectionDwellMs).sort((a, b) => b[1] - a[1]);
+          if (dwellEntries.length > 0) {
+            const dwellTitle = document.createElement('p');
+            dwellTitle.className = 'text-[10px] font-semibold uppercase tracking-wider text-slate-400';
+            dwellTitle.textContent = 'Section Dwell';
+            const dwellWrap = document.createElement('div');
+            dwellWrap.className = 'flex flex-wrap gap-1.5';
+            for (const [secId, ms] of dwellEntries) {
+              const chip = document.createElement('span');
+              chip.className = 'px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-slate-200';
+              chip.textContent = (SECTION_LABEL_MAP.get(secId) || secId) + ': ' + formatDuration(ms);
+              dwellWrap.appendChild(chip);
+            }
+            detail.append(dwellTitle, dwellWrap);
+          }
+
+          if (s.clicks.length > 0) {
+            const clickTitle = document.createElement('p');
+            clickTitle.className = 'text-[10px] font-semibold uppercase tracking-wider text-slate-400';
+            clickTitle.textContent = 'Recorded Clicks';
+            const clickWrap = document.createElement('div');
+            clickWrap.className = 'space-y-1';
+            for (const c of s.clicks) {
+              const line = document.createElement('p');
+              line.className = c.isCta ? 'text-emerald-300 font-mono' : 'text-slate-300 font-mono';
+              line.textContent = c.label + ' (' + Math.round(c.yPct) + '% · ' + (SECTION_LABEL_MAP.get(c.sectionId) || c.sectionId) + ')';
+              clickWrap.appendChild(line);
+            }
+            detail.append(clickTitle, clickWrap);
+          }
+
+          const metaLine = document.createElement('p');
+          metaLine.className = 'text-[10px] text-slate-500 font-mono';
+          metaLine.textContent =
+            'Vol. 2: ' + s.upsellChoice + ' · ' + (s.startedAtMs ? new Date(s.startedAtMs).toLocaleString() : '—');
+          detail.appendChild(metaLine);
+          card.appendChild(detail);
+        }
+
+        mobileList.appendChild(card);
       }
+    }
+
+    function applyKpiLayout() {
+      const strip = el('kpiStrip');
+      const vis = state.prefs.visibleKpis;
+      let count = 0;
+      for (const m of KPI_META) {
+        const show = Boolean(vis[m.id]);
+        el(m.elId).classList.toggle('hidden', !show);
+        if (show) count++;
+      }
+      if (state.prefs.kpiDensity === 'compact') {
+        const xlCols = count >= 5 ? 'xl:grid-cols-5' : count === 4 ? 'xl:grid-cols-4' : count === 3 ? 'xl:grid-cols-3' : 'xl:grid-cols-2';
+        strip.className = 'grid grid-cols-2 sm:grid-cols-2 ' + xlCols + ' gap-2.5 sm:gap-3';
+      } else {
+        strip.className = 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3';
+      }
+    }
+
+    function syncAutoRefreshTimer() {
+      if (state.refreshTimerId) {
+        clearInterval(state.refreshTimerId);
+        state.refreshTimerId = null;
+      }
+      const sec = state.prefs.autoRefreshSeconds;
+      const lbl = el('autoRefreshLabel');
+      lbl.textContent = sec > 0 ? 'Auto-refresh: every ' + (sec >= 60 ? sec / 60 + 'm' : sec + 's') : 'Refresh: manual';
+      if (sec > 0 && state.isAdmin) {
+        state.refreshTimerId = setInterval(() => {
+          if (document.visibilityState === 'visible') loadSessions();
+        }, sec * 1000);
+      }
+    }
+
+    function syncOverlayToggleButtons() {
+      const syncBtn = (btn, active, activeClasses) => {
+        btn.className =
+          'px-2.5 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg border font-medium cursor-pointer ' +
+          (active ? activeClasses : 'bg-slate-900 border-slate-800 text-slate-400');
+      };
+      syncBtn(el('toggleDwellBtn'), state.showDwell, 'bg-amber-500/15 border-amber-500/50 text-amber-200');
+      syncBtn(el('toggleClicksBtn'), state.showClicks, 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200');
+      syncBtn(el('toggleLinesBtn'), state.showLines, 'bg-rose-500/15 border-rose-500/50 text-rose-200');
+    }
+
+    function setSubTab(tab) {
+      state.subTab = tab;
+      const heatActive = tab === 'heatmap' || tab === 'sections';
+      el('subTabHeatmap').className = heatActive
+        ? 'pb-2.5 font-semibold text-amber-300 border-b-2 border-amber-400 cursor-pointer'
+        : 'pb-2.5 font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent cursor-pointer';
+      el('subTabVisitors').className = tab === 'visitors'
+        ? 'pb-2.5 font-semibold text-amber-300 border-b-2 border-amber-400 cursor-pointer'
+        : 'pb-2.5 font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent cursor-pointer';
+
+      const activeMob = 'flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[11px] font-semibold text-amber-300 cursor-pointer';
+      const idleMob = 'flex flex-col items-center justify-center gap-0.5 min-h-[44px] text-[11px] font-medium text-slate-400 cursor-pointer';
+      el('mobNavHeatmap').className = tab === 'heatmap' ? activeMob : idleMob;
+      el('mobNavSections').className = tab === 'sections' ? activeMob : idleMob;
+      el('mobNavVisitors').className = tab === 'visitors' ? activeMob : idleMob;
+
+      // Mobile view switches cleanly between Heatmap card and Section aside while Desktop keeps both visible
+      if (tab === 'sections') {
+        el('panelHeatmap').classList.remove('hidden');
+        el('panelVisitors').classList.add('hidden');
+        el('heatmapCard').className = 'hidden md:block lg:col-span-8 rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden';
+        el('sectionAside').className = 'block lg:col-span-4 rounded-xl bg-[#0F172A] border border-slate-800 p-4 space-y-3';
+      } else if (tab === 'heatmap') {
+        el('panelHeatmap').classList.remove('hidden');
+        el('panelVisitors').classList.add('hidden');
+        el('heatmapCard').className = 'block lg:col-span-8 rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden';
+        el('sectionAside').className = 'hidden md:block lg:col-span-4 rounded-xl bg-[#0F172A] border border-slate-800 p-4 space-y-3';
+      } else {
+        el('panelHeatmap').classList.add('hidden');
+        el('panelVisitors').classList.remove('hidden');
+      }
+      renderAll();
+    }
+
+    function renderConfigSheetControls() {
+      el('cfgDefaultPage').value = state.prefs.defaultPageFilter;
+      el('sheetSessionCount').textContent = (state.lastSummary ? state.lastSummary.filtered.length : 0) + ' sessions';
+
+      document.querySelectorAll('.cfg-tab-btn').forEach((btn) => {
+        const active = btn.dataset.cfgTab === state.prefs.defaultTab;
+        btn.className = 'cfg-tab-btn px-2 py-2.5 min-h-[40px] rounded-xl border text-xs font-medium cursor-pointer ' +
+          (active ? 'bg-amber-400/15 border-amber-400/50 text-amber-200 font-semibold' : 'bg-slate-900 border-slate-800 text-slate-400');
+      });
+
+      const compactActive = state.prefs.kpiDensity === 'compact';
+      el('cfgDensityCompact').className = 'px-2.5 py-1 rounded-md font-semibold cursor-pointer ' + (compactActive ? 'bg-amber-400 text-slate-950' : 'text-slate-400');
+      el('cfgDensityComfortable').className = 'px-2.5 py-1 rounded-md font-semibold cursor-pointer ' + (!compactActive ? 'bg-amber-400 text-slate-950' : 'text-slate-400');
+
+      const kpiWrap = el('cfgKpiToggles');
+      kpiWrap.replaceChildren();
+      const enabledCount = Object.values(state.prefs.visibleKpis).filter(Boolean).length;
+      for (const m of KPI_META) {
+        const checked = Boolean(state.prefs.visibleKpis[m.id]);
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.setAttribute('role', 'switch');
+        row.setAttribute('aria-checked', String(checked));
+        row.className = 'w-full flex items-center justify-between gap-3 px-3 py-2.5 min-h-[44px] rounded-xl bg-slate-900/80 border border-slate-800 text-left cursor-pointer';
+        const lbl = document.createElement('span');
+        lbl.className = 'text-xs text-slate-200';
+        lbl.textContent = m.label;
+        const track = document.createElement('span');
+        track.className = 'w-9 h-5 rounded-full flex items-center px-0.5 shrink-0 transition-colors ' + (checked ? 'bg-amber-400 justify-end' : 'bg-slate-700 justify-start');
+        const thumb = document.createElement('span');
+        thumb.className = 'w-4 h-4 rounded-full bg-slate-950';
+        track.appendChild(thumb);
+        row.append(lbl, track);
+        row.addEventListener('click', () => {
+          if (checked && enabledCount <= 1) return;
+          state.prefs.visibleKpis[m.id] = !checked;
+          savePrefs(state.prefs);
+          renderConfigSheetControls();
+          applyKpiLayout();
+        });
+        kpiWrap.appendChild(row);
+      }
+
+      const ovWrap = el('cfgOverlayToggles');
+      ovWrap.replaceChildren();
+      const ovItems = [
+        { key: 'heatmapAutoFit', label: 'Auto-fit heatmap width to phone screen' },
+        { key: 'defaultShowDwell', label: 'Show Dwell Heat bands by default' },
+        { key: 'defaultShowClicks', label: 'Show Click Map dots by default' },
+        { key: 'defaultShowLines', label: 'Show Avg Exit & Click lines by default' },
+      ];
+      for (const item of ovItems) {
+        const checked = Boolean(state.prefs[item.key]);
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.setAttribute('role', 'switch');
+        row.setAttribute('aria-checked', String(checked));
+        row.className = 'w-full flex items-center justify-between gap-3 px-3 py-2.5 min-h-[44px] rounded-xl bg-slate-900/80 border border-slate-800 text-left cursor-pointer';
+        const lbl = document.createElement('span');
+        lbl.className = 'text-xs text-slate-200';
+        lbl.textContent = item.label;
+        const track = document.createElement('span');
+        track.className = 'w-9 h-5 rounded-full flex items-center px-0.5 shrink-0 transition-colors ' + (checked ? 'bg-amber-400 justify-end' : 'bg-slate-700 justify-start');
+        const thumb = document.createElement('span');
+        thumb.className = 'w-4 h-4 rounded-full bg-slate-950';
+        track.appendChild(thumb);
+        row.append(lbl, track);
+        row.addEventListener('click', () => {
+          state.prefs[item.key] = !checked;
+          if (item.key === 'heatmapAutoFit' && state.prefs.heatmapAutoFit) state.manualZoom = false;
+          if (item.key === 'defaultShowDwell') state.showDwell = state.prefs.defaultShowDwell;
+          if (item.key === 'defaultShowClicks') state.showClicks = state.prefs.defaultShowClicks;
+          if (item.key === 'defaultShowLines') state.showLines = state.prefs.defaultShowLines;
+          savePrefs(state.prefs);
+          syncOverlayToggleButtons();
+          renderConfigSheetControls();
+          renderAll();
+        });
+        ovWrap.appendChild(row);
+      }
+
+      document.querySelectorAll('.cfg-refresh-btn').forEach((btn) => {
+        const active = Number(btn.dataset.cfgRefresh) === state.prefs.autoRefreshSeconds;
+        btn.className = 'cfg-refresh-btn px-2 py-2 min-h-[40px] rounded-xl border text-xs font-medium cursor-pointer ' +
+          (active ? 'bg-amber-400/15 border-amber-400/50 text-amber-200 font-semibold' : 'bg-slate-900 border-slate-800 text-slate-400');
+      });
+    }
+
+    function openConfigSheet() {
+      renderConfigSheetControls();
+      el('configSheetBackdrop').classList.remove('hidden');
+    }
+
+    function closeConfigSheet() {
+      el('configSheetBackdrop').classList.add('hidden');
     }
 
     function renderAll() {
@@ -867,11 +1673,13 @@
       authGateView.classList.toggle('hidden', showDash);
       dashboardView.classList.toggle('hidden', !showDash);
       headerControls.classList.toggle('hidden', !showDash);
+      mobileBottomNav.classList.toggle('hidden', !showDash);
 
       if (!showDash) return;
 
       const activeList = state.previewDemo && !state.isAdmin ? buildSampleSessions() : state.sessions;
       const summary = aggregate(activeList, state.pageFilter);
+      state.lastSummary = summary;
       const sampleCount = state.sessions.filter((s) => s.isSample).length;
 
       el('demoBanner').classList.toggle('hidden', state.isAdmin || !state.previewDemo);
@@ -897,26 +1705,27 @@
         pf.appendChild(o);
       }
       pf.value = state.pageFilter;
+      el('heatmapPageSelect').value = state.heatmapPage;
+
+      applyKpiLayout();
 
       // KPIs
       el('kpiTotalVisits').textContent = String(summary.total);
-      el('kpiUniqueIps').textContent = summary.uniqueIps + ' unique IPs · ' + summary.mobile + ' mobile';
+      el('kpiUniqueIps').textContent = summary.uniqueIps + ' IPs · ' + summary.mobile + ' mobile';
       el('kpiCtr').textContent = summary.ctrPct + '%';
-      el('kpiCtrSub').textContent = summary.clickers + ' clicked · Vol. 2 accept ' + summary.upsellAcceptPct + '%';
+      el('kpiCtrSub').textContent = summary.clickers + ' clicked · Vol. 2 ' + summary.upsellAcceptPct + '%';
       el('kpiExitDepth').textContent = summary.avgExitPct + '%';
       el('kpiExitSub').textContent = summary.topExitLabel + ' · Non-clickers ' + summary.avgNonClickExitPct + '%';
       el('kpiClickDepth').textContent = summary.avgClickPct !== null ? summary.avgClickPct + '%' : '—';
-      el('kpiClickSub').textContent = summary.clickers > 0 ? 'Top zone: ' + summary.topClickLabel : 'No CTA clicks yet';
+      el('kpiClickSub').textContent = summary.clickers > 0 ? 'Top: ' + summary.topClickLabel : 'No CTA clicks yet';
       el('kpiDwell').textContent = formatDuration(summary.avgDwellMs);
-      el('kpiDwellSub').textContent = 'Most stayed: ' + summary.topDwellLabel;
+      el('kpiDwellSub').textContent = summary.topDwellLabel;
       el('visitorTabCount').textContent = String(summary.filtered.length);
 
-      el('panelHeatmap').classList.toggle('hidden', state.subTab !== 'heatmap');
-      el('panelVisitors').classList.toggle('hidden', state.subTab !== 'visitors');
-
+      syncOverlayToggleButtons();
       renderHeatmap(summary);
       renderSectionsSidebar(summary);
-      renderVisitorTable(summary);
+      renderVisitorViews(summary);
     }
 
     async function loadSessions() {
@@ -992,13 +1801,27 @@
 
     async function handleGoogleSignIn() {
       authErrorBox.classList.add('hidden');
+      authErrorBox.replaceChildren();
       try {
         await signInWithPopup(auth, googleProvider);
       } catch (err) {
         const code = err && err.code ? String(err.code) : '';
         if (code === 'auth/unauthorized-domain') {
-          authErrorBox.textContent =
-            'Add "' + window.location.hostname + '" to Firebase Console → Authentication → Settings → Authorized domains, then sign in again.';
+          const host = window.location.hostname;
+          const settingsUrl =
+            'https://console.firebase.google.com/project/' +
+            encodeURIComponent(FIREBASE_CONFIG.projectId) +
+            '/authentication/settings';
+          const lead = document.createElement('p');
+          lead.textContent =
+            'Domain "' + host + '" is not yet in Firebase Authorized Domains. Open Firebase Auth Settings below, click Authorized domains → Add domain, add "' + host + '", then click Sign In again.';
+          const link = document.createElement('a');
+          link.href = settingsUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'inline-block mt-2 underline font-semibold text-amber-300 hover:text-amber-200';
+          link.textContent = 'Open Firebase Authorized Domains Settings →';
+          authErrorBox.append(lead, link);
         } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
           authErrorBox.textContent = 'Sign-in window was closed. Click the button again to sign in.';
         } else if (code === 'auth/popup-blocked') {
@@ -1036,17 +1859,117 @@
       setTimeout(requestGeometry, 1200);
     });
 
+    // Responsive auto-fit observer
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => {
+        if (state.prefs.heatmapAutoFit && !state.manualZoom && state.lastSummary) {
+          renderHeatmap(state.lastSummary);
+        }
+      });
+      ro.observe(el('heatmapScrollBox'));
+    }
+
     // Wire UI Events
     el('signInBtn').addEventListener('click', handleGoogleSignIn);
     el('signInFromDemoBtn').addEventListener('click', handleGoogleSignIn);
     el('signOutBtn').addEventListener('click', () => signOut(auth));
     el('switchAccountBtn').addEventListener('click', () => signOut(auth));
-    el('samplePreviewBtn').addEventListener('click', () => { state.previewDemo = true; renderAll(); requestGeometry(); });
+    el('samplePreviewBtn').addEventListener('click', () => {
+      state.previewDemo = true;
+      setSubTab(state.prefs.defaultTab);
+      requestGeometry();
+    });
     el('backToGateBtn').addEventListener('click', () => { state.previewDemo = false; renderAll(); });
     el('refreshBtn').addEventListener('click', loadSessions);
     el('seedBtn').addEventListener('click', seedSamples);
     el('emptySeedBtn').addEventListener('click', seedSamples);
     el('clearSamplesBtn').addEventListener('click', clearSamples);
+    el('closeClickInspectBtn').addEventListener('click', () => el('clickInspectBar').classList.add('hidden'));
+
+    // Export menu & sheet buttons
+    el('exportBtn').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const menu = el('exportMenu');
+      const willOpen = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !willOpen);
+      el('exportBtn').setAttribute('aria-expanded', String(willOpen));
+    });
+    document.addEventListener('click', () => {
+      el('exportMenu').classList.add('hidden');
+      el('exportBtn').setAttribute('aria-expanded', 'false');
+    });
+    el('exportVisitorsCsvBtn').addEventListener('click', exportVisitorsCsv);
+    el('exportSectionsCsvBtn').addEventListener('click', exportSectionsCsv);
+    el('exportJsonReportBtn').addEventListener('click', exportJsonReport);
+    el('sheetExportVisitorsBtn').addEventListener('click', exportVisitorsCsv);
+    el('sheetExportSectionsBtn').addEventListener('click', exportSectionsCsv);
+    el('sheetExportJsonBtn').addEventListener('click', exportJsonReport);
+
+    // Configure sheet
+    el('configureBtn').addEventListener('click', openConfigSheet);
+    el('mobNavConfigure').addEventListener('click', openConfigSheet);
+    el('closeConfigBtn').addEventListener('click', closeConfigSheet);
+    el('doneConfigBtn').addEventListener('click', closeConfigSheet);
+    el('configSheetBackdrop').addEventListener('click', (ev) => {
+      if (ev.target === el('configSheetBackdrop')) closeConfigSheet();
+    });
+
+    el('cfgDefaultPage').addEventListener('change', (ev) => {
+      const val = ev.target.value;
+      state.prefs.defaultPageFilter = val;
+      state.pageFilter = val;
+      if (HEATMAP_URLS[val]) {
+        state.heatmapPage = val;
+        state.geometry = null;
+        el('heatmapIframe').src = HEATMAP_URLS[val];
+      }
+      savePrefs(state.prefs);
+      renderConfigSheetControls();
+      renderAll();
+    });
+
+    document.querySelectorAll('.cfg-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.prefs.defaultTab = btn.dataset.cfgTab;
+        savePrefs(state.prefs);
+        renderConfigSheetControls();
+      });
+    });
+
+    el('cfgDensityCompact').addEventListener('click', () => {
+      state.prefs.kpiDensity = 'compact';
+      savePrefs(state.prefs);
+      renderConfigSheetControls();
+      applyKpiLayout();
+    });
+    el('cfgDensityComfortable').addEventListener('click', () => {
+      state.prefs.kpiDensity = 'comfortable';
+      savePrefs(state.prefs);
+      renderConfigSheetControls();
+      applyKpiLayout();
+    });
+
+    document.querySelectorAll('.cfg-refresh-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.prefs.autoRefreshSeconds = Number(btn.dataset.cfgRefresh || 0);
+        savePrefs(state.prefs);
+        renderConfigSheetControls();
+        syncAutoRefreshTimer();
+      });
+    });
+
+    el('resetConfigBtn').addEventListener('click', () => {
+      state.prefs = sanitizePrefs(DEFAULT_PREFS);
+      savePrefs(state.prefs);
+      state.pageFilter = 'all';
+      state.manualZoom = false;
+      state.showDwell = true;
+      state.showClicks = true;
+      state.showLines = true;
+      syncAutoRefreshTimer();
+      renderConfigSheetControls();
+      setSubTab('heatmap');
+    });
 
     el('pageFilterSelect').addEventListener('change', (e) => {
       state.pageFilter = e.target.value;
@@ -1078,45 +2001,46 @@
       renderAll();
     });
 
-    el('subTabHeatmap').addEventListener('click', () => {
-      state.subTab = 'heatmap';
-      el('subTabHeatmap').className = 'pb-2.5 font-semibold text-amber-300 border-b-2 border-amber-400 cursor-pointer';
-      el('subTabVisitors').className = 'pb-2.5 font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent cursor-pointer';
-      renderAll();
-    });
-    el('subTabVisitors').addEventListener('click', () => {
-      state.subTab = 'visitors';
-      el('subTabVisitors').className = 'pb-2.5 font-semibold text-amber-300 border-b-2 border-amber-400 cursor-pointer';
-      el('subTabHeatmap').className = 'pb-2.5 font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent cursor-pointer';
-      renderAll();
-    });
+    el('subTabHeatmap').addEventListener('click', () => setSubTab('heatmap'));
+    el('subTabVisitors').addEventListener('click', () => setSubTab('visitors'));
+    el('mobNavHeatmap').addEventListener('click', () => setSubTab('heatmap'));
+    el('mobNavSections').addEventListener('click', () => setSubTab('sections'));
+    el('mobNavVisitors').addEventListener('click', () => setSubTab('visitors'));
 
-    const syncToggleStyle = (btn, active, activeClasses) => {
-      btn.className = 'px-2.5 py-1.5 rounded-lg border font-medium cursor-pointer ' + (active ? activeClasses : 'bg-slate-900 border-slate-800 text-slate-400');
-    };
     el('toggleDwellBtn').addEventListener('click', () => {
       state.showDwell = !state.showDwell;
-      syncToggleStyle(el('toggleDwellBtn'), state.showDwell, 'bg-amber-500/15 border-amber-500/50 text-amber-200');
       renderAll();
     });
     el('toggleClicksBtn').addEventListener('click', () => {
       state.showClicks = !state.showClicks;
-      syncToggleStyle(el('toggleClicksBtn'), state.showClicks, 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200');
       renderAll();
     });
     el('toggleLinesBtn').addEventListener('click', () => {
       state.showLines = !state.showLines;
-      syncToggleStyle(el('toggleLinesBtn'), state.showLines, 'bg-rose-500/15 border-rose-500/50 text-rose-200');
       renderAll();
     });
     el('zoomOutBtn').addEventListener('click', () => {
-      state.scale = Math.max(0.36, Math.round((state.scale - 0.08) * 100) / 100);
+      state.manualZoom = true;
+      state.scale = Math.max(0.24, Math.round((state.scale - 0.06) * 100) / 100);
       renderAll();
     });
     el('zoomInBtn').addEventListener('click', () => {
-      state.scale = Math.min(0.9, Math.round((state.scale + 0.08) * 100) / 100);
+      state.manualZoom = true;
+      state.scale = Math.min(0.95, Math.round((state.scale + 0.06) * 100) / 100);
       renderAll();
     });
+    el('zoomFitBtn').addEventListener('click', () => {
+      state.manualZoom = false;
+      const box = el('heatmapScrollBox');
+      if (box && box.clientWidth > 0) state.scale = computeFitScale(box.clientWidth);
+      renderAll();
+    });
+
+    // Apply initial heatmap iframe URL if user configured a default market page
+    if (HEATMAP_URLS[state.heatmapPage]) {
+      el('heatmapIframe').src = HEATMAP_URLS[state.heatmapPage];
+    }
+    syncAutoRefreshTimer();
 
     // Auth Listener
     onAuthStateChanged(auth, async (user) => {
@@ -1125,6 +2049,7 @@
       if (!user) {
         state.isAdmin = false;
         state.sessions = [];
+        syncAutoRefreshTimer();
         renderAll();
         return;
       }
@@ -1146,14 +2071,95 @@
         unauthorizedText.textContent =
           'Signed in as ' + (user.email || 'unknown account') + ', which is not authorized. Please sign in with ' + PRIMARY_ADMIN_EMAIL + '.';
         unauthorizedBox.classList.remove('hidden');
+        syncAutoRefreshTimer();
         renderAll();
         return;
       }
 
       state.previewDemo = false;
-      renderAll();
+      syncAutoRefreshTimer();
+      setSubTab(state.prefs.defaultTab);
       await loadSessions();
     });
+
+    // PWA Install, Service Worker & Offline Indicator
+    (function initAdminPwa() {
+      const installBtn = el('pwaInstallBtn');
+      const modal = el('pwaGuideModal');
+      const guideTitle = el('pwaGuideTitle');
+      const guideBody = el('pwaGuideBody');
+      const offlineBanner = el('offlineBanner');
+
+      let deferredPrompt = window.__deferredAdminPwaPrompt || null;
+      const ua = (navigator.userAgent || '').toLowerCase();
+      const isIOS = /iphone|ipad|ipod/.test(ua) || (ua.includes('macintosh') && (navigator.maxTouchPoints || 0) > 1);
+
+      const syncStandalone = () => {
+        const standalone =
+          window.matchMedia('(display-mode: standalone)').matches ||
+          navigator.standalone === true;
+        installBtn.classList.toggle('hidden', standalone);
+      };
+
+      const syncInstallBtnStyle = () => {
+        if (deferredPrompt) {
+          installBtn.className = 'px-2.5 sm:px-3 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-xs font-semibold text-slate-950 cursor-pointer';
+          installBtn.textContent = 'Install App';
+        } else {
+          installBtn.className = 'px-2.5 sm:px-3 py-1.5 min-h-[36px] sm:min-h-0 rounded-lg bg-slate-900 hover:bg-slate-800 border border-amber-400/40 text-xs font-semibold text-amber-300 cursor-pointer';
+          installBtn.textContent = isIOS ? 'Install on iOS' : 'Install App';
+        }
+      };
+
+      syncStandalone();
+      syncInstallBtnStyle();
+
+      window.addEventListener('beforeinstallprompt', (ev) => {
+        ev.preventDefault();
+        deferredPrompt = ev;
+        window.__deferredAdminPwaPrompt = ev;
+        syncInstallBtnStyle();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        window.__deferredAdminPwaPrompt = null;
+        syncStandalone();
+      });
+
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          await deferredPrompt.prompt();
+          const res = await deferredPrompt.userChoice;
+          if (res && res.outcome === 'accepted') {
+            deferredPrompt = null;
+            window.__deferredAdminPwaPrompt = null;
+            syncStandalone();
+          }
+          return;
+        }
+        if (isIOS) {
+          guideTitle.textContent = 'Install on iPhone / iPad';
+          guideBody.textContent = '1. Tap the Share button in Safari. 2. Scroll down and tap Add to Home Screen. 3. Tap Add to launch Kachabali Admin as a standalone app.';
+        } else {
+          guideTitle.textContent = 'Install Kachabali Admin';
+          guideBody.textContent = 'On Android Chrome tap the ⋮ menu → Install app / Add to Home screen. On Desktop Chrome or Edge click the install icon in the address bar. Make sure admin-manifest.webmanifest, admin-sw.js, and the PWA PNG icons are uploaded next to admin.html.';
+        }
+        modal.classList.remove('hidden');
+      });
+
+      el('closePwaGuideBtn').addEventListener('click', () => modal.classList.add('hidden'));
+      el('okPwaGuideBtn').addEventListener('click', () => modal.classList.add('hidden'));
+
+      const syncOnline = () => offlineBanner.classList.toggle('hidden', navigator.onLine);
+      syncOnline();
+      window.addEventListener('online', syncOnline);
+      window.addEventListener('offline', syncOnline);
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./admin-sw.js').catch(() => undefined);
+      }
+    })();
   </script>
 </body>
 </html>
