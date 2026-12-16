@@ -19,6 +19,7 @@
     window.addEventListener('beforeinstallprompt', function (event) {
       event.preventDefault();
       window.__deferredAdminPwaPrompt = event;
+      window.dispatchEvent(new Event('admin-pwa-prompt-available'));
     });
   </script>
   <style>
@@ -34,7 +35,7 @@
 </head>
 <body class="min-h-screen bg-[#0B1120] text-slate-100 antialiased">
   <!-- Top Admin Header -->
-  <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur border-b border-slate-800 px-3.5 sm:px-6 py-2.5 sm:py-3">
+  <header class="sticky top-0 z-40 bg-[#0F172A] border-b border-slate-800 px-3.5 sm:px-6 py-2.5 sm:py-3">
     <div class="max-w-[1520px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-8 h-8 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-300 flex items-center justify-center font-bold text-sm shrink-0">
@@ -60,7 +61,7 @@
         </button>
 
         <div id="headerControls" class="hidden flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <!-- Export Dropdown -->
+          <!-- Export Dropdown (viewport-centered sheet on mobile, auto-aligned popover on sm+) -->
           <div class="relative">
             <button
               id="exportBtn"
@@ -72,15 +73,31 @@
               Export
             </button>
             <div
+              id="exportBackdrop"
+              aria-hidden="true"
+              class="hidden fixed inset-0 z-40 bg-black/55 sm:bg-transparent"
+            ></div>
+            <div
               id="exportMenu"
               role="menu"
-              class="hidden absolute right-0 mt-1.5 w-56 rounded-xl bg-[#0F172A] border border-slate-700 shadow-2xl p-1.5 z-50 space-y-1"
+              class="hidden fixed inset-x-3 bottom-20 z-50 sm:absolute sm:inset-auto sm:right-0 sm:mt-1.5 sm:w-60 rounded-2xl sm:rounded-xl bg-[#0F172A] border border-slate-700 shadow-2xl p-2 sm:p-1.5 space-y-1"
             >
+              <div class="sm:hidden flex items-center justify-between px-2.5 pt-1 pb-1.5 border-b border-slate-800">
+                <span class="text-xs font-bold text-white">Export Analytics Data</span>
+                <button
+                  id="closeExportMenuBtn"
+                  type="button"
+                  aria-label="Close export menu"
+                  class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer text-base"
+                >
+                  &times;
+                </button>
+              </div>
               <button
                 id="exportVisitorsCsvBtn"
                 type="button"
                 role="menuitem"
-                class="w-full text-left px-3 py-2.5 rounded-lg text-xs hover:bg-slate-800 text-slate-100 cursor-pointer"
+                class="w-full min-h-[48px] sm:min-h-0 text-left px-3 py-2.5 rounded-xl sm:rounded-lg text-xs hover:bg-slate-800 text-slate-100 cursor-pointer"
               >
                 <span class="block font-semibold text-white">Visitor IPs (CSV)</span>
                 <span class="block text-[10px] text-slate-400">Sessions table for Excel / Sheets</span>
@@ -89,7 +106,7 @@
                 id="exportSectionsCsvBtn"
                 type="button"
                 role="menuitem"
-                class="w-full text-left px-3 py-2.5 rounded-lg text-xs hover:bg-slate-800 text-slate-100 cursor-pointer"
+                class="w-full min-h-[48px] sm:min-h-0 text-left px-3 py-2.5 rounded-xl sm:rounded-lg text-xs hover:bg-slate-800 text-slate-100 cursor-pointer"
               >
                 <span class="block font-semibold text-white">Heatmap Zones (CSV)</span>
                 <span class="block text-[10px] text-slate-400">Section dwell, exits &amp; CTA clicks</span>
@@ -98,7 +115,7 @@
                 id="exportJsonReportBtn"
                 type="button"
                 role="menuitem"
-                class="w-full text-left px-3 py-2.5 rounded-lg text-xs hover:bg-slate-800 text-slate-100 cursor-pointer"
+                class="w-full min-h-[48px] sm:min-h-0 text-left px-3 py-2.5 rounded-xl sm:rounded-lg text-xs hover:bg-slate-800 text-slate-100 cursor-pointer"
               >
                 <span class="block font-semibold text-white">Full Report (JSON)</span>
                 <span class="block text-[10px] text-slate-400">KPIs, sections &amp; click coordinates</span>
@@ -155,17 +172,31 @@
   </header>
 
   <!-- PWA Install Guide Modal -->
-  <div id="pwaGuideModal" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-    <div class="w-full max-w-sm rounded-2xl bg-[#0F172A] border border-slate-700 p-6 shadow-2xl space-y-4 text-slate-100">
+  <div id="pwaGuideModal" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 p-3 sm:p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-[#0F172A] border border-slate-700 p-5 sm:p-6 shadow-2xl space-y-4 text-slate-100">
       <div class="flex items-start justify-between gap-3">
         <div>
           <h3 id="pwaGuideTitle" class="text-sm font-bold text-white">Install Kachabali Admin</h3>
           <p class="text-[11px] text-slate-400 mt-0.5">Add to your home screen for standalone access</p>
         </div>
-        <button id="closePwaGuideBtn" type="button" aria-label="Close install instructions" class="px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">&times;</button>
+        <button id="closePwaGuideBtn" type="button" aria-label="Close install instructions" class="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-base text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">&times;</button>
+      </div>
+      <div id="pwaOpenNewTabBox" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/35 p-3.5 space-y-2.5">
+        <p class="text-xs text-emerald-100 leading-relaxed">
+          Install prompts are blocked inside preview frames. Open this dashboard directly in its own browser tab first:
+        </p>
+        <a
+          id="pwaOpenNewTabLink"
+          href="./admin.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full min-h-[44px] inline-flex items-center justify-center rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold px-3 py-2.5"
+        >
+          Open in Browser Tab to Install
+        </a>
       </div>
       <p id="pwaGuideBody" class="text-xs text-slate-300 leading-relaxed"></p>
-      <button id="okPwaGuideBtn" type="button" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-semibold cursor-pointer">
+      <button id="okPwaGuideBtn" type="button" class="w-full min-h-[44px] py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-semibold cursor-pointer">
         Got It
       </button>
     </div>
@@ -1061,7 +1092,7 @@
       );
       const filename = 'kachabali-visitors-' + state.pageFilter + '-' + formatExportStamp() + '.csv';
       triggerDownload([header, ...lines].join('\r\n'), filename, 'text/csv;charset=utf-8');
-      el('exportMenu').classList.add('hidden');
+      closeExportMenu();
       showToast('Exported ' + filename);
     }
 
@@ -1093,7 +1124,7 @@
       );
       const filename = 'kachabali-heatmap-sections-' + state.pageFilter + '-' + formatExportStamp() + '.csv';
       triggerDownload([header, ...lines].join('\r\n'), filename, 'text/csv;charset=utf-8');
-      el('exportMenu').classList.add('hidden');
+      closeExportMenu();
       showToast('Exported ' + filename);
     }
 
@@ -1123,7 +1154,7 @@
       };
       const filename = 'kachabali-analytics-report-' + state.pageFilter + '-' + formatExportStamp() + '.json';
       triggerDownload(JSON.stringify(report, null, 2), filename, 'application/json;charset=utf-8');
-      el('exportMenu').classList.add('hidden');
+      closeExportMenu();
       showToast('Exported ' + filename);
     }
 
@@ -1887,17 +1918,31 @@
     el('closeClickInspectBtn').addEventListener('click', () => el('clickInspectBar').classList.add('hidden'));
 
     // Export menu & sheet buttons
+    function closeExportMenu() {
+      el('exportMenu').classList.add('hidden');
+      el('exportBackdrop').classList.add('hidden');
+      el('exportBtn').setAttribute('aria-expanded', 'false');
+    }
+
     el('exportBtn').addEventListener('click', (ev) => {
       ev.stopPropagation();
       const menu = el('exportMenu');
+      const backdrop = el('exportBackdrop');
       const willOpen = menu.classList.contains('hidden');
+      if (willOpen) {
+        const rect = el('exportBtn').getBoundingClientRect();
+        const alignRight = rect.right >= 260;
+        menu.classList.toggle('sm:right-0', alignRight);
+        menu.classList.toggle('sm:left-0', !alignRight);
+      }
       menu.classList.toggle('hidden', !willOpen);
+      backdrop.classList.toggle('hidden', !willOpen);
       el('exportBtn').setAttribute('aria-expanded', String(willOpen));
     });
-    document.addEventListener('click', () => {
-      el('exportMenu').classList.add('hidden');
-      el('exportBtn').setAttribute('aria-expanded', 'false');
-    });
+    el('exportMenu').addEventListener('click', (ev) => ev.stopPropagation());
+    el('exportBackdrop').addEventListener('click', closeExportMenu);
+    el('closeExportMenuBtn').addEventListener('click', closeExportMenu);
+    document.addEventListener('click', closeExportMenu);
     el('exportVisitorsCsvBtn').addEventListener('click', exportVisitorsCsv);
     el('exportSectionsCsvBtn').addEventListener('click', exportSectionsCsv);
     el('exportJsonReportBtn').addEventListener('click', exportJsonReport);
@@ -2088,11 +2133,19 @@
       const modal = el('pwaGuideModal');
       const guideTitle = el('pwaGuideTitle');
       const guideBody = el('pwaGuideBody');
+      const openNewTabBox = el('pwaOpenNewTabBox');
+      const openNewTabLink = el('pwaOpenNewTabLink');
       const offlineBanner = el('offlineBanner');
 
       let deferredPrompt = window.__deferredAdminPwaPrompt || null;
       const ua = (navigator.userAgent || '').toLowerCase();
       const isIOS = /iphone|ipad|ipod/.test(ua) || (ua.includes('macintosh') && (navigator.maxTouchPoints || 0) > 1);
+      let isEmbedded = false;
+      try {
+        isEmbedded = window.self !== window.top;
+      } catch {
+        isEmbedded = true;
+      }
 
       const syncStandalone = () => {
         const standalone =
@@ -2111,8 +2164,30 @@
         }
       };
 
+      const openGuideModal = () => {
+        openNewTabBox.classList.toggle('hidden', !isEmbedded);
+        if (isEmbedded) {
+          openNewTabLink.href = window.location.href;
+        }
+        if (isIOS) {
+          guideTitle.textContent = 'Install on iPhone / iPad';
+          guideBody.textContent = '1. Tap the Share button in Safari. 2. Scroll down and tap Add to Home Screen. 3. Tap Add to launch Kachabali Admin as a standalone app.';
+        } else {
+          guideTitle.textContent = 'Install Kachabali Admin';
+          guideBody.textContent = 'On Android Chrome tap the ⋮ menu → Install app / Add to Home screen. On Desktop Chrome or Edge click the install icon in the address bar. Make sure admin-manifest.webmanifest, admin-sw.js, and the PWA PNG icons are uploaded next to admin.html.';
+        }
+        modal.classList.remove('hidden');
+      };
+
       syncStandalone();
       syncInstallBtnStyle();
+
+      window.addEventListener('admin-pwa-prompt-available', () => {
+        if (window.__deferredAdminPwaPrompt) {
+          deferredPrompt = window.__deferredAdminPwaPrompt;
+          syncInstallBtnStyle();
+        }
+      });
 
       window.addEventListener('beforeinstallprompt', (ev) => {
         ev.preventDefault();
@@ -2128,28 +2203,32 @@
       });
 
       installBtn.addEventListener('click', async () => {
-        if (deferredPrompt) {
-          await deferredPrompt.prompt();
-          const res = await deferredPrompt.userChoice;
-          if (res && res.outcome === 'accepted') {
-            deferredPrompt = null;
-            window.__deferredAdminPwaPrompt = null;
-            syncStandalone();
+        const promptEvent = deferredPrompt || window.__deferredAdminPwaPrompt || null;
+        if (promptEvent) {
+          // Consume once per spec to avoid InvalidStateError on repeat taps
+          deferredPrompt = null;
+          window.__deferredAdminPwaPrompt = null;
+          syncInstallBtnStyle();
+          try {
+            await promptEvent.prompt();
+            const res = await promptEvent.userChoice;
+            if (res && res.outcome === 'accepted') {
+              syncStandalone();
+            }
+            return;
+          } catch {
+            openGuideModal();
+            return;
           }
-          return;
         }
-        if (isIOS) {
-          guideTitle.textContent = 'Install on iPhone / iPad';
-          guideBody.textContent = '1. Tap the Share button in Safari. 2. Scroll down and tap Add to Home Screen. 3. Tap Add to launch Kachabali Admin as a standalone app.';
-        } else {
-          guideTitle.textContent = 'Install Kachabali Admin';
-          guideBody.textContent = 'On Android Chrome tap the ⋮ menu → Install app / Add to Home screen. On Desktop Chrome or Edge click the install icon in the address bar. Make sure admin-manifest.webmanifest, admin-sw.js, and the PWA PNG icons are uploaded next to admin.html.';
-        }
-        modal.classList.remove('hidden');
+        openGuideModal();
       });
 
       el('closePwaGuideBtn').addEventListener('click', () => modal.classList.add('hidden'));
       el('okPwaGuideBtn').addEventListener('click', () => modal.classList.add('hidden'));
+      modal.addEventListener('click', (ev) => {
+        if (ev.target === modal) modal.classList.add('hidden');
+      });
 
       const syncOnline = () => offlineBanner.classList.toggle('hidden', navigator.onLine);
       syncOnline();
