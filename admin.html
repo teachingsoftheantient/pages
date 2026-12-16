@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Visitor Analytics &amp; Heatmap — Kachabali</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0B1120;
+      color: #F1F5F9;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0B1120] text-slate-100 antialiased">
+  <!-- Top Admin Header -->
+  <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur border-b border-slate-800 px-4 sm:px-6 py-3">
+    <div class="max-w-[1520px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-300 flex items-center justify-center font-bold text-sm shrink-0">
+          K
+        </div>
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-300/90 truncate">
+            Admin Console &bull; Visitor Intelligence &amp; Heatmap
+          </p>
+          <h1 class="text-sm sm:text-base font-bold text-white truncate">
+            Sales Funnel Traffic, Exit Depth &amp; Full-Page Heatmap
+          </h1>
+        </div>
+      </div>
+
+      <div id="headerControls" class="hidden flex flex-wrap items-center gap-2">
+        <select
+          id="pageFilterSelect"
+          aria-label="Filter analytics by page"
+          class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 focus:outline-none focus:border-amber-400"
+        >
+          <option value="all">All Tracked Pages</option>
+        </select>
+        <button
+          id="seedBtn"
+          type="button"
+          class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 cursor-pointer"
+        >
+          Seed 10 Samples
+        </button>
+        <button
+          id="clearSamplesBtn"
+          type="button"
+          class="hidden px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-rose-300 cursor-pointer"
+        >
+          Clear Samples
+        </button>
+        <button
+          id="refreshBtn"
+          type="button"
+          class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white cursor-pointer"
+        >
+          Refresh
+        </button>
+        <button
+          id="signInFromDemoBtn"
+          type="button"
+          class="hidden px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-xs font-semibold text-slate-950 cursor-pointer"
+        >
+          Sign In For Live Data
+        </button>
+        <button
+          id="signOutBtn"
+          type="button"
+          class="hidden px-2.5 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-xs text-slate-300 cursor-pointer"
+        >
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Loading Gate -->
+  <section id="loadingView" class="min-h-[75vh] flex items-center justify-center px-4">
+    <div class="text-center space-y-2">
+      <div class="w-8 h-8 mx-auto rounded-full border-2 border-amber-400/30 border-t-amber-400 animate-spin"></div>
+      <p class="text-xs text-slate-400">Checking administrator session...</p>
+    </div>
+  </section>
+
+  <!-- Sign-In Gate -->
+  <section id="authGateView" class="hidden min-h-[80vh] flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md rounded-2xl bg-[#0F172A] border border-slate-800 p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="space-y-2">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/35 text-amber-300 flex items-center justify-center font-bold text-lg">
+          &#128274;
+        </div>
+        <h2 class="text-xl font-bold text-white">Admin Visitor Analytics</h2>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Visitor IP logs, section dwell heatmaps, exit depth, and click-through analytics are private to the authorized site administrator.
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5 text-xs space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-slate-400">Authorized Admin</span>
+          <span class="font-mono text-amber-300">shittustore360@gmail.com</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-slate-400">Tracked Telemetry</span>
+          <span class="font-mono text-slate-200">IP &bull; Dwell &bull; Exits &bull; Clicks</span>
+        </div>
+      </div>
+
+      <div id="authErrorBox" class="hidden rounded-xl bg-rose-950/60 border border-rose-500/40 px-3.5 py-2.5 text-xs text-rose-200 leading-relaxed"></div>
+
+      <div id="unauthorizedBox" class="hidden rounded-xl bg-amber-950/50 border border-amber-500/40 px-3.5 py-3 text-xs text-amber-200 space-y-2">
+        <p id="unauthorizedText" class="leading-relaxed"></p>
+        <button
+          id="switchAccountBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold cursor-pointer"
+        >
+          Sign Out &amp; Switch Account
+        </button>
+      </div>
+
+      <div class="space-y-2.5">
+        <button
+          id="signInBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+        >
+          Sign In With Google (Admin)
+        </button>
+        <button
+          id="samplePreviewBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium text-xs transition-colors cursor-pointer"
+        >
+          Preview Heatmap With Sample Data
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Dashboard -->
+  <main id="dashboardView" class="hidden max-w-[1520px] mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- Demo Banner -->
+    <div id="demoBanner" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/35 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
+      <span>Viewing local sample sessions only. Sign in with shittustore360@gmail.com to view live visitor IPs and Firestore telemetry.</span>
+      <button id="backToGateBtn" type="button" class="underline font-semibold text-amber-100 hover:text-white cursor-pointer">
+        Back to Sign-In Gate
+      </button>
+    </div>
+
+    <!-- Runtime Error Banner -->
+    <div id="dashboardErrorBanner" class="hidden rounded-xl bg-rose-950/60 border border-rose-500/40 px-4 py-3 text-xs text-rose-200"></div>
+
+    <!-- Empty Live Data Banner -->
+    <div id="emptyLiveBanner" class="hidden rounded-xl bg-[#0F172A] border border-slate-800 p-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1">
+        <h3 class="text-sm font-semibold text-white">No live visitor sessions recorded yet</h3>
+        <p class="text-xs text-slate-400">
+          Once visitors open your updated GitHub Pages sales pages, their IP, dwell time, exit zone, and clicks appear here automatically. You can also load 10 sample sessions to verify the heatmap right away.
+        </p>
+      </div>
+      <button
+        id="emptySeedBtn"
+        type="button"
+        class="px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-semibold cursor-pointer"
+      >
+        Load 10 Sample Sessions
+      </button>
+    </div>
+
+    <!-- Executive KPI Strip -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3">
+      <div class="rounded-xl bg-[#0F172A] border border-slate-800 p-4">
+        <p class="text-xs text-slate-400">Visitors &amp; Unique IPs</p>
+        <p id="kpiTotalVisits" class="mt-1.5 text-2xl font-bold text-white tabular-nums">0</p>
+        <p id="kpiUniqueIps" class="mt-1 text-xs text-slate-400">0 unique IPs &bull; 0 mobile</p>
+      </div>
+      <div class="rounded-xl bg-[#0F172A] border border-slate-800 p-4">
+        <p class="text-xs text-slate-400">CTA Click-Through Rate</p>
+        <p id="kpiCtr" class="mt-1.5 text-2xl font-bold text-emerald-400 tabular-nums">0%</p>
+        <p id="kpiCtrSub" class="mt-1 text-xs text-slate-400">0 clicked &bull; Vol. 2 accept 0%</p>
+      </div>
+      <div class="rounded-xl bg-[#0F172A] border border-slate-800 p-4">
+        <p class="text-xs text-slate-400">Avg. Point Before Leaving</p>
+        <p id="kpiExitDepth" class="mt-1.5 text-2xl font-bold text-rose-400 tabular-nums">0%</p>
+        <p id="kpiExitSub" class="mt-1 text-xs text-slate-400">No exits yet</p>
+      </div>
+      <div class="rounded-xl bg-[#0F172A] border border-slate-800 p-4">
+        <p class="text-xs text-slate-400">Avg. Point Before Clicking</p>
+        <p id="kpiClickDepth" class="mt-1.5 text-2xl font-bold text-amber-300 tabular-nums">—</p>
+        <p id="kpiClickSub" class="mt-1 text-xs text-slate-400">No CTA clicks yet</p>
+      </div>
+      <div class="rounded-xl bg-[#0F172A] border border-slate-800 p-4">
+        <p class="text-xs text-slate-400">Avg. Dwell &amp; Top Zone</p>
+        <p id="kpiDwell" class="mt-1.5 text-2xl font-bold text-sky-300 tabular-nums">0s</p>
+        <p id="kpiDwellSub" class="mt-1 text-xs text-slate-400">Most stayed: —</p>
+      </div>
+    </section>
+
+    <!-- Sub-Tab Navigation -->
+    <div class="flex items-center gap-5 border-b border-slate-800 text-xs sm:text-sm">
+      <button
+        id="subTabHeatmap"
+        type="button"
+        class="pb-2.5 font-semibold text-amber-300 border-b-2 border-amber-400 cursor-pointer"
+      >
+        Full-Page Heatmap &amp; Sections
+      </button>
+      <button
+        id="subTabVisitors"
+        type="button"
+        class="pb-2.5 font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent cursor-pointer"
+      >
+        Visitor IP Log (<span id="visitorTabCount">0</span>)
+      </button>
+    </div>
+
+    <!-- PANEL 1: Full-Page Visual Heatmap + Section Engagement -->
+    <section id="panelHeatmap" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Heatmap Canvas -->
+      <div class="lg:col-span-8 rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h2 class="text-sm font-semibold text-white">Full-Page Visual Heatmap</h2>
+            <select
+              id="heatmapPageSelect"
+              aria-label="Heatmap page preview"
+              class="rounded-lg bg-slate-900 border border-slate-700 text-xs font-medium text-slate-100 px-2.5 py-1.5 cursor-pointer"
+            >
+              <option value="afrique-francophone-bundle">Afrique Francophone (3 990 FCFA)</option>
+              <option value="nigeria-bundle">Nigeria (₦7,500)</option>
+              <option value="ghana-bundle">Ghana (GH₵75)</option>
+              <option value="kenya-bundle">Kenya (KSh 750)</option>
+              <option value="english-bundle-upsell">English Africa (3,990 FCFA)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button id="toggleDwellBtn" type="button" class="px-2.5 py-1.5 rounded-lg border bg-amber-500/15 border-amber-500/50 text-amber-200 font-medium cursor-pointer">
+              Dwell Heat
+            </button>
+            <button id="toggleClicksBtn" type="button" class="px-2.5 py-1.5 rounded-lg border bg-emerald-500/15 border-emerald-500/50 text-emerald-200 font-medium cursor-pointer">
+              Click Map (<span id="clickMapCount">0</span>)
+            </button>
+            <button id="toggleLinesBtn" type="button" class="px-2.5 py-1.5 rounded-lg border bg-rose-500/15 border-rose-500/50 text-rose-200 font-medium cursor-pointer">
+              Exit &amp; Click Lines
+            </button>
+            <div class="inline-flex items-center rounded-lg bg-slate-900 border border-slate-800 px-1 py-0.5 ml-1">
+              <button id="zoomOutBtn" type="button" class="px-1.5 py-0.5 text-slate-300 hover:text-white cursor-pointer" aria-label="Zoom out">&minus;</button>
+              <span id="zoomLabel" class="px-1.5 font-mono text-[11px] text-slate-300">58%</span>
+              <button id="zoomInBtn" type="button" class="px-1.5 py-0.5 text-slate-300 hover:text-white cursor-pointer" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legend Bar -->
+        <div class="px-4 py-2 bg-slate-950/60 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <div class="flex flex-wrap items-center gap-3">
+            <span>Dwell Intensity:</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500/50 border border-indigo-400"></span>Low</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500/50 border border-sky-400"></span>Moderate</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500/60 border border-amber-400"></span>High</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-red-500/65 border border-red-400"></span>Peak Attention</span>
+          </div>
+          <div class="flex items-center gap-3 font-mono">
+            <span id="legendExitLine" class="text-rose-300">-- Avg Exit: 0%</span>
+            <span id="legendClickLine" class="text-emerald-300">&mdash; Avg Click: —</span>
+          </div>
+        </div>
+
+        <!-- Scaled Full-Page Viewport -->
+        <div id="heatmapScrollBox" class="relative overflow-auto bg-[#070B14] p-4 max-h-[760px]">
+          <div id="heatmapCanvasWrap" class="relative mx-auto rounded-lg overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-950">
+            <iframe
+              id="heatmapIframe"
+              title="Full-Page Heatmap Live Preview"
+              src="./afrique-francophone-bundle.html?heatmap=1"
+              scrolling="no"
+              class="block border-0 pointer-events-none origin-top-left"
+            ></iframe>
+            <div id="heatmapOverlayLayer" class="absolute inset-0"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Ranked Section Engagement -->
+      <aside class="lg:col-span-4 rounded-xl bg-[#0F172A] border border-slate-800 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-white">Section Engagement</h2>
+            <p class="text-[11px] text-slate-400">Click a section to jump on the heatmap</p>
+          </div>
+          <select
+            id="sectionSortSelect"
+            aria-label="Sort sections"
+            class="rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 px-2 py-1 cursor-pointer"
+          >
+            <option value="page-order">Page Order</option>
+            <option value="dwell">Most Stayed</option>
+            <option value="exits">Most Exits</option>
+            <option value="clicks">Most Clicks</option>
+          </select>
+        </div>
+
+        <div id="sectionList" class="space-y-2 max-h-[680px] overflow-y-auto pr-1"></div>
+      </aside>
+    </section>
+
+    <!-- PANEL 2: Visitor IP Log -->
+    <section id="panelVisitors" class="hidden rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-semibold text-white">Visitor IP &amp; Session Log</h2>
+          <p class="text-xs text-slate-400">Individual visitor IP addresses, dwell duration, exit section, and CTA clicks</p>
+        </div>
+        <input
+          id="visitorSearchInput"
+          type="search"
+          placeholder="Search IP, page, exit section..."
+          class="w-full sm:w-64 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+        />
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-950/80 text-slate-400 border-b border-slate-800">
+            <tr>
+              <th class="px-4 py-2.5 font-semibold">Visitor IP</th>
+              <th class="px-4 py-2.5 font-semibold">Page</th>
+              <th class="px-4 py-2.5 font-semibold">Device</th>
+              <th class="px-4 py-2.5 font-semibold">Dwell</th>
+              <th class="px-4 py-2.5 font-semibold">Exit Point</th>
+              <th class="px-4 py-2.5 font-semibold">CTA Click &amp; Vol. 2</th>
+              <th class="px-4 py-2.5 font-semibold">Time</th>
+            </tr>
+          </thead>
+          <tbody id="visitorTableBody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      onAuthStateChanged,
+      signInWithPopup,
+      signOut,
+    } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      query,
+      orderBy,
+      limit,
+      getDocs,
+      getDoc,
+      getDocFromServer,
+      doc,
+      setDoc,
+      writeBatch,
+      Timestamp,
+    } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+    const FIREBASE_CONFIG = {
+  "projectId": "civic-upgrade-16t0w",
+  "appId": "1:1013367805368:web:0f855a4db94b2e0ffd2b4d",
+  "apiKey": "AIzaSyBwxqFn18YpYrHW8oPRvhegnuB7-P3wBW4",
+  "authDomain": "civic-upgrade-16t0w.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-githubpagesprice-9dc03e55-7706-44e3-a4e4-6790baddfd36",
+  "storageBucket": "civic-upgrade-16t0w.firebasestorage.app",
+  "messagingSenderId": "1013367805368"
+};
+    const PRIMARY_ADMIN_EMAIL = 'shittustore360@gmail.com';
+    const PAGE_SECTIONS = [{"id":"hero","order":1,"label":"Hero & Christmas Offer","shortLabel":"Hero","approxStartPct":0,"approxEndPct":9},{"id":"reflection","order":2,"label":"Honest Reflection Hook","shortLabel":"Reflection","approxStartPct":9,"approxEndPct":16},{"id":"heritage","order":3,"label":"East African Traditions","shortLabel":"Heritage","approxStartPct":16,"approxEndPct":24},{"id":"kachabali-inside","order":4,"label":"Inside Kachabali (6 Lessons)","shortLabel":"Inside Kachabali","approxStartPct":24,"approxEndPct":35},{"id":"all-ages","order":5,"label":"Never Too Young or Too Old","shortLabel":"All Ages","approxStartPct":35,"approxEndPct":41},{"id":"seven-nights","order":6,"label":"7-Night Practical Guide","shortLabel":"7-Night Guide","approxStartPct":41,"approxEndPct":49},{"id":"bonus-book","order":7,"label":"Free Gift: Nature’s Hidden Secrets Vol. 1","shortLabel":"Bonus Vol. 1","approxStartPct":49,"approxEndPct":63},{"id":"qualification","order":8,"label":"Is This Right For You?","shortLabel":"Qualification","approxStartPct":63,"approxEndPct":69},{"id":"testimonials","order":9,"label":"Verified Reader Testimonials","shortLabel":"Testimonials","approxStartPct":69,"approxEndPct":79},{"id":"offer","order":10,"label":"Complete Offer Box (3,990 FCFA)","shortLabel":"Offer Box","approxStartPct":79,"approxEndPct":86},{"id":"privacy","order":11,"label":"Privacy & Discreet Delivery","shortLabel":"Privacy","approxStartPct":86,"approxEndPct":90},{"id":"faq","order":12,"label":"Frequently Asked Questions","shortLabel":"FAQ","approxStartPct":90,"approxEndPct":96},{"id":"closing-cta","order":13,"label":"Closing Banner & Dual 3D Showcase","shortLabel":"Closing CTA","approxStartPct":96,"approxEndPct":100}];
+    const SECTION_LABEL_MAP = new Map(PAGE_SECTIONS.map((s) => [s.id, s.shortLabel]));
+    const IFRAME_VIRTUAL_WIDTH = 1120;
+
+    const HEATMAP_URLS = {
+      'afrique-francophone-bundle': './afrique-francophone-bundle.html?heatmap=1',
+      'nigeria-bundle': './nigeria-bundle.html?heatmap=1',
+      'ghana-bundle': './ghana-bundle.html?heatmap=1',
+      'kenya-bundle': './kenya-bundle.html?heatmap=1',
+      'english-bundle-upsell': './english-bundle-upsell.html?heatmap=1',
+    };
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getFirestore(app, FIREBASE_CONFIG.firestoreDatabaseId);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    function handleFirestoreError(error, operationType, path) {
+      const info = {
+        error: error instanceof Error ? error.message : String(error),
+        operationType,
+        path,
+        authEmail: auth.currentUser ? auth.currentUser.email : null,
+      };
+      console.error('Firestore Error:', JSON.stringify(info));
+      return info.error;
+    }
+
+    // Startup connection validation
+    (async () => {
+      try {
+        await getDocFromServer(doc(db, 'test', 'connection'));
+      } catch (err) {
+        if (err && err.message && err.message.includes('the client is offline')) {
+          console.error('Please check your Firebase configuration.');
+        }
+      }
+    })();
+
+    // State
+    const state = {
+      user: null,
+      isAdmin: false,
+      previewDemo: false,
+      sessions: [],
+      pageFilter: 'all',
+      heatmapPage: 'afrique-francophone-bundle',
+      subTab: 'heatmap',
+      sectionSort: 'page-order',
+      searchQuery: '',
+      showDwell: true,
+      showClicks: true,
+      showLines: true,
+      scale: 0.58,
+      geometry: null,
+    };
+
+    // DOM refs
+    const el = (id) => document.getElementById(id);
+    const loadingView = el('loadingView');
+    const authGateView = el('authGateView');
+    const dashboardView = el('dashboardView');
+    const headerControls = el('headerControls');
+    const authErrorBox = el('authErrorBox');
+    const unauthorizedBox = el('unauthorizedBox');
+    const unauthorizedText = el('unauthorizedText');
+    const dashboardErrorBanner = el('dashboardErrorBanner');
+
+    function formatDuration(ms) {
+      if (!Number.isFinite(ms) || ms <= 0) return '0s';
+      const totalSec = Math.round(ms / 1000);
+      if (totalSec < 60) return totalSec + 's';
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return secs > 0 ? mins + 'm ' + secs + 's' : mins + 'm';
+    }
+
+    function toMillis(val) {
+      if (val && typeof val.toMillis === 'function') return val.toMillis();
+      if (typeof val === 'number' && Number.isFinite(val)) return val;
+      if (val && typeof val === 'object' && 'seconds' in val) return Number(val.seconds || 0) * 1000;
+      return 0;
+    }
+
+    function mapDoc(id, d) {
+      const clicks = Array.isArray(d.clicks)
+        ? d.clicks
+            .filter((c) => c && typeof c === 'object')
+            .map((c) => ({
+              xPct: Math.max(0, Math.min(100, Number(c.xPct || 0))),
+              yPct: Math.max(0, Math.min(100, Number(c.yPct || 0))),
+              sectionId: String(c.sectionId || 'hero'),
+              label: String(c.label || 'Click'),
+              isCta: Boolean(c.isCta),
+              atMs: Number(c.atMs || 0),
+            }))
+        : [];
+      const dwell = {};
+      if (d.sectionDwellMs && typeof d.sectionDwellMs === 'object') {
+        for (const [k, v] of Object.entries(d.sectionDwellMs)) {
+          const n = Number(v);
+          if (Number.isFinite(n) && n >= 0) dwell[k] = n;
+        }
+      }
+      return {
+        sessionId: String(d.sessionId || id),
+        pageKey: String(d.pageKey || 'unknown'),
+        ip: String(d.ip || 'unknown'),
+        deviceType: String(d.deviceType || 'desktop'),
+        startedAtMs: toMillis(d.startedAt),
+        totalDwellMs: Number(d.totalDwellMs || 0),
+        maxScrollPct: Number(d.maxScrollPct || 0),
+        exitScrollPct: Number(d.exitScrollPct || 0),
+        exitSection: String(d.exitSection || 'hero'),
+        didClickCta: Boolean(d.didClickCta),
+        firstClickScrollPct: Number(d.firstClickScrollPct ?? -1),
+        firstClickSection: String(d.firstClickSection || 'none'),
+        upsellChoice: String(d.upsellChoice || 'none'),
+        sectionDwellMs: dwell,
+        clicks,
+        isSample: Boolean(d.isSample),
+      };
+    }
+
+    function buildSampleSessions() {
+      const now = Date.now();
+      const rows = [
+        { ip: '102.89.34.112', pageKey: 'nigeria-bundle', device: 'mobile', exitPct: 82, exitSec: 'offer', clickPct: 80, clickSec: 'offer', upsell: 'accepted', dwell: { hero: 16000, reflection: 11000, heritage: 9000, 'kachabali-inside': 19000, 'seven-nights': 12000, 'bonus-book': 24000, testimonials: 32000, offer: 28000 }, clicks: [{ xPct: 50, yPct: 81, sectionId: 'offer', label: 'YES, I WANT BOTH BOOKS', isCta: true, atMs: 112000 }] },
+        { ip: '197.210.76.44', pageKey: 'nigeria-bundle', device: 'mobile', exitPct: 58, exitSec: 'bonus-book', clickPct: -1, clickSec: 'none', upsell: 'none', dwell: { hero: 14000, reflection: 12000, heritage: 10000, 'kachabali-inside': 17000, 'bonus-book': 26000 }, clicks: [] },
+        { ip: '154.160.20.88', pageKey: 'ghana-bundle', device: 'mobile', exitPct: 83, exitSec: 'offer', clickPct: 81, clickSec: 'offer', upsell: 'accepted', dwell: { hero: 18000, reflection: 10000, 'kachabali-inside': 15000, testimonials: 29000, offer: 25000 }, clicks: [{ xPct: 51, yPct: 82, sectionId: 'offer', label: 'GET BOTH BOOKS NOW', isCta: true, atMs: 92000 }] },
+        { ip: '41.90.184.21', pageKey: 'kenya-bundle', device: 'mobile', exitPct: 97, exitSec: 'closing-cta', clickPct: 96, clickSec: 'closing-cta', upsell: 'declined', dwell: { hero: 15000, 'kachabali-inside': 18000, 'bonus-book': 22000, testimonials: 34000, faq: 26000, 'closing-cta': 16000 }, clicks: [{ xPct: 50, yPct: 97, sectionId: 'closing-cta', label: 'GET MY TWO BOOKS NOW', isCta: true, atMs: 130000 }] },
+        { ip: '160.154.129.65', pageKey: 'afrique-francophone-bundle', device: 'mobile', exitPct: 75, exitSec: 'testimonials', clickPct: 74, clickSec: 'testimonials', upsell: 'accepted', dwell: { hero: 19000, reflection: 13000, 'kachabali-inside': 21000, 'bonus-book': 25000, testimonials: 38000 }, clicks: [{ xPct: 49, yPct: 74, sectionId: 'testimonials', label: 'Accéder Aux 2 Livres', isCta: true, atMs: 109000 }] },
+        { ip: '41.82.114.90', pageKey: 'afrique-francophone-bundle', device: 'desktop', exitPct: 34, exitSec: 'kachabali-inside', clickPct: -1, clickSec: 'none', upsell: 'none', dwell: { hero: 21000, reflection: 14000, heritage: 11000, 'kachabali-inside': 23000 }, clicks: [] },
+        { ip: '105.112.198.17', pageKey: 'nigeria-bundle', device: 'mobile', exitPct: 92, exitSec: 'faq', clickPct: 82, clickSec: 'offer', upsell: 'accepted', dwell: { hero: 17000, 'kachabali-inside': 16000, 'bonus-book': 20000, testimonials: 31000, offer: 22000, faq: 19000 }, clicks: [{ xPct: 52, yPct: 82, sectionId: 'offer', label: 'YES, I WANT BOTH BOOKS', isCta: true, atMs: 105000 }] },
+        { ip: '154.120.88.14', pageKey: 'ghana-bundle', device: 'desktop', exitPct: 14, exitSec: 'reflection', clickPct: -1, clickSec: 'none', upsell: 'none', dwell: { hero: 15000, reflection: 13000 }, clicks: [] },
+        { ip: '197.232.61.102', pageKey: 'kenya-bundle', device: 'mobile', exitPct: 82, exitSec: 'offer', clickPct: 7, clickSec: 'hero', upsell: 'declined', dwell: { hero: 22000, 'kachabali-inside': 14000, 'bonus-book': 19000, offer: 20000 }, clicks: [{ xPct: 42, yPct: 7, sectionId: 'hero', label: 'GET BOTH BOOKS NOW', isCta: true, atMs: 18000 }] },
+        { ip: '102.89.34.112', pageKey: 'afrique-francophone-bundle', device: 'mobile', exitPct: 60, exitSec: 'bonus-book', clickPct: -1, clickSec: 'none', upsell: 'none', dwell: { hero: 13000, reflection: 9000, 'kachabali-inside': 16000, 'bonus-book': 28000 }, clicks: [] },
+      ];
+      return rows.map((r, i) => {
+        const totalDwellMs = Object.values(r.dwell).reduce((a, b) => a + b, 0);
+        return {
+          sessionId: 'sample_' + String(i + 1).padStart(2, '0') + '_demo',
+          pageKey: r.pageKey,
+          ip: r.ip,
+          deviceType: r.device,
+          startedAtMs: now - (i + 1) * 18 * 60 * 1000,
+          totalDwellMs,
+          maxScrollPct: r.exitPct,
+          exitScrollPct: r.exitPct,
+          exitSection: r.exitSec,
+          didClickCta: r.clickPct >= 0,
+          firstClickScrollPct: r.clickPct,
+          firstClickSection: r.clickSec,
+          upsellChoice: r.upsell,
+          sectionDwellMs: r.dwell,
+          clicks: r.clicks,
+          isSample: true,
+        };
+      });
+    }
+
+    function aggregate(allSessions, filterKey) {
+      const pageCounts = new Map();
+      for (const s of allSessions) pageCounts.set(s.pageKey, (pageCounts.get(s.pageKey) || 0) + 1);
+      const filtered = filterKey === 'all' ? allSessions : allSessions.filter((s) => s.pageKey === filterKey);
+      const total = filtered.length;
+      const ips = new Set();
+      let mobile = 0, clickers = 0, accepted = 0, declined = 0;
+      let dwellSum = 0, exitSum = 0, nonClickExitSum = 0, nonClickCount = 0, clickDepthSum = 0;
+      const exitCounts = new Map(), clickSecCounts = new Map();
+      const dwellAcc = new Map(), reachAcc = new Map(), ctaSecAcc = new Map();
+      const allClicks = [];
+
+      for (const s of filtered) {
+        if (s.ip && s.ip !== 'unknown') ips.add(s.ip);
+        if (s.deviceType === 'mobile') mobile++;
+        dwellSum += s.totalDwellMs;
+        exitSum += s.exitScrollPct;
+        exitCounts.set(s.exitSection, (exitCounts.get(s.exitSection) || 0) + 1);
+
+        if (s.didClickCta) {
+          clickers++;
+          if (s.firstClickScrollPct >= 0) clickDepthSum += s.firstClickScrollPct;
+          if (s.firstClickSection && s.firstClickSection !== 'none') {
+            clickSecCounts.set(s.firstClickSection, (clickSecCounts.get(s.firstClickSection) || 0) + 1);
+          }
+          if (s.upsellChoice === 'accepted') accepted++;
+          if (s.upsellChoice === 'declined') declined++;
+        } else {
+          nonClickExitSum += s.exitScrollPct;
+          nonClickCount++;
+        }
+
+        for (const [sec, ms] of Object.entries(s.sectionDwellMs)) {
+          if (ms > 0) {
+            dwellAcc.set(sec, (dwellAcc.get(sec) || 0) + ms);
+            reachAcc.set(sec, (reachAcc.get(sec) || 0) + 1);
+          }
+        }
+        for (const c of s.clicks) {
+          allClicks.push(c);
+          if (c.isCta) ctaSecAcc.set(c.sectionId, (ctaSecAcc.get(c.sectionId) || 0) + 1);
+        }
+      }
+
+      const rawSections = PAGE_SECTIONS.map((meta) => {
+        const totalDwell = dwellAcc.get(meta.id) || 0;
+        const reached = reachAcc.get(meta.id) || 0;
+        const exits = exitCounts.get(meta.id) || 0;
+        const ctas = ctaSecAcc.get(meta.id) || 0;
+        return {
+          ...meta,
+          avgDwellMs: total > 0 ? Math.round(totalDwell / total) : 0,
+          reachPct: total > 0 ? Math.round((reached / total) * 100) : 0,
+          exitCount: exits,
+          exitRatePct: total > 0 ? Math.round((exits / total) * 100) : 0,
+          ctaClickCount: ctas,
+          heatIntensity: 0,
+        };
+      });
+
+      const maxDwell = rawSections.reduce((m, s) => Math.max(m, s.avgDwellMs), 0);
+      for (const s of rawSections) s.heatIntensity = maxDwell > 0 ? s.avgDwellMs / maxDwell : 0;
+
+      const topDwell = rawSections.slice().sort((a, b) => b.avgDwellMs - a.avgDwellMs)[0];
+      const topExit = Array.from(exitCounts.entries()).sort((a, b) => b[1] - a[1])[0];
+      const topClick = Array.from(clickSecCounts.entries()).sort((a, b) => b[1] - a[1])[0];
+      const upsellTotal = accepted + declined;
+
+      return {
+        filtered,
+        total,
+        uniqueIps: ips.size,
+        mobile,
+        clickers,
+        ctrPct: total > 0 ? Math.round((clickers / total) * 1000) / 10 : 0,
+        upsellAcceptPct: upsellTotal > 0 ? Math.round((accepted / upsellTotal) * 1000) / 10 : 0,
+        avgDwellMs: total > 0 ? Math.round(dwellSum / total) : 0,
+        avgExitPct: total > 0 ? Math.round((exitSum / total) * 10) / 10 : 0,
+        avgNonClickExitPct: nonClickCount > 0 ? Math.round((nonClickExitSum / nonClickCount) * 10) / 10 : 0,
+        avgClickPct: clickers > 0 ? Math.round((clickDepthSum / clickers) * 10) / 10 : null,
+        topDwellLabel: topDwell && topDwell.avgDwellMs > 0 ? topDwell.shortLabel + ' (' + formatDuration(topDwell.avgDwellMs) + ')' : '—',
+        topExitLabel: topExit ? (SECTION_LABEL_MAP.get(topExit[0]) || topExit[0]) : '—',
+        topClickLabel: topClick ? (SECTION_LABEL_MAP.get(topClick[0]) || topClick[0]) : '—',
+        sections: rawSections,
+        clicks: allClicks,
+        availablePages: Array.from(pageCounts.entries()).map(([pageKey, count]) => ({ pageKey, count })),
+      };
+    }
+
+    function heatStyle(intensity) {
+      if (intensity >= 0.78) return { bg: 'rgba(239,68,68,0.34)', border: 'rgba(248,113,113,0.85)', tagBg: '#DC2626', label: 'PEAK DWELL' };
+      if (intensity >= 0.52) return { bg: 'rgba(245,158,11,0.30)', border: 'rgba(251,191,36,0.80)', tagBg: '#D97706', label: 'HIGH DWELL' };
+      if (intensity >= 0.25) return { bg: 'rgba(14,165,233,0.22)', border: 'rgba(56,189,248,0.65)', tagBg: '#0284C7', label: 'MODERATE' };
+      if (intensity > 0) return { bg: 'rgba(99,102,241,0.14)', border: 'rgba(129,140,248,0.45)', tagBg: '#4F46E5', label: 'LOW DWELL' };
+      return { bg: 'rgba(15,23,42,0.20)', border: 'rgba(148,163,184,0.28)', tagBg: '#334155', label: 'NO DATA' };
+    }
+
+    function renderHeatmap(summary) {
+      const iframe = el('heatmapIframe');
+      const wrap = el('heatmapCanvasWrap');
+      const overlay = el('heatmapOverlayLayer');
+      const docHeight = state.geometry ? state.geometry.docHeight : 7600;
+      const scaledW = Math.round(IFRAME_VIRTUAL_WIDTH * state.scale);
+      const scaledH = Math.round(docHeight * state.scale);
+
+      wrap.style.width = scaledW + 'px';
+      wrap.style.height = scaledH + 'px';
+      iframe.style.width = IFRAME_VIRTUAL_WIDTH + 'px';
+      iframe.style.height = docHeight + 'px';
+      iframe.style.transform = 'scale(' + state.scale + ')';
+
+      el('zoomLabel').textContent = Math.round(state.scale * 100) + '%';
+      el('clickMapCount').textContent = String(summary.clicks.length);
+      el('legendExitLine').textContent = '-- Avg Exit: ' + summary.avgExitPct + '%';
+      el('legendClickLine').textContent = '— Avg Click: ' + (summary.avgClickPct !== null ? summary.avgClickPct + '%' : '—');
+
+      overlay.replaceChildren();
+      const metricsById = new Map(summary.sections.map((s) => [s.id, s]));
+      const rects = state.geometry && state.geometry.sections.length > 0
+        ? state.geometry.sections
+        : PAGE_SECTIONS.map((s, idx) => ({
+            id: s.id,
+            topPct: (idx / PAGE_SECTIONS.length) * 100,
+            heightPct: 100 / PAGE_SECTIONS.length,
+          }));
+
+      if (state.showDwell) {
+        for (const r of rects) {
+          const m = metricsById.get(r.id);
+          const hs = heatStyle(m ? m.heatIntensity : 0);
+          const band = document.createElement('div');
+          band.dataset.sectionId = r.id;
+          band.style.position = 'absolute';
+          band.style.left = '0';
+          band.style.right = '0';
+          band.style.top = r.topPct + '%';
+          band.style.height = Math.max(r.heightPct, 1.5) + '%';
+          band.style.background = hs.bg;
+          band.style.borderTop = '1px solid ' + hs.border;
+          band.style.borderBottom = '1px solid ' + hs.border;
+          band.style.padding = '6px 10px';
+          band.style.display = 'flex';
+          band.style.justifyContent = 'space-between';
+          band.style.alignItems = 'flex-start';
+
+          const leftBadge = document.createElement('span');
+          leftBadge.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-950/90 border border-white/15 text-[11px] font-medium text-white shadow';
+          const label = m ? m.shortLabel : r.id;
+          const dwellStr = m ? formatDuration(m.avgDwellMs) : '0s';
+          const exitStr = m ? m.exitRatePct + '% exits' : '0% exits';
+          const ctaStr = m && m.ctaClickCount > 0 ? ' · ' + m.ctaClickCount + ' CTA' : '';
+          leftBadge.textContent = label + ' · ' + dwellStr + ' avg · ' + exitStr + ctaStr;
+
+          const rightBadge = document.createElement('span');
+          rightBadge.style.background = hs.tagBg;
+          rightBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wider text-white shadow';
+          rightBadge.textContent = hs.label;
+
+          band.append(leftBadge, rightBadge);
+          overlay.appendChild(band);
+        }
+      }
+
+      if (state.showClicks) {
+        for (const c of summary.clicks) {
+          const dot = document.createElement('div');
+          dot.title = c.label + ' (' + c.yPct.toFixed(1) + '% depth)';
+          dot.style.position = 'absolute';
+          dot.style.left = c.xPct + '%';
+          dot.style.top = c.yPct + '%';
+          dot.style.transform = 'translate(-50%, -50%)';
+          dot.style.width = c.isCta ? '18px' : '12px';
+          dot.style.height = c.isCta ? '18px' : '12px';
+          dot.style.borderRadius = '9999px';
+          dot.style.background = c.isCta ? 'rgba(16,185,129,0.88)' : 'rgba(251,191,36,0.78)';
+          dot.style.border = '2px solid #FFFFFF';
+          dot.style.boxShadow = c.isCta ? '0 0 14px rgba(16,185,129,0.9)' : '0 0 10px rgba(251,191,36,0.8)';
+          overlay.appendChild(dot);
+        }
+      }
+
+      if (state.showLines && summary.total > 0) {
+        const makeLine = (pct, color, text, dashed) => {
+          const line = document.createElement('div');
+          line.style.position = 'absolute';
+          line.style.left = '0';
+          line.style.right = '0';
+          line.style.top = Math.max(0.5, Math.min(99, pct)) + '%';
+          line.style.borderTop = '2px ' + (dashed ? 'dashed ' : 'solid ') + color;
+          line.style.pointerEvents = 'none';
+          const pill = document.createElement('span');
+          pill.style.background = color;
+          pill.className = 'inline-block ml-2 -mt-3 px-2 py-0.5 rounded text-[10px] font-bold text-slate-950 shadow';
+          pill.textContent = text;
+          line.appendChild(pill);
+          overlay.appendChild(line);
+        };
+        makeLine(summary.avgExitPct, '#FB7185', 'AVG EXIT DEPTH · ' + summary.avgExitPct + '%', true);
+        if (summary.avgClickPct !== null) {
+          makeLine(summary.avgClickPct, '#34D399', 'AVG FIRST CTA CLICK · ' + summary.avgClickPct + '%', false);
+        }
+      }
+    }
+
+    function renderSectionsSidebar(summary) {
+      const list = el('sectionList');
+      list.replaceChildren();
+      const sorted = summary.sections.slice();
+      if (state.sectionSort === 'dwell') sorted.sort((a, b) => b.avgDwellMs - a.avgDwellMs);
+      else if (state.sectionSort === 'exits') sorted.sort((a, b) => b.exitCount - a.exitCount);
+      else if (state.sectionSort === 'clicks') sorted.sort((a, b) => b.ctaClickCount - a.ctaClickCount);
+
+      for (const s of sorted) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left rounded-lg bg-slate-900/80 hover:bg-slate-800/80 border border-slate-800 px-3 py-2.5 space-y-1.5 transition-colors cursor-pointer';
+        btn.addEventListener('click', () => {
+          const band = el('heatmapOverlayLayer').querySelector('[data-section-id="' + s.id + '"]');
+          if (band) band.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-2 text-xs';
+        const title = document.createElement('span');
+        title.className = 'font-medium text-slate-100 truncate';
+        title.textContent = String(s.order).padStart(2, '0') + '  ' + s.shortLabel;
+        const dwell = document.createElement('span');
+        dwell.className = 'font-mono font-semibold text-amber-300 shrink-0';
+        dwell.textContent = formatDuration(s.avgDwellMs);
+        top.append(title, dwell);
+
+        const barTrack = document.createElement('div');
+        barTrack.className = 'h-1.5 w-full rounded-full bg-slate-800 overflow-hidden';
+        const barFill = document.createElement('div');
+        barFill.style.width = Math.max(4, Math.round(s.heatIntensity * 100)) + '%';
+        barFill.style.background = s.heatIntensity >= 0.75 ? '#EF4444' : s.heatIntensity >= 0.45 ? '#F59E0B' : '#38BDF8';
+        barFill.className = 'h-full rounded-full';
+        barTrack.appendChild(barFill);
+
+        const meta = document.createElement('div');
+        meta.className = 'flex items-center justify-between text-[11px] text-slate-400 font-mono';
+        const reach = document.createElement('span');
+        reach.textContent = 'Reach ' + s.reachPct + '%';
+        const exits = document.createElement('span');
+        exits.textContent = 'Exits ' + s.exitCount + ' (' + s.exitRatePct + '%)';
+        const ctas = document.createElement('span');
+        ctas.className = s.ctaClickCount > 0 ? 'text-emerald-300' : '';
+        ctas.textContent = 'CTA ' + s.ctaClickCount;
+        meta.append(reach, exits, ctas);
+
+        btn.append(top, barTrack, meta);
+        list.appendChild(btn);
+      }
+    }
+
+    function renderVisitorTable(summary) {
+      const tbody = el('visitorTableBody');
+      tbody.replaceChildren();
+      const q = state.searchQuery.trim().toLowerCase();
+      const rows = summary.filtered.filter((s) => {
+        if (!q) return true;
+        return (
+          s.ip.toLowerCase().includes(q) ||
+          s.pageKey.toLowerCase().includes(q) ||
+          s.exitSection.toLowerCase().includes(q) ||
+          s.deviceType.toLowerCase().includes(q)
+        );
+      });
+
+      if (rows.length === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 7;
+        td.className = 'px-4 py-8 text-center text-slate-500';
+        td.textContent = 'No visitor sessions match this filter.';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      for (const s of rows) {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-900/60';
+
+        const tdIp = document.createElement('td');
+        tdIp.className = 'px-4 py-2.5 font-mono text-slate-100 whitespace-nowrap';
+        tdIp.textContent = s.ip;
+
+        const tdPage = document.createElement('td');
+        tdPage.className = 'px-4 py-2.5 font-mono text-slate-300 whitespace-nowrap';
+        tdPage.textContent = s.pageKey;
+
+        const tdDev = document.createElement('td');
+        tdDev.className = 'px-4 py-2.5 text-slate-300 capitalize whitespace-nowrap';
+        tdDev.textContent = s.deviceType;
+
+        const tdDwell = document.createElement('td');
+        tdDwell.className = 'px-4 py-2.5 font-mono text-sky-300 whitespace-nowrap';
+        tdDwell.textContent = formatDuration(s.totalDwellMs);
+
+        const tdExit = document.createElement('td');
+        tdExit.className = 'px-4 py-2.5 text-rose-300 whitespace-nowrap';
+        tdExit.textContent = Math.round(s.exitScrollPct) + '% · ' + (SECTION_LABEL_MAP.get(s.exitSection) || s.exitSection);
+
+        const tdClick = document.createElement('td');
+        tdClick.className = 'px-4 py-2.5 whitespace-nowrap ' + (s.didClickCta ? 'text-emerald-300' : 'text-slate-500');
+        tdClick.textContent = s.didClickCta
+          ? Math.round(Math.max(0, s.firstClickScrollPct)) + '% · Vol. 2: ' + s.upsellChoice
+          : 'No click';
+
+        const tdTime = document.createElement('td');
+        tdTime.className = 'px-4 py-2.5 text-slate-400 whitespace-nowrap';
+        tdTime.textContent = s.startedAtMs ? new Date(s.startedAtMs).toLocaleString() : '—';
+
+        tr.append(tdIp, tdPage, tdDev, tdDwell, tdExit, tdClick, tdTime);
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderAll() {
+      loadingView.classList.add('hidden');
+      const showDash = state.isAdmin || state.previewDemo;
+      authGateView.classList.toggle('hidden', showDash);
+      dashboardView.classList.toggle('hidden', !showDash);
+      headerControls.classList.toggle('hidden', !showDash);
+
+      if (!showDash) return;
+
+      const activeList = state.previewDemo && !state.isAdmin ? buildSampleSessions() : state.sessions;
+      const summary = aggregate(activeList, state.pageFilter);
+      const sampleCount = state.sessions.filter((s) => s.isSample).length;
+
+      el('demoBanner').classList.toggle('hidden', state.isAdmin || !state.previewDemo);
+      el('emptyLiveBanner').classList.toggle('hidden', !state.isAdmin || state.sessions.length > 0);
+      el('signInFromDemoBtn').classList.toggle('hidden', state.isAdmin);
+      el('signOutBtn').classList.toggle('hidden', !state.isAdmin);
+      el('refreshBtn').classList.toggle('hidden', !state.isAdmin);
+      el('seedBtn').classList.toggle('hidden', !state.isAdmin || state.sessions.length > 0);
+      el('clearSamplesBtn').classList.toggle('hidden', !state.isAdmin || sampleCount === 0);
+      if (sampleCount > 0) el('clearSamplesBtn').textContent = 'Clear ' + sampleCount + ' Samples';
+
+      // Page filter options
+      const pf = el('pageFilterSelect');
+      pf.replaceChildren();
+      const allOpt = document.createElement('option');
+      allOpt.value = 'all';
+      allOpt.textContent = 'All Tracked Pages (' + activeList.length + ')';
+      pf.appendChild(allOpt);
+      for (const p of summary.availablePages) {
+        const o = document.createElement('option');
+        o.value = p.pageKey;
+        o.textContent = p.pageKey + ' (' + p.count + ')';
+        pf.appendChild(o);
+      }
+      pf.value = state.pageFilter;
+
+      // KPIs
+      el('kpiTotalVisits').textContent = String(summary.total);
+      el('kpiUniqueIps').textContent = summary.uniqueIps + ' unique IPs · ' + summary.mobile + ' mobile';
+      el('kpiCtr').textContent = summary.ctrPct + '%';
+      el('kpiCtrSub').textContent = summary.clickers + ' clicked · Vol. 2 accept ' + summary.upsellAcceptPct + '%';
+      el('kpiExitDepth').textContent = summary.avgExitPct + '%';
+      el('kpiExitSub').textContent = summary.topExitLabel + ' · Non-clickers ' + summary.avgNonClickExitPct + '%';
+      el('kpiClickDepth').textContent = summary.avgClickPct !== null ? summary.avgClickPct + '%' : '—';
+      el('kpiClickSub').textContent = summary.clickers > 0 ? 'Top zone: ' + summary.topClickLabel : 'No CTA clicks yet';
+      el('kpiDwell').textContent = formatDuration(summary.avgDwellMs);
+      el('kpiDwellSub').textContent = 'Most stayed: ' + summary.topDwellLabel;
+      el('visitorTabCount').textContent = String(summary.filtered.length);
+
+      el('panelHeatmap').classList.toggle('hidden', state.subTab !== 'heatmap');
+      el('panelVisitors').classList.toggle('hidden', state.subTab !== 'visitors');
+
+      renderHeatmap(summary);
+      renderSectionsSidebar(summary);
+      renderVisitorTable(summary);
+    }
+
+    async function loadSessions() {
+      if (!state.isAdmin) return;
+      dashboardErrorBanner.classList.add('hidden');
+      try {
+        const q = query(collection(db, 'visitorSessions'), orderBy('startedAt', 'desc'), limit(200));
+        const snap = await getDocs(q);
+        state.sessions = snap.docs.map((d) => mapDoc(d.id, d.data()));
+        renderAll();
+      } catch (err) {
+        const msg = handleFirestoreError(err, 'list', 'visitorSessions');
+        dashboardErrorBanner.textContent = 'Unable to load visitor sessions: ' + msg;
+        dashboardErrorBanner.classList.remove('hidden');
+      }
+    }
+
+    async function seedSamples() {
+      if (!state.isAdmin) return;
+      try {
+        const samples = buildSampleSessions();
+        for (const s of samples) {
+          await setDoc(doc(db, 'visitorSessions', s.sessionId), {
+            sessionId: s.sessionId,
+            writeToken: 'sample_token_admin_seed_v1',
+            pageKey: s.pageKey,
+            pageTitle: s.pageKey,
+            pageUrl: window.location.origin + '/' + s.pageKey + '.html',
+            referrer: 'https://m.facebook.com/',
+            ip: s.ip,
+            deviceType: s.deviceType,
+            viewportWidth: s.deviceType === 'mobile' ? 390 : 1440,
+            viewportHeight: s.deviceType === 'mobile' ? 844 : 900,
+            startedAt: Timestamp.fromMillis(s.startedAtMs),
+            lastActiveAt: Timestamp.fromMillis(s.startedAtMs + s.totalDwellMs),
+            status: 'closed',
+            totalDwellMs: s.totalDwellMs,
+            maxScrollPct: s.maxScrollPct,
+            exitScrollPct: s.exitScrollPct,
+            exitSection: s.exitSection,
+            didClickCta: s.didClickCta,
+            firstClickScrollPct: s.firstClickScrollPct,
+            firstClickSection: s.firstClickSection,
+            upsellChoice: s.upsellChoice,
+            sectionDwellMs: s.sectionDwellMs,
+            clicks: s.clicks,
+            isSample: true,
+          });
+        }
+        await loadSessions();
+      } catch (err) {
+        const msg = handleFirestoreError(err, 'create', 'visitorSessions');
+        dashboardErrorBanner.textContent = 'Unable to seed sample sessions: ' + msg;
+        dashboardErrorBanner.classList.remove('hidden');
+      }
+    }
+
+    async function clearSamples() {
+      if (!state.isAdmin) return;
+      try {
+        const batch = writeBatch(db);
+        for (const s of state.sessions.filter((x) => x.isSample)) {
+          batch.delete(doc(db, 'visitorSessions', s.sessionId));
+        }
+        await batch.commit();
+        await loadSessions();
+      } catch (err) {
+        const msg = handleFirestoreError(err, 'delete', 'visitorSessions');
+        dashboardErrorBanner.textContent = 'Unable to clear sample sessions: ' + msg;
+        dashboardErrorBanner.classList.remove('hidden');
+      }
+    }
+
+    async function handleGoogleSignIn() {
+      authErrorBox.classList.add('hidden');
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        const code = err && err.code ? String(err.code) : '';
+        if (code === 'auth/unauthorized-domain') {
+          authErrorBox.textContent =
+            'Add "' + window.location.hostname + '" to Firebase Console → Authentication → Settings → Authorized domains, then sign in again.';
+        } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+          authErrorBox.textContent = 'Sign-in window was closed. Click the button again to sign in.';
+        } else if (code === 'auth/popup-blocked') {
+          authErrorBox.textContent = 'Popup was blocked by your browser. Please allow popups for this site and try again.';
+        } else {
+          authErrorBox.textContent = err && err.message ? err.message : 'Unable to sign in.';
+        }
+        authErrorBox.classList.remove('hidden');
+      }
+    }
+
+    // Request measured section geometry from the embedded landing page iframe
+    function requestGeometry() {
+      const win = el('heatmapIframe').contentWindow;
+      if (!win) return;
+      try {
+        win.postMessage({ type: 'KACHABALI_MEASURE_SECTIONS' }, window.location.origin);
+      } catch {}
+    }
+
+    window.addEventListener('message', (ev) => {
+      if (ev.origin !== window.location.origin) return;
+      if (!ev.data || ev.data.type !== 'KACHABALI_SECTION_METRICS') return;
+      if (ev.data.pageKey !== state.heatmapPage) return;
+      const p = ev.data.payload;
+      if (p && Number.isFinite(p.docHeight) && p.docHeight > 100 && Array.isArray(p.sections)) {
+        state.geometry = p;
+        renderAll();
+      }
+    });
+
+    el('heatmapIframe').addEventListener('load', () => {
+      requestGeometry();
+      setTimeout(requestGeometry, 400);
+      setTimeout(requestGeometry, 1200);
+    });
+
+    // Wire UI Events
+    el('signInBtn').addEventListener('click', handleGoogleSignIn);
+    el('signInFromDemoBtn').addEventListener('click', handleGoogleSignIn);
+    el('signOutBtn').addEventListener('click', () => signOut(auth));
+    el('switchAccountBtn').addEventListener('click', () => signOut(auth));
+    el('samplePreviewBtn').addEventListener('click', () => { state.previewDemo = true; renderAll(); requestGeometry(); });
+    el('backToGateBtn').addEventListener('click', () => { state.previewDemo = false; renderAll(); });
+    el('refreshBtn').addEventListener('click', loadSessions);
+    el('seedBtn').addEventListener('click', seedSamples);
+    el('emptySeedBtn').addEventListener('click', seedSamples);
+    el('clearSamplesBtn').addEventListener('click', clearSamples);
+
+    el('pageFilterSelect').addEventListener('change', (e) => {
+      state.pageFilter = e.target.value;
+      if (HEATMAP_URLS[state.pageFilter]) {
+        state.heatmapPage = state.pageFilter;
+        state.geometry = null;
+        el('heatmapPageSelect').value = state.heatmapPage;
+        el('heatmapIframe').src = HEATMAP_URLS[state.heatmapPage];
+      }
+      renderAll();
+    });
+
+    el('heatmapPageSelect').addEventListener('change', (e) => {
+      const next = e.target.value;
+      if (!HEATMAP_URLS[next]) return;
+      state.heatmapPage = next;
+      state.geometry = null;
+      el('heatmapIframe').src = HEATMAP_URLS[next];
+      renderAll();
+    });
+
+    el('sectionSortSelect').addEventListener('change', (e) => {
+      state.sectionSort = e.target.value;
+      renderAll();
+    });
+
+    el('visitorSearchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderAll();
+    });
+
+    el('subTabHeatmap').addEventListener('click', () => {
+      state.subTab = 'heatmap';
+      el('subTabHeatmap').className = 'pb-2.5 font-semibold text-amber-300 border-b-2 border-amber-400 cursor-pointer';
+      el('subTabVisitors').className = 'pb-2.5 font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent cursor-pointer';
+      renderAll();
+    });
+    el('subTabVisitors').addEventListener('click', () => {
+      state.subTab = 'visitors';
+      el('subTabVisitors').className = 'pb-2.5 font-semibold text-amber-300 border-b-2 border-amber-400 cursor-pointer';
+      el('subTabHeatmap').className = 'pb-2.5 font-medium text-slate-400 hover:text-slate-200 border-b-2 border-transparent cursor-pointer';
+      renderAll();
+    });
+
+    const syncToggleStyle = (btn, active, activeClasses) => {
+      btn.className = 'px-2.5 py-1.5 rounded-lg border font-medium cursor-pointer ' + (active ? activeClasses : 'bg-slate-900 border-slate-800 text-slate-400');
+    };
+    el('toggleDwellBtn').addEventListener('click', () => {
+      state.showDwell = !state.showDwell;
+      syncToggleStyle(el('toggleDwellBtn'), state.showDwell, 'bg-amber-500/15 border-amber-500/50 text-amber-200');
+      renderAll();
+    });
+    el('toggleClicksBtn').addEventListener('click', () => {
+      state.showClicks = !state.showClicks;
+      syncToggleStyle(el('toggleClicksBtn'), state.showClicks, 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200');
+      renderAll();
+    });
+    el('toggleLinesBtn').addEventListener('click', () => {
+      state.showLines = !state.showLines;
+      syncToggleStyle(el('toggleLinesBtn'), state.showLines, 'bg-rose-500/15 border-rose-500/50 text-rose-200');
+      renderAll();
+    });
+    el('zoomOutBtn').addEventListener('click', () => {
+      state.scale = Math.max(0.36, Math.round((state.scale - 0.08) * 100) / 100);
+      renderAll();
+    });
+    el('zoomInBtn').addEventListener('click', () => {
+      state.scale = Math.min(0.9, Math.round((state.scale + 0.08) * 100) / 100);
+      renderAll();
+    });
+
+    // Auth Listener
+    onAuthStateChanged(auth, async (user) => {
+      state.user = user;
+      unauthorizedBox.classList.add('hidden');
+      if (!user) {
+        state.isAdmin = false;
+        state.sessions = [];
+        renderAll();
+        return;
+      }
+
+      let authorized = false;
+      try {
+        if (user.emailVerified && user.email && user.email.toLowerCase() === PRIMARY_ADMIN_EMAIL.toLowerCase()) {
+          authorized = true;
+        } else if (user.emailVerified) {
+          const snap = await getDoc(doc(db, 'admins', user.uid));
+          authorized = snap.exists() && snap.data() && snap.data().role === 'admin';
+        }
+      } catch {
+        authorized = false;
+      }
+
+      state.isAdmin = authorized;
+      if (!authorized) {
+        unauthorizedText.textContent =
+          'Signed in as ' + (user.email || 'unknown account') + ', which is not authorized. Please sign in with ' + PRIMARY_ADMIN_EMAIL + '.';
+        unauthorizedBox.classList.remove('hidden');
+        renderAll();
+        return;
+      }
+
+      state.previewDemo = false;
+      renderAll();
+      await loadSessions();
+    });
+  </script>
+</body>
+</html>
