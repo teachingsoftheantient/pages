@@ -52,6 +52,14 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <span
+          id="liveNowPill"
+          class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-[11px] font-mono font-semibold text-emerald-300"
+          title="Visitors active in the last 3 minutes"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span id="liveNowText">0 Live</span>
+        </span>
         <button
           id="pwaInstallBtn"
           type="button"
@@ -194,6 +202,9 @@
         >
           Open in Browser Tab to Install
         </a>
+      </div>
+      <div id="pwaDiagBox" class="rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2.5 text-[11px] font-mono text-slate-300 space-y-1">
+        <p id="pwaDiagStatus" class="text-amber-300">Checking PWA install readiness...</p>
       </div>
       <p id="pwaGuideBody" class="text-xs text-slate-300 leading-relaxed"></p>
       <button id="okPwaGuideBtn" type="button" class="w-full min-h-[44px] py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-semibold cursor-pointer">
@@ -378,14 +389,29 @@
   <main id="dashboardView" class="hidden max-w-[1520px] mx-auto px-3.5 sm:px-6 pt-4 pb-24 md:pb-6 space-y-4 sm:space-y-5">
     <!-- Filter Strip -->
     <div class="flex flex-wrap items-center justify-between gap-2.5">
-      <select
-        id="pageFilterSelect"
-        aria-label="Filter analytics by page"
-        class="flex-1 sm:flex-initial min-w-[180px] px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-lg bg-[#0F172A] border border-slate-700 text-xs text-slate-100 focus:outline-none focus:border-amber-400"
-      >
-        <option value="all">All Tracked Pages</option>
-      </select>
-      <p id="autoRefreshLabel" class="text-[11px] font-mono text-slate-400 hidden sm:block"></p>
+      <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial">
+        <select
+          id="pageFilterSelect"
+          aria-label="Filter analytics by page"
+          class="flex-1 sm:flex-initial min-w-[180px] px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-lg bg-[#0F172A] border border-slate-700 text-xs text-slate-100 focus:outline-none focus:border-amber-400"
+        >
+          <option value="all">All Tracked Pages</option>
+        </select>
+        <button
+          id="hideBotsBtn"
+          type="button"
+          aria-pressed="false"
+          title="Filter out automated crawlers, Meta review bots, and cloud/VPN proxies (e.g. Frankfurt/Germany datacenters)"
+          class="px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-lg bg-[#0F172A] hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-300 whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5"
+        >
+          <span id="hideBotsDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span id="hideBotsLabel">Hide Bots/Proxies (0)</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 text-[11px] font-mono text-slate-400">
+        <span id="lastUpdatedLabel" class="hidden sm:inline"></span>
+        <p id="autoRefreshLabel" class="hidden sm:block"></p>
+      </div>
     </div>
 
     <!-- Date Range Filter Bar -->
@@ -489,6 +515,61 @@
         <span id="loadCheckVerified" class="text-emerald-400">Full Load: 0</span>
         <span id="loadCheckPartial" class="text-slate-500">Partial Exit: 0</span>
         <span id="loadCheckLegacy" class="hidden text-slate-400">Pre-check: 0</span>
+      </div>
+    </section>
+
+    <!-- Actionable CRO Alerts Strip -->
+    <section id="croAlertsStrip" class="hidden grid grid-cols-1 md:grid-cols-3 gap-2.5"></section>
+
+    <!-- Conversion Funnel, Potential Revenue & Traffic Channels Panel -->
+    <section id="funnelIntelligenceSection" class="rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden">
+      <button
+        id="toggleFunnelPanelBtn"
+        type="button"
+        aria-expanded="true"
+        class="w-full px-4 py-3 bg-[#0D1526] border-b border-slate-800 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-slate-900/70 transition-colors"
+      >
+        <div class="min-w-0 flex flex-wrap items-center gap-2">
+          <h2 class="text-sm font-semibold text-white">Conversion Funnel, Traffic &amp; Revenue Potential</h2>
+          <span id="funnelQuickBadge" class="text-[11px] font-mono tabular-nums text-amber-300"></span>
+        </div>
+        <span id="funnelToggleCaret" class="text-xs font-mono text-slate-400 shrink-0">Hide ▲</span>
+      </button>
+
+      <div id="funnelPanelBody" class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- 5-Stage Drop-Off Funnel -->
+        <div class="lg:col-span-5 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-200">Reader-to-Buyer Funnel</span>
+            <span id="funnelBounceBadge" class="text-[11px] font-mono tabular-nums text-rose-300">Bounce: 0%</span>
+          </div>
+          <div id="funnelStagesList" class="space-y-2"></div>
+        </div>
+
+        <!-- Potential Checkout Value & Scroll Milestones -->
+        <div class="lg:col-span-4 rounded-xl bg-slate-950/60 border border-slate-800/90 p-3.5 space-y-3">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">Checkout Intent Value (Est.)</p>
+            <p id="revTotalValue" class="mt-1 text-xl font-bold text-white font-mono tabular-nums">0 FCFA</p>
+            <p id="revSubBreakdown" class="mt-0.5 text-[11px] text-slate-400 font-mono tabular-nums">Base 0 · Vol. 2 Upsells 0 (+0 FCFA)</p>
+          </div>
+          <div class="pt-2.5 border-t border-slate-800 space-y-1.5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Scroll Depth Milestones</p>
+            <div id="scrollMilestonesGrid" class="grid grid-cols-4 gap-1.5 text-center font-mono tabular-nums"></div>
+          </div>
+        </div>
+
+        <!-- Traffic Channels & Devices -->
+        <div class="lg:col-span-3 rounded-xl bg-slate-950/60 border border-slate-800/90 p-3.5 space-y-3">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-300 mb-2">Traffic Sources</p>
+            <div id="trafficSourcesList" class="space-y-1.5 text-xs"></div>
+          </div>
+          <div class="pt-2.5 border-t border-slate-800">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Devices &amp; CTR</p>
+            <div id="deviceBreakdownList" class="space-y-1 text-[11px] font-mono tabular-nums"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -624,19 +705,39 @@
                 Hourly &amp; daily viewing breakdown
               </p>
             </div>
-            <div role="group" aria-label="Viewing times chart mode" class="inline-flex items-center rounded-lg bg-slate-900 border border-slate-800 p-0.5 text-xs shrink-0 self-start sm:self-auto">
-              <button id="chartModeHourlyBtn" type="button" aria-pressed="false" class="min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-md whitespace-nowrap text-slate-400 hover:text-slate-200 cursor-pointer">
-                By Hour (24h)
-              </button>
-              <button id="chartModeDailyBtn" type="button" aria-pressed="true" class="min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-md whitespace-nowrap bg-amber-400 text-slate-950 font-semibold cursor-pointer">
-                By Day
-              </button>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0 self-start sm:self-auto">
+              <!-- Graph vs Bar Chart Toggle -->
+              <div role="group" aria-label="Chart visual type" class="inline-flex items-center rounded-lg bg-slate-900 border border-slate-800 p-0.5 text-xs">
+                <button id="chartTypeLineBtn" type="button" aria-pressed="true" class="min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-md whitespace-nowrap bg-sky-400 text-slate-950 font-semibold cursor-pointer">
+                  Graph
+                </button>
+                <button id="chartTypeBarBtn" type="button" aria-pressed="false" class="min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-md whitespace-nowrap text-slate-400 hover:text-slate-200 cursor-pointer">
+                  Bar
+                </button>
+              </div>
+              <!-- Timeframe Granularity Toggle -->
+              <div role="group" aria-label="Viewing times chart mode" class="inline-flex items-center rounded-lg bg-slate-900 border border-slate-800 p-0.5 text-xs">
+                <button id="chartModeHourlyBtn" type="button" aria-pressed="false" class="min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-md whitespace-nowrap text-slate-400 hover:text-slate-200 cursor-pointer">
+                  24h
+                </button>
+                <button id="chartModeDailyBtn" type="button" aria-pressed="true" class="min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-md whitespace-nowrap bg-amber-400 text-slate-950 font-semibold cursor-pointer">
+                  By Day
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="px-3 sm:px-4 pt-3 pb-2.5 flex-1 flex flex-col justify-between">
+          <div class="px-3 sm:px-4 pt-2.5 pb-2.5 flex-1 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 pb-1.5 text-[10px] font-mono text-slate-400">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>Views</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>CTA Clicks</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>Peak</span>
+              </div>
+              <span id="viewingTimeChartHint" class="hidden sm:inline text-slate-500">Hover or tap point to inspect</span>
+            </div>
             <div id="viewingTimeChartWrap" class="w-full">
-              <svg id="viewingTimeChart" viewBox="0 0 640 204" role="img" aria-label="Viewing times bar graph" class="w-full h-[184px] sm:h-[204px] select-none overflow-visible"></svg>
+              <svg id="viewingTimeChart" viewBox="0 0 640 208" role="img" aria-label="Viewing times interactive graph" class="w-full h-[188px] sm:h-[208px] select-none overflow-visible"></svg>
             </div>
             <div id="viewingTimeEmpty" class="hidden h-[188px] flex items-center justify-center text-center px-4 text-xs text-slate-400">
               No viewing activity recorded for this range.
@@ -648,18 +749,33 @@
           </div>
         </div>
 
-        <!-- Countries Viewing Exact Counter -->
+        <!-- Countries Viewing Exact Counter (GeoIP Verified + Bot/Proxy Detection) -->
         <div id="countryCounterCard" class="lg:col-span-5 rounded-xl bg-[#0F172A] border border-slate-800 flex flex-col overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-800 bg-[#0D1526] flex items-center justify-between gap-2">
+          <div class="px-4 py-3 border-b border-slate-800 bg-[#0D1526] flex flex-wrap items-center justify-between gap-2">
             <div class="min-w-0">
-              <h2 class="text-sm font-semibold text-white truncate">Countries Viewing</h2>
+              <div class="flex items-center gap-2">
+                <h2 class="text-sm font-semibold text-white truncate">Countries Viewing</h2>
+                <span id="geoVerifyPill" class="hidden text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/35">Verifying...</span>
+              </div>
               <p id="countryTotalBadge" class="mt-0.5 text-[11px] font-mono tabular-nums text-emerald-400">
                 0 countries &middot; 0 views
               </p>
             </div>
-            <button id="clearCountryFilterBtn" type="button" class="hidden px-2.5 py-1.5 min-h-[34px] sm:min-h-0 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-medium text-slate-200 whitespace-nowrap shrink-0 cursor-pointer">
-              Clear &times;
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="verifyGeoBtn" type="button" title="Re-verify every visitor IP against live GeoIP (fixes stale/wrong countries and flags Meta/cloud proxies)" class="px-2.5 py-1.5 min-h-[34px] sm:min-h-0 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-medium text-sky-300 whitespace-nowrap cursor-pointer">
+                Verify IPs
+              </button>
+              <button id="syncGeoDbBtn" type="button" class="hidden px-2.5 py-1.5 min-h-[34px] sm:min-h-0 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-[11px] font-semibold text-emerald-200 whitespace-nowrap cursor-pointer">
+                Save to DB
+              </button>
+              <button id="clearCountryFilterBtn" type="button" class="hidden px-2.5 py-1.5 min-h-[34px] sm:min-h-0 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-medium text-slate-200 whitespace-nowrap cursor-pointer">
+                Clear &times;
+              </button>
+            </div>
+          </div>
+          <div id="geoProxyNotice" class="hidden px-4 py-2 bg-amber-500/10 border-b border-amber-500/25 text-[11px] text-amber-200 flex items-center justify-between gap-2">
+            <span id="geoProxyNoticeText"></span>
+            <button id="geoHideBotsInlineBtn" type="button" class="underline font-semibold text-amber-100 hover:text-white shrink-0 cursor-pointer">Hide Bots</button>
           </div>
           <div id="countryCounterList" class="divide-y divide-slate-800/70 max-h-[268px] overflow-y-auto flex-1"></div>
         </div>
@@ -678,9 +794,18 @@
           <input
             id="visitorSearchInput"
             type="search"
-            placeholder="Search IP, country, page, exit section..."
+            placeholder="Search IP, country, city, ISP, page..."
             class="w-full sm:w-64 px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
           />
+        </div>
+        <!-- Quick Visitor Segment Filter Bar -->
+        <div id="visitorSegmentBar" class="px-3.5 sm:px-4 py-2 bg-slate-950/60 border-b border-slate-800 flex flex-wrap items-center gap-1.5 text-[11px]">
+          <button type="button" data-seg="all" class="seg-btn px-2.5 py-1 rounded-lg font-semibold bg-amber-400 text-slate-950 cursor-pointer">All</button>
+          <button type="button" data-seg="cta" class="seg-btn px-2.5 py-1 rounded-lg font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 cursor-pointer">CTA Clickers</button>
+          <button type="button" data-seg="vol2" class="seg-btn px-2.5 py-1 rounded-lg font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 cursor-pointer">Vol. 2 Accepted</button>
+          <button type="button" data-seg="engaged" class="seg-btn px-2.5 py-1 rounded-lg font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 cursor-pointer">Engaged Readers</button>
+          <button type="button" data-seg="bounced" class="seg-btn px-2.5 py-1 rounded-lg font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 cursor-pointer">Bounced (&lt;10s)</button>
+          <button type="button" data-seg="bots" class="seg-btn px-2.5 py-1 rounded-lg font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800 cursor-pointer">Bots / Proxies</button>
         </div>
 
         <!-- Mobile Touch Card List -->
@@ -753,6 +878,8 @@
       getDocFromServer,
       doc,
       setDoc,
+      updateDoc,
+      deleteDoc,
       writeBatch,
       Timestamp,
     } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
@@ -804,6 +931,9 @@
       defaultShowClicks: true,
       defaultShowLines: true,
       autoRefreshSeconds: 0,
+      viewingChartType: 'line',
+      hideBots: false,
+      funnelOpen: true,
     };
 
     function sanitizePrefs(raw) {
@@ -834,6 +964,9 @@
         autoRefreshSeconds: [0, 30, 60, 300].includes(Number(src.autoRefreshSeconds))
           ? Number(src.autoRefreshSeconds)
           : 0,
+        viewingChartType: src.viewingChartType === 'bar' ? 'bar' : 'line',
+        hideBots: Boolean(src.hideBots),
+        funnelOpen: typeof src.funnelOpen === 'boolean' ? src.funnelOpen : true,
       };
     }
 
@@ -1008,16 +1141,218 @@
 
     const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-    function normalizeCountry(country, countryCode) {
-      const name = typeof country === 'string' ? country.trim().slice(0, 80) : '';
+    const CANONICAL_COUNTRIES = {
+      CI: "Côte d'Ivoire", SN: 'Senegal', CM: 'Cameroon', BJ: 'Benin',
+      TG: 'Togo', BF: 'Burkina Faso', ML: 'Mali', GA: 'Gabon',
+      CG: 'Republic of the Congo', CD: 'DR Congo', NE: 'Niger', GN: 'Guinea',
+      TD: 'Chad', NG: 'Nigeria', GH: 'Ghana', KE: 'Kenya',
+      FR: 'France', BE: 'Belgium', CH: 'Switzerland', CA: 'Canada',
+      US: 'United States', GB: 'United Kingdom', DE: 'Germany', IE: 'Ireland',
+      NL: 'Netherlands', SE: 'Sweden', ZA: 'South Africa', MA: 'Morocco',
+    };
+
+    const GEO_CACHE_KEY = 'kachabali_geo_cache_v2';
+    const GEO_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+    const BOT_ISP_PATTERN = /facebook|meta platforms|google|amazon|aws|hetzner|digitalocean|cloudflare|ovh|microsoft|azure|linode|akamai|fastly|opera|m247|datacamp|contabo|oracle|scaleway|vultr|leaseweb|mullvad|nordvpn|proton|surfshark|choopa|alibaba|tencent|zscaler|hosting|datacenter|data center|server|proxy|vpn|crawle|bot|spider/i;
+
+    function loadGeoCache() {
+      try {
+        const raw = window.localStorage.getItem(GEO_CACHE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    const geoCache = loadGeoCache();
+    let geoCacheDirty = false;
+    function saveGeoCacheSoon() {
+      if (geoCacheDirty) return;
+      geoCacheDirty = true;
+      setTimeout(() => {
+        geoCacheDirty = false;
+        try {
+          const entries = Object.entries(geoCache);
+          if (entries.length > 800) {
+            entries.sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0));
+            const trimmed = Object.fromEntries(entries.slice(0, 600));
+            window.localStorage.setItem(GEO_CACHE_KEY, JSON.stringify(trimmed));
+          } else {
+            window.localStorage.setItem(GEO_CACHE_KEY, JSON.stringify(geoCache));
+          }
+        } catch {}
+      }, 300);
+    }
+
+    function isPublicIp(ip) {
+      if (!ip || ip === 'unknown') return false;
+      const s = String(ip).trim();
+      if (/^(127.|10.|192.168.|172.(1[6-9]|2d|3[01]).|0.|::1$|fc|fd|fe80)/i.test(s)) return false;
+      return /^(d{1,3}.){3}d{1,3}$/.test(s) || /^[0-9a-f:]{4,}$/i.test(s);
+    }
+
+    function classifyProxyOrBot(orgStr, countryCode) {
+      const org = String(orgStr || '').trim();
+      if (!org) return false;
+      return BOT_ISP_PATTERN.test(org);
+    }
+
+    function canonicalCountryName(country, countryCode) {
       const code =
         typeof countryCode === 'string'
-          ? countryCode.trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4)
+          ? countryCode.trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2)
           : '';
+      if (code.length === 2 && CANONICAL_COUNTRIES[code]) {
+        return { country: CANONICAL_COUNTRIES[code], countryCode: code };
+      }
+      let name = typeof country === 'string' ? country.trim().slice(0, 80) : '';
+      if ((!name || name.toLowerCase() === 'unknown') && code.length === 2 && typeof Intl !== 'undefined' && Intl.DisplayNames) {
+        try {
+          const dn = new Intl.DisplayNames(['en'], { type: 'region' });
+          const resolved = dn.of(code);
+          if (resolved && resolved !== code) name = resolved;
+        } catch {}
+      }
+      if (name.toLowerCase() === 'ivory coast') name = "Côte d'Ivoire";
       return {
         country: name || 'Unknown',
-        countryCode: code.length >= 2 ? code : 'XX',
+        countryCode: code.length === 2 ? code : 'XX',
       };
+    }
+
+    function normalizeCountry(country, countryCode, ip) {
+      const cached = ip && geoCache[ip] ? geoCache[ip] : null;
+      if (cached && cached.country && cached.countryCode && cached.countryCode !== 'XX') {
+        const canon = canonicalCountryName(cached.country, cached.countryCode);
+        return {
+          country: canon.country,
+          countryCode: canon.countryCode,
+          city: cached.city || '',
+          org: cached.org || '',
+          isBotOrProxy: Boolean(cached.isBotOrProxy),
+          verified: true,
+          mismatch: Boolean(country && country !== 'Unknown' && canonicalCountryName(country, countryCode).countryCode !== canon.countryCode),
+        };
+      }
+      const canon = canonicalCountryName(country, countryCode);
+      return {
+        country: canon.country,
+        countryCode: canon.countryCode,
+        city: '',
+        org: '',
+        isBotOrProxy: false,
+        verified: false,
+        mismatch: false,
+      };
+    }
+
+    function getSessionGeo(s) {
+      return normalizeCountry(s.country, s.countryCode, s.isSample ? null : s.ip);
+    }
+
+    function isSessionBot(s) {
+      if (s.isSample) return false;
+      const g = getSessionGeo(s);
+      if (g.isBotOrProxy) return true;
+      // Heuristic: zero-dwell headless ping from non-target datacenter with 0 scroll & 0 clicks
+      if (s.totalDwellMs === 0 && s.maxScrollPct <= 1 && !s.didClickCta && g.org && BOT_ISP_PATTERN.test(g.org)) return true;
+      return false;
+    }
+
+    async function fetchSingleIpGeo(ip) {
+      // Provider 1: GeoJS (fast, unlimited, CORS *)
+      try {
+        const res = await fetch('https://get.geojs.io/v1/ip/geo/' + encodeURIComponent(ip) + '.json', { mode: 'cors' });
+        if (res.ok) {
+          const j = await res.json();
+          if (j && j.country_code && j.country_code !== 'nil') {
+            const canon = canonicalCountryName(j.country, j.country_code);
+            const org = String(j.organization_name || j.organization || '').trim();
+            return {
+              country: canon.country,
+              countryCode: canon.countryCode,
+              city: String(j.city || '').trim(),
+              org,
+              isBotOrProxy: classifyProxyOrBot(org, canon.countryCode),
+              ts: Date.now(),
+            };
+          }
+        }
+      } catch {}
+
+      // Provider 2: ipwho.is fallback (CORS *)
+      try {
+        const res2 = await fetch('https://ipwho.is/' + encodeURIComponent(ip), { mode: 'cors' });
+        if (res2.ok) {
+          const j2 = await res2.json();
+          if (j2 && j2.success !== false && j2.country_code) {
+            const canon = canonicalCountryName(j2.country, j2.country_code);
+            const org = String((j2.connection && (j2.connection.isp || j2.connection.org)) || '').trim();
+            return {
+              country: canon.country,
+              countryCode: canon.countryCode,
+              city: String(j2.city || '').trim(),
+              org,
+              isBotOrProxy: classifyProxyOrBot(org, canon.countryCode),
+              ts: Date.now(),
+            };
+          }
+        }
+      } catch {}
+      return null;
+    }
+
+    let geoResolveRunning = false;
+    async function resolveSessionCountries(sessions, forceAll) {
+      if (geoResolveRunning) return;
+      const now = Date.now();
+      const uniqueIps = [];
+      const seen = new Set();
+      for (const s of sessions) {
+        if (s.isSample || !isPublicIp(s.ip) || seen.has(s.ip)) continue;
+        const cached = geoCache[s.ip];
+        const fresh = cached && (now - (cached.ts || 0)) < GEO_CACHE_TTL_MS;
+        if (!forceAll && fresh) continue;
+        seen.add(s.ip);
+        uniqueIps.push(s.ip);
+      }
+      if (uniqueIps.length === 0) {
+        if (forceAll) showToast('All visitor IPs already verified');
+        return;
+      }
+
+      geoResolveRunning = true;
+      const pill = el('geoVerifyPill');
+      if (pill) {
+        pill.textContent = 'Checking ' + uniqueIps.length + ' IPs...';
+        pill.classList.remove('hidden');
+      }
+
+      let done = 0;
+      const concurrency = 4;
+      let cursor = 0;
+      async function worker() {
+        while (cursor < uniqueIps.length) {
+          const ip = uniqueIps[cursor++];
+          const info = await fetchSingleIpGeo(ip);
+          if (info) {
+            geoCache[ip] = info;
+            saveGeoCacheSoon();
+          }
+          done++;
+          if (pill) pill.textContent = 'GeoIP ' + done + '/' + uniqueIps.length;
+        }
+      }
+
+      try {
+        await Promise.all(Array.from({ length: Math.min(concurrency, uniqueIps.length) }, worker));
+      } finally {
+        geoResolveRunning = false;
+        if (pill) pill.classList.add('hidden');
+        renderAll();
+        if (forceAll) showToast('Verified ' + done + ' unique visitor IPs');
+      }
     }
 
     function formatHourLabel(hour) {
@@ -1053,7 +1388,7 @@
       if (total === 0) return [];
       const map = new Map();
       for (const s of sessions) {
-        const geo = normalizeCountry(s.country, s.countryCode);
+        const geo = getSessionGeo(s);
         const key = geo.country.toLowerCase();
         let entry = map.get(key);
         if (!entry) {
@@ -1061,6 +1396,7 @@
             country: geo.country,
             countryCode: geo.countryCode,
             visitors: 0,
+            botCount: 0,
             ips: new Set(),
             ctaClickers: 0,
             hours: new Array(24).fill(0),
@@ -1070,6 +1406,7 @@
           entry.countryCode = geo.countryCode;
         }
         entry.visitors += 1;
+        if (isSessionBot(s)) entry.botCount += 1;
         entry.ips.add(s.ip && s.ip !== 'unknown' ? s.ip : 'unknown:' + s.sessionId);
         if (s.didClickCta) entry.ctaClickers += 1;
         if (Number.isFinite(s.startedAtMs) && s.startedAtMs > 0) {
@@ -1090,6 +1427,7 @@
             country: entry.country,
             countryCode: entry.countryCode,
             visitors: entry.visitors,
+            botCount: entry.botCount,
             uniqueIps: entry.ips.size,
             pct: Math.round((entry.visitors / total) * 1000) / 10,
             ctaClickers: entry.ctaClickers,
@@ -1139,7 +1477,7 @@
           if (!b) continue;
           b.visitors += 1;
           if (s.didClickCta) b.ctaClickers += 1;
-          const c = normalizeCountry(s.country, s.countryCode).country;
+          const c = getSessionGeo(s).country;
           b.countries[c] = (b.countries[c] || 0) + 1;
         }
         let peakCount = 0;
@@ -1220,7 +1558,7 @@
         const b = buckets[idx];
         b.visitors += 1;
         if (s.didClickCta) b.ctaClickers += 1;
-        const c = normalizeCountry(s.country, s.countryCode).country;
+        const c = getSessionGeo(s).country;
         b.countries[c] = (b.countries[c] || 0) + 1;
       }
 
@@ -1248,6 +1586,11 @@
       customEndDate: formatLocalYmd(Date.now()),
       selectedCountry: null,
       chartMode: 'auto',
+      viewingChartType: initialPrefs.viewingChartType,
+      hideBots: initialPrefs.hideBots,
+      funnelOpen: initialPrefs.funnelOpen,
+      visitorSegment: 'all',
+      lastLoadedAtMs: 0,
       activeBucketKey: null,
       heatmapPage: HEATMAP_URLS[initialPrefs.defaultPageFilter]
         ? initialPrefs.defaultPageFilter
@@ -1335,6 +1678,8 @@
         viewportHeight: Number(d.viewportHeight || 0),
         referrer: String(d.referrer || 'direct'),
         startedAtMs: toMillis(d.startedAt),
+        lastActiveAtMs: toMillis(d.lastActiveAt),
+        status: String(d.status || 'closed'),
         totalDwellMs: Number(d.totalDwellMs || 0),
         maxScrollPct: Number(d.maxScrollPct || 0),
         exitScrollPct: Number(d.exitScrollPct || 0),
@@ -1435,15 +1780,61 @@
       const total = filtered.length;
       const ips = new Set();
       let mobile = 0, clickers = 0, accepted = 0, declined = 0;
+      let engagedCount = 0, bouncedCount = 0, reachedOfferCount = 0;
+      let scroll25 = 0, scroll50 = 0, scroll75 = 0, scroll90 = 0;
+      let liveNowCount = 0;
+      const nowMs = Date.now();
+      const sourceAcc = new Map();
+      const deviceAcc = { mobile: { v: 0, c: 0 }, tablet: { v: 0, c: 0 }, desktop: { v: 0, c: 0 } };
       let dwellSum = 0, exitSum = 0, nonClickExitSum = 0, nonClickCount = 0, clickDepthSum = 0;
       let verifiedLoad = 0, partialLoad = 0, legacyLoad = 0, loadMsSum = 0, loadMsCount = 0;
       const exitCounts = new Map(), clickSecCounts = new Map();
       const dwellAcc = new Map(), reachAcc = new Map(), ctaSecAcc = new Map();
       const allClicks = [];
 
+      function classifyReferrer(ref) {
+        const r = String(ref || '').toLowerCase();
+        if (!r || r === 'direct') return 'Direct / WhatsApp';
+        if (r.includes('facebook') || r.includes('fb.') || r.includes('instagram') || r.includes('ig.')) return 'Facebook / IG';
+        if (r.includes('tiktok')) return 'TikTok';
+        if (r.includes('google') || r.includes('bing') || r.includes('yahoo')) return 'Search (Google)';
+        if (r.includes('whatsapp') || r.includes('wa.me')) return 'WhatsApp';
+        if (r.includes('t.co') || r.includes('twitter') || r.includes('x.com')) return 'X / Twitter';
+        return 'Other Referrer';
+      }
+
       for (const s of filtered) {
         if (s.ip && s.ip !== 'unknown') ips.add(s.ip);
         if (s.deviceType === 'mobile') mobile++;
+        const dKey = s.deviceType === 'mobile' ? 'mobile' : s.deviceType === 'tablet' ? 'tablet' : 'desktop';
+        deviceAcc[dKey].v++;
+        if (s.didClickCta) deviceAcc[dKey].c++;
+
+        const isEngaged = s.maxScrollPct >= 35 || s.totalDwellMs >= 15000 || s.didClickCta;
+        const isBounced = !s.didClickCta && s.totalDwellMs < 10000 && s.maxScrollPct < 15;
+        if (isEngaged) engagedCount++;
+        if (isBounced) bouncedCount++;
+        if (s.maxScrollPct >= 65 || s.didClickCta) reachedOfferCount++;
+        if (s.maxScrollPct >= 25) scroll25++;
+        if (s.maxScrollPct >= 50) scroll50++;
+        if (s.maxScrollPct >= 75) scroll75++;
+        if (s.maxScrollPct >= 90) scroll90++;
+
+        const lastTouch = Math.max(s.lastActiveAtMs || 0, (s.startedAtMs || 0) + (s.totalDwellMs || 0));
+        if (!s.isSample && s.status === 'active' && lastTouch > 0 && (nowMs - lastTouch) <= 3 * 60 * 1000) {
+          liveNowCount++;
+        }
+
+        const srcName = classifyReferrer(s.referrer);
+        let srcObj = sourceAcc.get(srcName);
+        if (!srcObj) {
+          srcObj = { name: srcName, visitors: 0, ctaClickers: 0, dwellSum: 0 };
+          sourceAcc.set(srcName, srcObj);
+        }
+        srcObj.visitors++;
+        srcObj.dwellSum += s.totalDwellMs;
+        if (s.didClickCta) srcObj.ctaClickers++;
+
         dwellSum += s.totalDwellMs;
         exitSum += s.exitScrollPct;
         exitCounts.set(s.exitSection, (exitCounts.get(s.exitSection) || 0) + 1);
@@ -1538,6 +1929,36 @@
           avgLoadTimeMs: loadMsCount > 0 ? Math.round(loadMsSum / loadMsCount) : null,
         },
         countryBreakdown: buildCountryBreakdown(filtered),
+        liveNowCount,
+        funnel: {
+          landed: total,
+          engaged: engagedCount,
+          bounced: bouncedCount,
+          bounceRatePct: total > 0 ? Math.round((bouncedCount / total) * 1000) / 10 : 0,
+          reachedOffer: reachedOfferCount,
+          clickedCta: clickers,
+          upsellAccepted: accepted,
+          upsellDeclined: declined,
+        },
+        scrollMilestones: {
+          p25: total > 0 ? Math.round((scroll25 / total) * 100) : 0,
+          p50: total > 0 ? Math.round((scroll50 / total) * 100) : 0,
+          p75: total > 0 ? Math.round((scroll75 / total) * 100) : 0,
+          p90: total > 0 ? Math.round((scroll90 / total) * 100) : 0,
+        },
+        trafficSources: Array.from(sourceAcc.values())
+          .map((x) => ({
+            name: x.name,
+            visitors: x.visitors,
+            ctrPct: x.visitors > 0 ? Math.round((x.ctaClickers / x.visitors) * 1000) / 10 : 0,
+            avgDwellMs: x.visitors > 0 ? Math.round(x.dwellSum / x.visitors) : 0,
+          }))
+          .sort((a, b) => b.visitors - a.visitors),
+        deviceBreakdown: [
+          { name: 'Mobile', visitors: deviceAcc.mobile.v, ctrPct: deviceAcc.mobile.v > 0 ? Math.round((deviceAcc.mobile.c / deviceAcc.mobile.v) * 1000) / 10 : 0 },
+          { name: 'Desktop', visitors: deviceAcc.desktop.v, ctrPct: deviceAcc.desktop.v > 0 ? Math.round((deviceAcc.desktop.c / deviceAcc.desktop.v) * 1000) / 10 : 0 },
+          { name: 'Tablet', visitors: deviceAcc.tablet.v, ctrPct: deviceAcc.tablet.v > 0 ? Math.round((deviceAcc.tablet.c / deviceAcc.tablet.v) * 1000) / 10 : 0 },
+        ],
       };
     }
 
@@ -1574,7 +1995,7 @@
             : loadStatus === 'partial'
               ? 'Partial / Early Exit'
               : 'HTML Ran (Pre-Check)';
-        const geo = normalizeCountry(s.country, s.countryCode);
+        const geo = getSessionGeo(s);
         return csvRow([
           s.sessionId,
           s.startedAtMs ? new Date(s.startedAtMs).toISOString() : '',
@@ -1878,7 +2299,7 @@
       if (!state.selectedCountry) return null;
       const target = state.selectedCountry.toLowerCase();
       const exists = sessions.some(
-        (s) => normalizeCountry(s.country, s.countryCode).country.toLowerCase() === target
+        (s) => getSessionGeo(s).country.toLowerCase() === target
       );
       return exists ? state.selectedCountry : null;
     }
@@ -1905,7 +2326,7 @@
       const activeCountry = getEffectiveSelectedCountry(summary.filtered);
       const graphSessions = activeCountry
         ? summary.filtered.filter(
-            (s) => normalizeCountry(s.country, s.countryCode).country.toLowerCase() === activeCountry.toLowerCase()
+            (s) => getSessionGeo(s).country.toLowerCase() === activeCountry.toLowerCase()
           )
         : summary.filtered;
 
@@ -1927,6 +2348,21 @@
         series.totalVisitors +
         (series.totalVisitors === 1 ? ' view' : ' views') +
         peakPart;
+
+      // Sync Line Graph vs Bar Chart buttons
+      const isLine = state.viewingChartType !== 'bar';
+      const lineBtn = el('chartTypeLineBtn');
+      const barBtn = el('chartTypeBarBtn');
+      if (lineBtn && barBtn) {
+        lineBtn.setAttribute('aria-pressed', String(isLine));
+        lineBtn.className =
+          'min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-md whitespace-nowrap cursor-pointer ' +
+          (isLine ? 'bg-sky-400 text-slate-950 font-semibold' : 'text-slate-400 hover:text-slate-200');
+        barBtn.setAttribute('aria-pressed', String(!isLine));
+        barBtn.className =
+          'min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-md whitespace-nowrap cursor-pointer ' +
+          (!isLine ? 'bg-sky-400 text-slate-950 font-semibold' : 'text-slate-400 hover:text-slate-200');
+      }
 
       const hourlyBtn = el('chartModeHourlyBtn');
       const dailyBtn = el('chartModeDailyBtn');
@@ -1984,15 +2420,31 @@
         };
 
         const svgW = 640;
-        const svgH = 204;
+        const svgH = 208;
         const padLeft = 32;
-        const padRight = 12;
-        const padTop = 14;
+        const padRight = 14;
+        const padTop = 18;
         const padBottom = 28;
         const plotW = svgW - padLeft - padRight;
         const plotH = svgH - padTop - padBottom;
         const maxY = Math.max(1, series.peakCount);
         const yTicks = maxY <= 1 ? [0, 1] : maxY === 2 ? [0, 1, 2] : [0, Math.round(maxY / 2), maxY];
+
+        // Gradients for Smooth Area/Line Graph
+        const defs = svgEl('defs');
+        const areaGrad = svgEl('linearGradient', { id: 'vtAreaGrad', x1: '0', y1: '0', x2: '0', y2: '1' });
+        areaGrad.append(
+          svgEl('stop', { offset: '0%', 'stop-color': '#38BDF8', 'stop-opacity': '0.42' }),
+          svgEl('stop', { offset: '65%', 'stop-color': '#38BDF8', 'stop-opacity': '0.10' }),
+          svgEl('stop', { offset: '100%', 'stop-color': '#38BDF8', 'stop-opacity': '0.01' })
+        );
+        const ctaGrad = svgEl('linearGradient', { id: 'vtCtaGrad', x1: '0', y1: '0', x2: '0', y2: '1' });
+        ctaGrad.append(
+          svgEl('stop', { offset: '0%', 'stop-color': '#34D399', 'stop-opacity': '0.28' }),
+          svgEl('stop', { offset: '100%', 'stop-color': '#34D399', 'stop-opacity': '0.0' })
+        );
+        defs.append(areaGrad, ctaGrad);
+        svg.appendChild(defs);
 
         for (const tick of yTicks) {
           const y = padTop + plotH - (tick / maxY) * plotH;
@@ -2017,77 +2469,250 @@
           svg.append(line, lbl);
         }
 
-        const stepX = plotW / Math.max(1, series.buckets.length);
-        const barW = Math.max(4, Math.min(28, stepX * 0.64));
+        const n = Math.max(1, series.buckets.length);
+        const stepX = plotW / n;
+        const baseY = padTop + plotH;
 
-        series.buckets.forEach((b, idx) => {
-          const centerX = padLeft + idx * stepX + stepX / 2;
-          const barX = centerX - barW / 2;
-          const ratio = b.visitors > 0 ? b.visitors / maxY : 0;
-          const barH = b.visitors > 0 ? Math.max(4, ratio * plotH) : 2;
-          const barY = padTop + plotH - barH;
-          const isSel = inspected && inspected.key === b.key;
-          const isPeak = series.peakCount > 0 && b.visitors === series.peakCount;
-          const fill = b.visitors === 0 ? '#1E293B' : isSel ? '#F59E0B' : isPeak ? '#FBBF24' : '#38BDF8';
+        if (isLine) {
+          // Build smooth monotone cubic Bezier path helper
+          const pts = series.buckets.map((b, idx) => ({
+            x: n === 1 ? padLeft + plotW / 2 : padLeft + idx * stepX + stepX / 2,
+            y: baseY - (b.visitors / maxY) * plotH,
+            ctaY: baseY - (b.ctaClickers / maxY) * plotH,
+            b,
+            idx,
+          }));
 
-          const g = svgEl('g', { style: 'cursor:pointer' });
-          const title = svgEl('title');
-          title.textContent = b.label + ': ' + b.visitors + (b.visitors === 1 ? ' view' : ' views');
-          const hit = svgEl('rect', {
-            x: padLeft + idx * stepX,
-            y: padTop,
-            width: stepX,
-            height: plotH + padBottom,
-            fill: 'transparent',
-          });
-          const rect = svgEl('rect', {
-            x: barX,
-            y: barY,
-            width: barW,
-            height: barH,
-            rx: b.visitors > 0 ? 3 : 1,
-            fill,
-            opacity: b.visitors === 0 ? 0.65 : isSel ? 1 : 0.88,
-          });
-          g.append(title, hit, rect);
-
-          if (isSel && b.visitors > 0) {
-            const valText = svgEl('text', {
-              x: centerX,
-              y: Math.max(10, barY - 4),
-              'text-anchor': 'middle',
-              fill: '#FDE68A',
-              'font-size': 10,
-              'font-weight': 700,
-              'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
-            });
-            valText.textContent = String(b.visitors);
-            g.appendChild(valText);
-          }
-
-          if (shouldShowAxisLabel(idx, series.buckets.length, series.mode)) {
-            const xLbl = svgEl('text', {
-              x: centerX,
-              y: svgH - 8,
-              'text-anchor': 'middle',
-              fill: isSel ? '#F8FAFC' : '#94A3B8',
-              'font-size': 10,
-              'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
-            });
-            xLbl.textContent = b.shortLabel;
-            g.appendChild(xLbl);
-          }
-
-          const selectBucket = () => {
-            if (state.activeBucketKey !== b.key) {
-              state.activeBucketKey = b.key;
-              renderVisitorInsights(summary);
+          const buildSmoothPath = (points, yKey) => {
+            if (points.length === 0) return '';
+            if (points.length === 1) return 'M ' + points[0].x.toFixed(1) + ' ' + points[0][yKey].toFixed(1);
+            let d = 'M ' + points[0].x.toFixed(1) + ' ' + points[0][yKey].toFixed(1);
+            for (let i = 0; i < points.length - 1; i++) {
+              const p0 = points[i];
+              const p1 = points[i + 1];
+              const midX = ((p0.x + p1.x) / 2).toFixed(1);
+              d += ' C ' + midX + ' ' + p0[yKey].toFixed(1) + ', ' + midX + ' ' + p1[yKey].toFixed(1) + ', ' + p1.x.toFixed(1) + ' ' + p1[yKey].toFixed(1);
             }
+            return d;
           };
-          g.addEventListener('mouseenter', selectBucket);
-          g.addEventListener('click', selectBucket);
-          svg.appendChild(g);
-        });
+
+          const lineD = buildSmoothPath(pts, 'y');
+          const areaD =
+            lineD +
+            ' L ' + pts[pts.length - 1].x.toFixed(1) + ' ' + baseY.toFixed(1) +
+            ' L ' + pts[0].x.toFixed(1) + ' ' + baseY.toFixed(1) + ' Z';
+
+          svg.appendChild(svgEl('path', { d: areaD, fill: 'url(#vtAreaGrad)' }));
+
+          const hasAnyCta = series.buckets.some((b) => b.ctaClickers > 0);
+          if (hasAnyCta) {
+            const ctaLineD = buildSmoothPath(pts, 'ctaY');
+            const ctaAreaD =
+              ctaLineD +
+              ' L ' + pts[pts.length - 1].x.toFixed(1) + ' ' + baseY.toFixed(1) +
+              ' L ' + pts[0].x.toFixed(1) + ' ' + baseY.toFixed(1) + ' Z';
+            svg.appendChild(svgEl('path', { d: ctaAreaD, fill: 'url(#vtCtaGrad)' }));
+            svg.appendChild(svgEl('path', {
+              d: ctaLineD,
+              fill: 'none',
+              stroke: '#34D399',
+              'stroke-width': 1.75,
+              'stroke-dasharray': '4 3',
+              'stroke-linecap': 'round',
+            }));
+          }
+
+          svg.appendChild(svgEl('path', {
+            d: lineD,
+            fill: 'none',
+            stroke: '#38BDF8',
+            'stroke-width': 2.5,
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+          }));
+
+          // Interactive vertical crosshair, glowing points & axis labels
+          pts.forEach(({ x, y, ctaY, b, idx }) => {
+            const isSel = inspected && inspected.key === b.key;
+            const isPeak = series.peakCount > 0 && b.visitors === series.peakCount;
+
+            const g = svgEl('g', { style: 'cursor:pointer' });
+            const title = svgEl('title');
+            title.textContent = b.label + ': ' + b.visitors + (b.visitors === 1 ? ' view' : ' views') + (b.ctaClickers > 0 ? ' · ' + b.ctaClickers + ' CTA' : '');
+
+            const hit = svgEl('rect', {
+              x: padLeft + idx * stepX,
+              y: padTop,
+              width: stepX,
+              height: plotH + padBottom,
+              fill: 'transparent',
+            });
+            g.append(title, hit);
+
+            if (isSel) {
+              g.appendChild(svgEl('line', {
+                x1: x,
+                x2: x,
+                y1: padTop,
+                y2: baseY,
+                stroke: '#F59E0B',
+                'stroke-width': 1.25,
+                'stroke-dasharray': '3 3',
+                opacity: 0.85,
+              }));
+              g.appendChild(svgEl('circle', {
+                cx: x,
+                cy: y,
+                r: 9,
+                fill: '#F59E0B',
+                opacity: 0.22,
+              }));
+            }
+
+            if (b.visitors > 0 || isSel) {
+              g.appendChild(svgEl('circle', {
+                cx: x,
+                cy: y,
+                r: isSel ? 4.8 : isPeak ? 4.2 : 2.8,
+                fill: isSel ? '#F59E0B' : isPeak ? '#FBBF24' : '#38BDF8',
+                stroke: '#0F172A',
+                'stroke-width': 1.6,
+              }));
+            }
+
+            if (b.ctaClickers > 0 && (isSel || n <= 24)) {
+              g.appendChild(svgEl('circle', {
+                cx: x,
+                cy: ctaY,
+                r: isSel ? 3.5 : 2.2,
+                fill: '#34D399',
+                stroke: '#0F172A',
+                'stroke-width': 1.2,
+              }));
+            }
+
+            if (isSel) {
+              const valText = svgEl('text', {
+                x: Math.max(padLeft + 10, Math.min(svgW - padRight - 10, x)),
+                y: Math.max(12, y - 9),
+                'text-anchor': 'middle',
+                fill: '#FDE68A',
+                'font-size': 10.5,
+                'font-weight': 700,
+                'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+              });
+              valText.textContent = String(b.visitors);
+              g.appendChild(valText);
+            }
+
+            if (shouldShowAxisLabel(idx, series.buckets.length, series.mode)) {
+              const xLbl = svgEl('text', {
+                x,
+                y: svgH - 8,
+                'text-anchor': 'middle',
+                fill: isSel ? '#F8FAFC' : '#94A3B8',
+                'font-size': 10,
+                'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+              });
+              xLbl.textContent = b.shortLabel;
+              g.appendChild(xLbl);
+            }
+
+            const selectBucket = () => {
+              if (state.activeBucketKey !== b.key) {
+                state.activeBucketKey = b.key;
+                renderVisitorInsights(summary);
+              }
+            };
+            g.addEventListener('mouseenter', selectBucket);
+            g.addEventListener('click', selectBucket);
+            svg.appendChild(g);
+          });
+        } else {
+          // Bar Chart mode
+          const barW = Math.max(4, Math.min(28, stepX * 0.64));
+          series.buckets.forEach((b, idx) => {
+            const centerX = padLeft + idx * stepX + stepX / 2;
+            const barX = centerX - barW / 2;
+            const ratio = b.visitors > 0 ? b.visitors / maxY : 0;
+            const barH = b.visitors > 0 ? Math.max(4, ratio * plotH) : 2;
+            const barY = padTop + plotH - barH;
+            const isSel = inspected && inspected.key === b.key;
+            const isPeak = series.peakCount > 0 && b.visitors === series.peakCount;
+            const fill = b.visitors === 0 ? '#1E293B' : isSel ? '#F59E0B' : isPeak ? '#FBBF24' : '#38BDF8';
+
+            const g = svgEl('g', { style: 'cursor:pointer' });
+            const title = svgEl('title');
+            title.textContent = b.label + ': ' + b.visitors + (b.visitors === 1 ? ' view' : ' views');
+            const hit = svgEl('rect', {
+              x: padLeft + idx * stepX,
+              y: padTop,
+              width: stepX,
+              height: plotH + padBottom,
+              fill: 'transparent',
+            });
+            const rect = svgEl('rect', {
+              x: barX,
+              y: barY,
+              width: barW,
+              height: barH,
+              rx: b.visitors > 0 ? 3 : 1,
+              fill,
+              opacity: b.visitors === 0 ? 0.65 : isSel ? 1 : 0.88,
+            });
+            g.append(title, hit, rect);
+
+            if (b.ctaClickers > 0) {
+              const ctaH = Math.max(3, (b.ctaClickers / maxY) * plotH);
+              g.appendChild(svgEl('rect', {
+                x: barX,
+                y: baseY - ctaH,
+                width: barW,
+                height: ctaH,
+                rx: 2,
+                fill: '#34D399',
+                opacity: 0.9,
+              }));
+            }
+
+            if (isSel && b.visitors > 0) {
+              const valText = svgEl('text', {
+                x: centerX,
+                y: Math.max(12, barY - 4),
+                'text-anchor': 'middle',
+                fill: '#FDE68A',
+                'font-size': 10,
+                'font-weight': 700,
+                'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+              });
+              valText.textContent = String(b.visitors);
+              g.appendChild(valText);
+            }
+
+            if (shouldShowAxisLabel(idx, series.buckets.length, series.mode)) {
+              const xLbl = svgEl('text', {
+                x: centerX,
+                y: svgH - 8,
+                'text-anchor': 'middle',
+                fill: isSel ? '#F8FAFC' : '#94A3B8',
+                'font-size': 10,
+                'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+              });
+              xLbl.textContent = b.shortLabel;
+              g.appendChild(xLbl);
+            }
+
+            const selectBucket = () => {
+              if (state.activeBucketKey !== b.key) {
+                state.activeBucketKey = b.key;
+                renderVisitorInsights(summary);
+              }
+            };
+            g.addEventListener('mouseenter', selectBucket);
+            g.addEventListener('click', selectBucket);
+            svg.appendChild(g);
+          });
+        }
 
         if (inspected) {
           const spanLabel = document.createElement('span');
@@ -2116,6 +2741,34 @@
         summary.filtered.length +
         (summary.filtered.length === 1 ? ' view' : ' views');
       el('clearCountryFilterBtn').classList.toggle('hidden', !activeCountry);
+
+      // Show "Save to DB" button if admin has live sessions with updated verified GeoIP countries
+      const unsyncedGeoCount = state.isAdmin
+        ? state.sessions.filter((s) => {
+            if (s.isSample) return false;
+            const g = getSessionGeo(s);
+            if (!g.verified || g.countryCode === 'XX') return false;
+            const stored = canonicalCountryName(s.country, s.countryCode);
+            return stored.countryCode !== g.countryCode || stored.country !== g.country;
+          }).length
+        : 0;
+      const syncBtn = el('syncGeoDbBtn');
+      if (syncBtn) {
+        syncBtn.classList.toggle('hidden', unsyncedGeoCount === 0);
+        if (unsyncedGeoCount > 0) syncBtn.textContent = 'Save ' + unsyncedGeoCount + ' Fixed';
+      }
+
+      // Show Bot/Proxy transparency banner inside Countries card if datacenter/crawler IPs (e.g. Germany) are present
+      const totalBotsShown = countries.reduce((sum, c) => sum + (c.botCount || 0), 0);
+      const botCountries = countries.filter((c) => c.botCount > 0).map((c) => c.country).slice(0, 2).join(', ');
+      const noticeEl = el('geoProxyNotice');
+      if (noticeEl) {
+        noticeEl.classList.toggle('hidden', totalBotsShown === 0 || state.hideBots);
+        if (totalBotsShown > 0 && !state.hideBots) {
+          el('geoProxyNoticeText').textContent =
+            totalBotsShown + ' datacenter/crawler ' + (totalBotsShown === 1 ? 'view' : 'views') + ' detected (' + botCountries + ' — e.g. Meta review bot or VPN).';
+        }
+      }
 
       const listEl = el('countryCounterList');
       listEl.replaceChildren();
@@ -2155,8 +2808,17 @@
         const nameCol = document.createElement('div');
         nameCol.className = 'min-w-0';
         const nameP = document.createElement('p');
-        nameP.className = 'text-xs font-semibold text-white truncate';
-        nameP.textContent = item.country;
+        nameP.className = 'text-xs font-semibold text-white truncate flex items-center gap-1.5';
+        const nameText = document.createElement('span');
+        nameText.className = 'truncate';
+        nameText.textContent = item.country;
+        nameP.appendChild(nameText);
+        if (item.botCount > 0) {
+          const botTag = document.createElement('span');
+          botTag.className = 'px-1.5 py-0.2 rounded bg-amber-500/20 border border-amber-500/40 text-[9px] font-mono text-amber-300 shrink-0';
+          botTag.textContent = item.botCount + ' Bot/Proxy';
+          nameP.appendChild(botTag);
+        }
         const subP = document.createElement('p');
         subP.className = 'text-[11px] font-mono tabular-nums text-slate-400 truncate';
         subP.textContent =
@@ -2201,18 +2863,36 @@
       tableCountryBtn.classList.toggle('hidden', !activeCountry);
       if (activeCountry) tableCountryBtn.textContent = 'Country: ' + activeCountry + ' ×';
 
+      // Sync segment pill active states
+      document.querySelectorAll('.seg-btn').forEach((btn) => {
+        const active = btn.dataset.seg === state.visitorSegment;
+        btn.className =
+          'seg-btn px-2.5 py-1 rounded-lg cursor-pointer ' +
+          (active
+            ? 'font-semibold bg-amber-400 text-slate-950'
+            : 'font-medium bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800');
+      });
+
       const q = state.searchQuery.trim().toLowerCase();
       const rows = summary.filtered.filter((s) => {
-        const geo = normalizeCountry(s.country, s.countryCode);
+        const geo = getSessionGeo(s);
         if (activeCountry && geo.country.toLowerCase() !== activeCountry.toLowerCase()) return false;
+        if (state.visitorSegment === 'cta' && !s.didClickCta) return false;
+        if (state.visitorSegment === 'vol2' && s.upsellChoice !== 'accepted') return false;
+        if (state.visitorSegment === 'engaged' && !(s.maxScrollPct >= 35 || s.totalDwellMs >= 15000 || s.didClickCta)) return false;
+        if (state.visitorSegment === 'bounced' && !(!s.didClickCta && s.totalDwellMs < 10000 && s.maxScrollPct < 15)) return false;
+        if (state.visitorSegment === 'bots' && !isSessionBot(s)) return false;
         if (!q) return true;
         return (
           s.ip.toLowerCase().includes(q) ||
           geo.country.toLowerCase().includes(q) ||
           geo.countryCode.toLowerCase().includes(q) ||
+          (geo.city && geo.city.toLowerCase().includes(q)) ||
+          (geo.org && geo.org.toLowerCase().includes(q)) ||
           s.pageKey.toLowerCase().includes(q) ||
           s.exitSection.toLowerCase().includes(q) ||
-          s.deviceType.toLowerCase().includes(q)
+          s.deviceType.toLowerCase().includes(q) ||
+          s.referrer.toLowerCase().includes(q)
         );
       });
 
@@ -2233,7 +2913,9 @@
       }
 
       for (const s of rows) {
-        const geo = normalizeCountry(s.country, s.countryCode);
+        const geo = getSessionGeo(s);
+        const isBot = isSessionBot(s);
+        const isExpanded = state.expandedSessionId === s.sessionId;
         const loadStatus = getLoadStatus(s);
         const loadMsStr = formatLoadTime(s.loadTimeMs);
         const loadText =
@@ -2249,13 +2931,25 @@
               ? 'text-amber-400'
               : 'text-slate-400';
 
-        // Desktop Table Row
+        // Desktop Table Row (click to expand full session timeline, ISP & delete)
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-900/60';
+        tr.className = 'hover:bg-slate-900/70 cursor-pointer transition-colors ' + (isExpanded ? 'bg-slate-900/80' : '');
+        tr.addEventListener('click', () => {
+          state.expandedSessionId = isExpanded ? null : s.sessionId;
+          renderVisitorViews(summary);
+        });
 
         const tdIp = document.createElement('td');
         tdIp.className = 'px-4 py-2.5 font-mono text-slate-100 whitespace-nowrap';
-        tdIp.textContent = s.ip;
+        const ipMain = document.createElement('span');
+        ipMain.textContent = s.ip;
+        tdIp.appendChild(ipMain);
+        if (isBot) {
+          const bPill = document.createElement('span');
+          bPill.className = 'ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-[9px] text-amber-300 font-semibold';
+          bPill.textContent = 'Bot/Proxy';
+          tdIp.appendChild(bPill);
+        }
 
         const tdCountry = document.createElement('td');
         tdCountry.className = 'px-4 py-2.5 whitespace-nowrap';
@@ -2266,6 +2960,12 @@
         cCode.className = 'ml-1.5 font-mono text-[10px] text-slate-400';
         cCode.textContent = geo.countryCode;
         tdCountry.append(cName, cCode);
+        if (geo.city) {
+          const cCity = document.createElement('span');
+          cCity.className = 'block text-[10px] text-slate-400 truncate max-w-[160px]';
+          cCity.textContent = geo.city + (geo.org ? ' · ' + geo.org : '');
+          tdCountry.appendChild(cCity);
+        }
 
         const tdPage = document.createElement('td');
         tdPage.className = 'px-4 py-2.5 font-mono text-slate-300 whitespace-nowrap';
@@ -2300,8 +3000,76 @@
         tr.append(tdIp, tdCountry, tdPage, tdDev, tdLoad, tdDwell, tdExit, tdClick, tdTime);
         tbody.appendChild(tr);
 
+        // Desktop Expanded Detail Row
+        if (isExpanded) {
+          const dTr = document.createElement('tr');
+          dTr.className = 'bg-slate-950/80';
+          const dTd = document.createElement('td');
+          dTd.colSpan = 9;
+          dTd.className = 'px-4 py-3 text-[11px] space-y-2.5 border-b border-slate-800';
+
+          const infoLine = document.createElement('div');
+          infoLine.className = 'flex flex-wrap items-center justify-between gap-2 text-slate-300 font-mono';
+          const leftInfo = document.createElement('span');
+          leftInfo.textContent =
+            'ISP: ' + (geo.org || 'Unknown') +
+            ' · City: ' + (geo.city || '—') +
+            ' · Referrer: ' + s.referrer +
+            ' · Max Scroll: ' + Math.round(s.maxScrollPct) + '%' +
+            (s.viewportWidth ? ' · Screen: ' + s.viewportWidth + '×' + s.viewportHeight : '');
+          infoLine.appendChild(leftInfo);
+
+          if (state.isAdmin && !s.isSample) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-sans text-[11px] font-semibold cursor-pointer';
+            delBtn.textContent = 'Delete Session';
+            delBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              deleteSessionById(s.sessionId);
+            });
+            infoLine.appendChild(delBtn);
+          }
+          dTd.appendChild(infoLine);
+
+          const dwellEntries = Object.entries(s.sectionDwellMs).sort((a, b) => b[1] - a[1]);
+          if (dwellEntries.length > 0) {
+            const dwellWrap = document.createElement('div');
+            dwellWrap.className = 'flex flex-wrap items-center gap-1.5';
+            const lbl = document.createElement('span');
+            lbl.className = 'text-[10px] font-semibold uppercase tracking-wider text-slate-400 mr-1';
+            lbl.textContent = 'Dwell:';
+            dwellWrap.appendChild(lbl);
+            for (const [secId, ms] of dwellEntries) {
+              const chip = document.createElement('span');
+              chip.className = 'px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-slate-200';
+              chip.textContent = (SECTION_LABEL_MAP.get(secId) || secId) + ': ' + formatDuration(ms);
+              dwellWrap.appendChild(chip);
+            }
+            dTd.appendChild(dwellWrap);
+          }
+
+          if (s.clicks.length > 0) {
+            const clickWrap = document.createElement('div');
+            clickWrap.className = 'flex flex-wrap items-center gap-1.5';
+            const lbl = document.createElement('span');
+            lbl.className = 'text-[10px] font-semibold uppercase tracking-wider text-slate-400 mr-1';
+            lbl.textContent = 'Clicks:';
+            clickWrap.appendChild(lbl);
+            for (const c of s.clicks) {
+              const chip = document.createElement('span');
+              chip.className = 'px-2 py-0.5 rounded font-mono ' + (c.isCta ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-300' : 'bg-slate-900 border border-slate-800 text-slate-300');
+              chip.textContent = c.label + ' (' + Math.round(c.yPct) + '%)';
+              clickWrap.appendChild(chip);
+            }
+            dTd.appendChild(clickWrap);
+          }
+
+          dTr.appendChild(dTd);
+          tbody.appendChild(dTr);
+        }
+
         // Mobile Touch Card
-        const isExpanded = state.expandedSessionId === s.sessionId;
         const card = document.createElement('div');
         card.className = 'p-3.5';
 
@@ -2388,10 +3156,27 @@
           }
 
           const metaLine = document.createElement('p');
-          metaLine.className = 'text-[10px] text-slate-500 font-mono';
+          metaLine.className = 'text-[10px] text-slate-400 font-mono leading-relaxed';
           metaLine.textContent =
-            geo.country + ' (' + geo.countryCode + ') · Vol. 2: ' + s.upsellChoice + ' · ' + (s.startedAtMs ? new Date(s.startedAtMs).toLocaleString() : '—');
+            geo.country + ' (' + geo.countryCode + ')' +
+            (geo.city ? ' · ' + geo.city : '') +
+            (geo.org ? ' · ' + geo.org : '') +
+            (isBot ? ' · [Bot/Proxy]' : '') +
+            ' · Ref: ' + s.referrer +
+            ' · Vol. 2: ' + s.upsellChoice +
+            ' · ' + (s.startedAtMs ? new Date(s.startedAtMs).toLocaleString() : '—');
           detail.appendChild(metaLine);
+          if (state.isAdmin && !s.isSample) {
+            const mDelBtn = document.createElement('button');
+            mDelBtn.type = 'button';
+            mDelBtn.className = 'mt-1 px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[11px] font-semibold cursor-pointer';
+            mDelBtn.textContent = 'Delete Session';
+            mDelBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              deleteSessionById(s.sessionId);
+            });
+            detail.appendChild(mDelBtn);
+          }
           card.appendChild(detail);
         }
 
@@ -2573,6 +3358,273 @@
       el('configSheetBackdrop').classList.add('hidden');
     }
 
+    function renderFunnelAndAlerts(summary, botFilteredOutCount) {
+      // Live Now Pill
+      const livePill = el('liveNowPill');
+      if (livePill) {
+        const liveN = summary.liveNowCount || 0;
+        livePill.classList.toggle('hidden', !(state.isAdmin || state.previewDemo));
+        el('liveNowText').textContent = liveN + ' Live';
+        livePill.className =
+          'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[11px] font-mono font-semibold ' +
+          (liveN > 0
+            ? 'bg-emerald-500/15 border-emerald-500/45 text-emerald-300'
+            : 'bg-slate-900 border-slate-800 text-slate-400');
+      }
+
+      // Sync Hide Bots button state
+      const hbBtn = el('hideBotsBtn');
+      const hbDot = el('hideBotsDot');
+      const hbLbl = el('hideBotsLabel');
+      if (hbBtn && hbDot && hbLbl) {
+        hbBtn.setAttribute('aria-pressed', String(state.hideBots));
+        hbBtn.className =
+          'px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-lg border text-xs font-medium whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5 ' +
+          (state.hideBots
+            ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200 font-semibold'
+            : 'bg-[#0F172A] hover:bg-slate-800 border-slate-700 text-slate-300');
+        hbDot.className = 'w-2 h-2 rounded-full ' + (state.hideBots ? 'bg-emerald-400' : 'bg-slate-500');
+        hbLbl.textContent = state.hideBots
+          ? 'Bots Hidden (' + botFilteredOutCount + ')'
+          : 'Hide Bots/Proxies (' + botFilteredOutCount + ')';
+      }
+
+      // Collapsible Funnel & Revenue body
+      const fBody = el('funnelPanelBody');
+      const fCaret = el('funnelToggleCaret');
+      const fBtn = el('toggleFunnelPanelBtn');
+      if (fBody && fCaret && fBtn) {
+        fBody.classList.toggle('hidden', !state.funnelOpen);
+        fCaret.textContent = state.funnelOpen ? 'Hide ▲' : 'Show ▼';
+        fBtn.setAttribute('aria-expanded', String(state.funnelOpen));
+      }
+
+      const f = summary.funnel;
+      const baseUnit = 3990;
+      const vol2Unit = 1999;
+      const regularClickers = Math.max(0, f.clickedCta - f.upsellAccepted);
+      const basePotential = regularClickers * baseUnit + f.upsellAccepted * (baseUnit + vol2Unit);
+      const extraUpsellValue = f.upsellAccepted * vol2Unit;
+      const fmtFcfa = (v) => v.toLocaleString('fr-FR') + ' FCFA';
+
+      el('funnelQuickBadge').textContent =
+        '· Engaged ' + (f.landed > 0 ? Math.round((f.engaged / f.landed) * 100) : 0) + '% · CTA ' + summary.ctrPct + '% · Est. ' + fmtFcfa(basePotential);
+      el('funnelBounceBadge').textContent = 'Bounce (<10s): ' + f.bounceRatePct + '% (' + f.bounced + ')';
+      el('revTotalValue').textContent = fmtFcfa(basePotential);
+      el('revSubBreakdown').textContent =
+        f.clickedCta + ' checkout clicks · ' + f.upsellAccepted + ' Vol. 2 (+' + fmtFcfa(extraUpsellValue) + ')';
+
+      // Render 5 funnel stages
+      const stagesEl = el('funnelStagesList');
+      stagesEl.replaceChildren();
+      const baseDenom = Math.max(1, f.landed);
+      const stageDefs = [
+        { label: '1. Landed on Page', val: f.landed, color: '#38BDF8' },
+        { label: '2. Engaged Readers (≥35% or ≥15s)', val: f.engaged, color: '#60A5FA' },
+        { label: '3. Reached Testimonials / Offer (≥65%)', val: f.reachedOffer, color: '#A78BFA' },
+        { label: '4. Clicked Buy CTA', val: f.clickedCta, color: '#34D399' },
+        { label: '5. Accepted Vol. 2 Upsell', val: f.upsellAccepted, color: '#FBBF24' },
+      ];
+      for (const st of stageDefs) {
+        const pct = f.landed > 0 ? Math.round((st.val / baseDenom) * 1000) / 10 : 0;
+        const row = document.createElement('div');
+        row.className = 'space-y-1';
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between text-[11px]';
+        const lbl = document.createElement('span');
+        lbl.className = 'text-slate-300 truncate';
+        lbl.textContent = st.label;
+        const num = document.createElement('span');
+        num.className = 'font-mono tabular-nums font-semibold text-white shrink-0 ml-2';
+        num.textContent = st.val + ' (' + pct + '%)';
+        top.append(lbl, num);
+
+        const track = document.createElement('div');
+        track.className = 'h-2 w-full rounded-full bg-slate-800/90 overflow-hidden';
+        const fill = document.createElement('div');
+        fill.className = 'h-full rounded-full transition-all';
+        fill.style.width = (st.val > 0 ? Math.max(4, pct) : 0) + '%';
+        fill.style.background = st.color;
+        track.appendChild(fill);
+        row.append(top, track);
+        stagesEl.appendChild(row);
+      }
+
+      // Scroll Milestones
+      const msGrid = el('scrollMilestonesGrid');
+      msGrid.replaceChildren();
+      const msItems = [
+        ['25%', summary.scrollMilestones.p25],
+        ['50%', summary.scrollMilestones.p50],
+        ['75%', summary.scrollMilestones.p75],
+        ['90%+', summary.scrollMilestones.p90],
+      ];
+      for (const [k, v] of msItems) {
+        const box = document.createElement('div');
+        box.className = 'rounded-lg bg-slate-900 border border-slate-800 py-2 px-1';
+        const topP = document.createElement('p');
+        topP.className = 'text-[10px] text-slate-400';
+        topP.textContent = k;
+        const valP = document.createElement('p');
+        valP.className = 'text-xs font-bold text-white mt-0.5';
+        valP.textContent = v + '%';
+        box.append(topP, valP);
+        msGrid.appendChild(box);
+      }
+
+      // Traffic Sources
+      const srcEl = el('trafficSourcesList');
+      srcEl.replaceChildren();
+      if (!summary.trafficSources.length) {
+        const p = document.createElement('p');
+        p.className = 'text-[11px] text-slate-500';
+        p.textContent = 'No traffic data yet.';
+        srcEl.appendChild(p);
+      } else {
+        for (const src of summary.trafficSources.slice(0, 4)) {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2';
+          const name = document.createElement('span');
+          name.className = 'text-slate-200 truncate';
+          name.textContent = src.name;
+          const meta = document.createElement('span');
+          meta.className = 'font-mono tabular-nums text-[11px] text-slate-400 shrink-0';
+          meta.textContent = src.visitors + ' · ' + src.ctrPct + '% CTA';
+          row.append(name, meta);
+          srcEl.appendChild(row);
+        }
+      }
+
+      // Device Breakdown
+      const devEl = el('deviceBreakdownList');
+      devEl.replaceChildren();
+      for (const d of summary.deviceBreakdown) {
+        if (d.visitors === 0 && d.name === 'Tablet') continue;
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 text-slate-300';
+        const nm = document.createElement('span');
+        nm.textContent = d.name;
+        const share = summary.total > 0 ? Math.round((d.visitors / summary.total) * 100) : 0;
+        const val = document.createElement('span');
+        val.className = 'text-slate-400';
+        val.textContent = d.visitors + ' (' + share + '%) · ' + d.ctrPct + '% CTA';
+        row.append(nm, val);
+        devEl.appendChild(row);
+      }
+
+      // Smart Actionable CRO Alerts
+      const alertsEl = el('croAlertsStrip');
+      alertsEl.replaceChildren();
+      const alerts = [];
+      if (summary.total >= 3) {
+        if (botFilteredOutCount > 0 && !state.hideBots) {
+          alerts.push({
+            tone: 'amber',
+            title: 'Proxy / Bot Traffic Included',
+            body: botFilteredOutCount + ' datacenter/crawler sessions (often Frankfurt/Germany Meta bots) are mixed into stats. Click "Hide Bots/Proxies" for clean buyer numbers.',
+          });
+        }
+        const worstExit = summary.sections.slice().sort((a, b) => b.exitRatePct - a.exitRatePct)[0];
+        if (worstExit && worstExit.exitRatePct >= 25) {
+          alerts.push({
+            tone: 'rose',
+            title: 'Top Drop-Off: ' + worstExit.shortLabel + ' (' + worstExit.exitRatePct + '%)',
+            body: worstExit.exitCount + ' visitors leave at ' + worstExit.shortLabel + '. Consider tightening copy or adding an earlier CTA above this zone.',
+          });
+        }
+        if (f.bounceRatePct >= 35) {
+          alerts.push({
+            tone: 'amber',
+            title: 'High Early Bounce (' + f.bounceRatePct + '%)',
+            body: 'Many visitors leave under 10s. Verify ad-to-headline alignment and mobile load speed.',
+          });
+        }
+        if (summary.pageLoadStats.avgLoadTimeMs && summary.pageLoadStats.avgLoadTimeMs >= 3200) {
+          alerts.push({
+            tone: 'amber',
+            title: 'Slow Avg Load (' + formatLoadTime(summary.pageLoadStats.avgLoadTimeMs) + ')',
+            body: 'Mobile pages over 3s lose ad clicks before the hero renders. Compressing cover images helps.',
+          });
+        }
+        if (summary.upsellAcceptPct >= 30 && f.upsellAccepted >= 1) {
+          alerts.push({
+            tone: 'emerald',
+            title: 'Strong Vol. 2 Upsell (' + summary.upsellAcceptPct + '%)',
+            body: 'Buyers are choosing the 3-book upgrade (+1 999 FCFA) strongly — adding +' + fmtFcfa(extraUpsellValue) + ' in checkout intent value.',
+          });
+        }
+      }
+
+      alertsEl.classList.toggle('hidden', alerts.length === 0);
+      for (const a of alerts.slice(0, 3)) {
+        const card = document.createElement('div');
+        const toneCls =
+          a.tone === 'rose'
+            ? 'bg-rose-950/40 border-rose-500/35 text-rose-100'
+            : a.tone === 'emerald'
+              ? 'bg-emerald-950/40 border-emerald-500/35 text-emerald-100'
+              : 'bg-amber-950/40 border-amber-500/35 text-amber-100';
+        card.className = 'rounded-xl border px-3.5 py-2.5 text-xs space-y-0.5 ' + toneCls;
+        const h = document.createElement('p');
+        h.className = 'font-semibold';
+        h.textContent = a.title;
+        const p = document.createElement('p');
+        p.className = 'text-[11px] opacity-85 leading-snug';
+        p.textContent = a.body;
+        card.append(h, p);
+        alertsEl.appendChild(card);
+      }
+    }
+
+    async function deleteSessionById(sessionId) {
+      if (!state.isAdmin || !sessionId) return;
+      if (!window.confirm('Delete this visitor session permanently from Firestore?')) return;
+      try {
+        await deleteDoc(doc(db, 'visitorSessions', sessionId));
+        state.sessions = state.sessions.filter((x) => x.sessionId !== sessionId);
+        if (state.expandedSessionId === sessionId) state.expandedSessionId = null;
+        renderAll();
+        showToast('Deleted session ' + sessionId.slice(0, 12) + '...');
+      } catch (err) {
+        const msg = handleFirestoreError(err, 'delete', 'visitorSessions/' + sessionId);
+        showToast('Delete failed: ' + msg);
+      }
+    }
+
+    async function syncVerifiedGeoToDb() {
+      if (!state.isAdmin) return;
+      const toFix = state.sessions.filter((s) => {
+        if (s.isSample) return false;
+        const g = getSessionGeo(s);
+        if (!g.verified || g.countryCode === 'XX') return false;
+        const stored = canonicalCountryName(s.country, s.countryCode);
+        return stored.countryCode !== g.countryCode || stored.country !== g.country;
+      });
+      if (!toFix.length) {
+        showToast('All Firestore countries are already accurate');
+        return;
+      }
+      try {
+        const chunk = toFix.slice(0, 400);
+        const batch = writeBatch(db);
+        for (const s of chunk) {
+          const g = getSessionGeo(s);
+          batch.update(doc(db, 'visitorSessions', s.sessionId), {
+            country: g.country,
+            countryCode: g.countryCode,
+          });
+          s.country = g.country;
+          s.countryCode = g.countryCode;
+        }
+        await batch.commit();
+        renderAll();
+        showToast('Saved verified countries for ' + chunk.length + ' sessions to DB');
+      } catch (err) {
+        const msg = handleFirestoreError(err, 'update', 'visitorSessions');
+        showToast('DB sync failed: ' + msg);
+      }
+    }
+
     function renderAll() {
       loadingView.classList.add('hidden');
       const showDash = state.isAdmin || state.previewDemo;
@@ -2585,9 +3637,14 @@
 
       const activeList = state.previewDemo && !state.isAdmin ? buildSampleSessions() : state.sessions;
       const dateFiltered = filterByDateRange(activeList);
+      const botCountInRange = dateFiltered.list.filter((s) => isSessionBot(s)).length;
+      const effectiveList = state.hideBots ? dateFiltered.list.filter((s) => !isSessionBot(s)) : dateFiltered.list;
       state.lastDateLabel = dateFiltered.label;
-      const summary = aggregate(dateFiltered.list, state.pageFilter);
+      const summary = aggregate(effectiveList, state.pageFilter);
       state.lastSummary = summary;
+      if (state.lastLoadedAtMs > 0) {
+        el('lastUpdatedLabel').textContent = 'Synced ' + new Date(state.lastLoadedAtMs).toLocaleTimeString();
+      }
       const sampleCount = state.sessions.filter((s) => s.isSample).length;
 
       // Sync Date Range Filter Bar UI
@@ -2662,6 +3719,7 @@
       el('loadCheckLegacy').classList.toggle('hidden', pls.legacyCount === 0);
 
       syncOverlayToggleButtons();
+      renderFunnelAndAlerts(summary, botCountInRange);
       renderHeatmap(summary);
       renderSectionsSidebar(summary);
       renderVisitorInsights(summary);
@@ -2675,7 +3733,9 @@
         const q = query(collection(db, 'visitorSessions'), orderBy('startedAt', 'desc'), limit(500));
         const snap = await getDocs(q);
         state.sessions = snap.docs.map((d) => mapDoc(d.id, d.data()));
+        state.lastLoadedAtMs = Date.now();
         renderAll();
+        resolveSessionCountries(state.sessions, false);
       } catch (err) {
         const msg = handleFirestoreError(err, 'list', 'visitorSessions');
         dashboardErrorBanner.textContent = 'Unable to load visitor sessions: ' + msg;
@@ -2986,7 +4046,47 @@
       renderAll();
     });
 
-    // Viewing Times Graph & Country Filter controls
+    // Viewing Times Graph Type (Line vs Bar), Timeframe & Country Filter controls
+    el('chartTypeLineBtn').addEventListener('click', () => {
+      state.viewingChartType = 'line';
+      state.prefs.viewingChartType = 'line';
+      savePrefs(state.prefs);
+      if (state.lastSummary) renderVisitorInsights(state.lastSummary);
+    });
+    el('chartTypeBarBtn').addEventListener('click', () => {
+      state.viewingChartType = 'bar';
+      state.prefs.viewingChartType = 'bar';
+      savePrefs(state.prefs);
+      if (state.lastSummary) renderVisitorInsights(state.lastSummary);
+    });
+    el('verifyGeoBtn').addEventListener('click', () => {
+      const list = state.previewDemo && !state.isAdmin ? buildSampleSessions() : state.sessions;
+      resolveSessionCountries(list, true);
+    });
+    el('syncGeoDbBtn').addEventListener('click', syncVerifiedGeoToDb);
+    const toggleHideBots = () => {
+      state.hideBots = !state.hideBots;
+      state.prefs.hideBots = state.hideBots;
+      savePrefs(state.prefs);
+      renderAll();
+    };
+    el('hideBotsBtn').addEventListener('click', toggleHideBots);
+    el('geoHideBotsInlineBtn').addEventListener('click', () => {
+      if (!state.hideBots) toggleHideBots();
+    });
+    el('toggleFunnelPanelBtn').addEventListener('click', () => {
+      state.funnelOpen = !state.funnelOpen;
+      state.prefs.funnelOpen = state.funnelOpen;
+      savePrefs(state.prefs);
+      renderAll();
+    });
+    document.querySelectorAll('.seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.visitorSegment = btn.dataset.seg || 'all';
+        if (state.lastSummary) renderVisitorViews(state.lastSummary);
+      });
+    });
+
     el('chartModeHourlyBtn').addEventListener('click', () => {
       state.chartMode = 'hourly';
       state.activeBucketKey = null;
@@ -3127,17 +4227,31 @@
         }
       };
 
+      let swReadyState = 'Registering...';
+      const updatePwaDiag = () => {
+        const diagEl = el('pwaDiagStatus');
+        if (!diagEl) return;
+        const httpsOk = window.location.protocol === 'https:' || window.location.hostname === 'localhost';
+        const promptReady = Boolean(deferredPrompt || window.__deferredAdminPwaPrompt);
+        diagEl.textContent =
+          'HTTPS: ' + (httpsOk ? 'OK' : 'Required') +
+          ' · SW: ' + swReadyState +
+          ' · Prompt: ' + (promptReady ? 'Ready' : isIOS ? 'Use Safari Share' : 'Browser Menu');
+        diagEl.className = promptReady || swReadyState === 'Active' ? 'text-emerald-300' : 'text-amber-300';
+      };
+
       const openGuideModal = () => {
+        updatePwaDiag();
         openNewTabBox.classList.toggle('hidden', !isEmbedded);
         if (isEmbedded) {
           openNewTabLink.href = window.location.href;
         }
         if (isIOS) {
           guideTitle.textContent = 'Install on iPhone / iPad';
-          guideBody.textContent = '1. Tap the Share button in Safari. 2. Scroll down and tap Add to Home Screen. 3. Tap Add to launch Kachabali Admin as a standalone app.';
+          guideBody.textContent = '1. Open this page in Safari. 2. Tap the Share icon at the bottom. 3. Tap "Add to Home Screen" → "Add" to launch Kachabali Admin as a standalone app.';
         } else {
           guideTitle.textContent = 'Install Kachabali Admin';
-          guideBody.textContent = 'On Android Chrome tap the ⋮ menu → Install app / Add to Home screen. On Desktop Chrome or Edge click the install icon in the address bar. Make sure admin-manifest.webmanifest, admin-sw.js, and the PWA PNG icons are uploaded next to admin.html.';
+          guideBody.textContent = 'If Chrome did not pop up automatically (e.g. already installed or inside an in-app browser): on Android Chrome tap ⋮ → "Install app" / "Add to Home screen". On Desktop Chrome or Edge click the install icon in the right side of the address bar.';
         }
         modal.classList.remove('hidden');
       };
@@ -3199,7 +4313,18 @@
       window.addEventListener('offline', syncOnline);
 
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./admin-sw.js').catch(() => undefined);
+        navigator.serviceWorker
+          .register('./admin-sw.js', { scope: './' })
+          .then((reg) => {
+            swReadyState = reg.active ? 'Active' : 'Installed';
+            updatePwaDiag();
+          })
+          .catch(() => {
+            swReadyState = 'Blocked/Offline';
+            updatePwaDiag();
+          });
+      } else {
+        swReadyState = 'Unsupported';
       }
     })();
   </script>

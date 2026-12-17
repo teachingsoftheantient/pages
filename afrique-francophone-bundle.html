@@ -3070,7 +3070,7 @@
   <!-- =========================================================
        KACHABALI VISITOR ANALYTICS & HEATMAP TRACKER
        ========================================================= -->
-  <script data-kachabali-tracker="v1">
+  <script data-kachabali-tracker="v2">
     (function () {
       var TRACKER_CFG = {
         projectId: 'civic-upgrade-16t0w',
@@ -3162,6 +3162,21 @@
         return Math.max(min, Math.min(max, n));
       }
 
+      function canonicalCountry(name, code) {
+        var cc = String(code || '').trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2);
+        var map = {
+          CI: "Côte d'Ivoire", SN: 'Senegal', CM: 'Cameroon', BJ: 'Benin',
+          TG: 'Togo', BF: 'Burkina Faso', ML: 'Mali', GA: 'Gabon',
+          CG: 'Republic of the Congo', CD: 'DR Congo', NE: 'Niger', GN: 'Guinea',
+          TD: 'Chad', NG: 'Nigeria', GH: 'Ghana', KE: 'Kenya',
+          FR: 'France', BE: 'Belgium', CH: 'Switzerland', CA: 'Canada',
+          US: 'United States', GB: 'United Kingdom', DE: 'Germany'
+        };
+        if (cc && map[cc]) return { country: map[cc], countryCode: cc };
+        var cleanName = String(name || '').trim().slice(0, 80);
+        return { country: cleanName || 'Unknown', countryCode: cc.length === 2 ? cc : 'XX' };
+      }
+
       var sessionId = 'sess_' + randomHex(24);
       var writeToken = 'tok_' + randomHex(24);
       var startedAtLocal = Date.now();
@@ -3169,6 +3184,7 @@
       var closedOnServer = false;
       var lastUpdateSentAt = 0;
       var dirty = false;
+      var extendedSchemaAllowed = true;
 
       var vw = Math.round(clamp(window.innerWidth || 1024, 100, 8000));
       var vh = Math.round(clamp(window.innerHeight || 768, 100, 8000));
@@ -3182,6 +3198,11 @@
 
       var state = {
         ip: 'unknown',
+        country: 'Unknown',
+        countryCode: 'XX',
+        pageLoaded: document.readyState === 'complete',
+        loadTimeMs: document.readyState === 'complete' && window.performance ? Math.round(clamp(window.performance.now(), 0, 120000)) : -1,
+        heroRendered: Boolean(document.querySelector('[data-track-section="hero"]')),
         totalDwellMs: 0,
         maxScrollPct: 0,
         exitScrollPct: 0,
@@ -3279,7 +3300,7 @@
       }, 1000);
 
       // Encode JS values into Firestore REST JSON values
-      function toFsFields(includeImmutable, statusVal) {
+      function toFsFields(includeImmutable, statusVal, useExtended) {
         var dwellFields = {};
         var dKeys = Object.keys(state.sectionDwellMs).slice(0, 20);
         for (var i = 0; i < dKeys.length; i++) {
@@ -3318,6 +3339,12 @@
           clicks: { arrayValue: { values: clickValues } }
         };
 
+        if (useExtended) {
+          fields.pageLoaded = { booleanValue: Boolean(state.pageLoaded) };
+          fields.loadTimeMs = { integerValue: String(Math.round(clamp(state.loadTimeMs, -1, 120000))) };
+          fields.heroRendered = { booleanValue: Boolean(state.heroRendered) };
+        }
+
         if (includeImmutable) {
           var safeTitle = String(document.title || TRACKER_CFG.fallbackTitle || TRACKER_CFG.pageKey).trim().slice(0, 160) || TRACKER_CFG.pageKey;
           var safeUrl = String((window.location.origin || '') + (window.location.pathname || '/')).slice(0, 300) || '/';
@@ -3328,6 +3355,10 @@
           fields.pageUrl = { stringValue: safeUrl };
           fields.referrer = { stringValue: referrerHost };
           fields.ip = { stringValue: String(state.ip || 'unknown').slice(0, 64) };
+          if (useExtended) {
+            fields.country = { stringValue: String(state.country || 'Unknown').slice(0, 80) };
+            fields.countryCode = { stringValue: String(state.countryCode || 'XX').slice(0, 4) };
+          }
           fields.deviceType = { stringValue: deviceType };
           fields.viewportWidth = { integerValue: String(vw) };
           fields.viewportHeight = { integerValue: String(vh) };
@@ -3351,18 +3382,19 @@
         '/documents/visitorSessions/' +
         sessionId;
 
-      function sendCreate(statusVal, useKeepalive) {
-        if (createdOnServer) return;
+      function sendCreate(statusVal, useKeepalive, forceLegacy) {
+        if (createdOnServer && !forceLegacy) return;
         createdOnServer = true;
         if (statusVal === 'closed') closedOnServer = true;
         lastUpdateSentAt = Date.now();
         dirty = false;
+        var useExt = !forceLegacy && extendedSchemaAllowed;
         var body = {
           writes: [
             {
               update: {
                 name: docPath,
-                fields: toFsFields(true, statusVal)
+                fields: toFsFields(true, statusVal, useExt)
               },
               updateTransforms: [
                 { fieldPath: 'startedAt', setToServerValue: 'REQUEST_TIME' },
@@ -3378,6 +3410,11 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(body),
             keepalive: Boolean(useKeepalive)
+          }).then(function (res) {
+            if (res && !res.ok && useExt && !useKeepalive) {
+              extendedSchemaAllowed = false;
+              sendCreate(statusVal, false, true);
+            }
           }).catch(function () {});
         } catch (e) {}
       }
@@ -3385,34 +3422,36 @@
       function sendUpdate(statusVal, useKeepalive) {
         if (closedOnServer) return;
         if (!createdOnServer) {
-          sendCreate(statusVal, useKeepalive);
+          sendCreate(statusVal, useKeepalive, false);
           return;
         }
         if (statusVal === 'closed') closedOnServer = true;
         lastUpdateSentAt = Date.now();
         dirty = false;
+        var fieldPaths = [
+          'status',
+          'totalDwellMs',
+          'maxScrollPct',
+          'exitScrollPct',
+          'exitSection',
+          'didClickCta',
+          'firstClickScrollPct',
+          'firstClickSection',
+          'upsellChoice',
+          'sectionDwellMs',
+          'clicks'
+        ];
+        if (extendedSchemaAllowed) {
+          fieldPaths.push('pageLoaded', 'loadTimeMs', 'heroRendered');
+        }
         var body = {
           writes: [
             {
               update: {
                 name: docPath,
-                fields: toFsFields(false, statusVal)
+                fields: toFsFields(false, statusVal, extendedSchemaAllowed)
               },
-              updateMask: {
-                fieldPaths: [
-                  'status',
-                  'totalDwellMs',
-                  'maxScrollPct',
-                  'exitScrollPct',
-                  'exitSection',
-                  'didClickCta',
-                  'firstClickScrollPct',
-                  'firstClickSection',
-                  'upsellChoice',
-                  'sectionDwellMs',
-                  'clicks'
-                ]
-              },
+              updateMask: { fieldPaths: fieldPaths },
               updateTransforms: [
                 { fieldPath: 'lastActiveAt', setToServerValue: 'REQUEST_TIME' }
               ],
@@ -3429,6 +3468,18 @@
           }).catch(function () {});
         } catch (e) {}
       }
+
+      // Mark full page load once images & resources finish loading
+      window.addEventListener('load', function () {
+        state.pageLoaded = true;
+        state.heroRendered = Boolean(document.querySelector('[data-track-section="hero"]'));
+        if (window.performance && typeof window.performance.now === 'function') {
+          state.loadTimeMs = Math.round(clamp(window.performance.now(), 0, 120000));
+        }
+        if (createdOnServer && !closedOnServer) {
+          sendUpdate('active', false);
+        }
+      });
 
       // Click & CTA tracking
       document.addEventListener('click', function (ev) {
@@ -3490,30 +3541,47 @@
         }
       }, true);
 
-      // Resolve visitor IP (2.5s timeout) before initial session create
+      // Resolve real visitor IP + Country directly from visitor's browser (GeoJS -> ipwho.is -> ipify)
       var ipDone = false;
-      function finishInit(ipStr) {
+      function finishInit(ipStr, countryStr, codeStr) {
         if (ipDone) return;
         ipDone = true;
+        window.clearTimeout(ipTimeout);
         state.ip = String(ipStr || 'unknown').trim().slice(0, 64) || 'unknown';
-        if (!closedOnServer) sendCreate('active', false);
+        var geo = canonicalCountry(countryStr, codeStr);
+        state.country = geo.country;
+        state.countryCode = geo.countryCode;
+        if (!closedOnServer) sendCreate('active', false, false);
       }
 
-      var ipTimeout = window.setTimeout(function () { finishInit('unknown'); }, 2500);
+      var ipTimeout = window.setTimeout(function () { finishInit('unknown', 'Unknown', 'XX'); }, 3000);
       try {
-        fetch('https://api64.ipify.org?format=json', { mode: 'cors' })
+        fetch('https://get.geojs.io/v1/ip/geo.json', { mode: 'cors' })
           .then(function (res) { return res.ok ? res.json() : null; })
           .then(function (data) {
-            window.clearTimeout(ipTimeout);
-            finishInit(data && data.ip ? data.ip : 'unknown');
+            if (data && data.ip && data.country_code) {
+              finishInit(data.ip, data.country, data.country_code);
+              return null;
+            }
+            return fetch('https://ipwho.is/', { mode: 'cors' }).then(function (r) { return r.ok ? r.json() : null; });
+          })
+          .then(function (data2) {
+            if (ipDone) return null;
+            if (data2 && data2.ip && data2.success !== false) {
+              finishInit(data2.ip, data2.country, data2.country_code);
+              return null;
+            }
+            return fetch('https://api64.ipify.org?format=json', { mode: 'cors' }).then(function (r) { return r.ok ? r.json() : null; });
+          })
+          .then(function (data3) {
+            if (ipDone) return;
+            finishInit(data3 && data3.ip ? data3.ip : 'unknown', 'Unknown', 'XX');
           })
           .catch(function () {
-            window.clearTimeout(ipTimeout);
-            finishInit('unknown');
+            finishInit('unknown', 'Unknown', 'XX');
           });
       } catch (e) {
-        window.clearTimeout(ipTimeout);
-        finishInit('unknown');
+        finishInit('unknown', 'Unknown', 'XX');
       }
 
       // Final flush on page exit / tab hide
