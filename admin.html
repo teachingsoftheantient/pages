@@ -388,6 +388,35 @@
       <p id="autoRefreshLabel" class="text-[11px] font-mono text-slate-400 hidden sm:block"></p>
     </div>
 
+    <!-- Date Range Filter Bar -->
+    <div id="dateFilterBar" class="rounded-xl bg-[#0F172A] border border-slate-800 px-3 sm:px-4 py-2.5 flex flex-col gap-2.5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="flex items-center gap-2 text-xs text-slate-300 shrink-0">
+          <span class="font-semibold text-white">Date Range</span>
+          <span id="dateRangeSummary" class="text-[11px] font-mono tabular-nums text-slate-400">&middot; Maximum (All Time)</span>
+        </div>
+        <div role="group" aria-label="Filter analytics by date range" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-date-preset="max" aria-pressed="true" class="date-preset-btn min-h-[36px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 bg-amber-400 text-slate-950 cursor-pointer">Maximum</button>
+          <button type="button" data-date-preset="today" aria-pressed="false" class="date-preset-btn min-h-[36px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 cursor-pointer">Today</button>
+          <button type="button" data-date-preset="7d" aria-pressed="false" class="date-preset-btn min-h-[36px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 cursor-pointer">Last 7 Days</button>
+          <button type="button" data-date-preset="30d" aria-pressed="false" class="date-preset-btn min-h-[36px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 cursor-pointer">Last 30 Days</button>
+          <button type="button" data-date-preset="custom" aria-pressed="false" class="date-preset-btn min-h-[36px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 cursor-pointer">Custom</button>
+        </div>
+      </div>
+      <div id="customDateInputs" class="hidden pt-2 border-t border-slate-800/80">
+        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 text-xs">
+          <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-slate-400">
+            <span class="text-[11px] font-medium">From</span>
+            <input id="customStartDate" type="date" aria-label="Custom start date" class="w-full sm:w-auto min-h-[38px] sm:min-h-0 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-slate-100 focus:outline-none focus:border-amber-400" />
+          </label>
+          <label class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-slate-400">
+            <span class="text-[11px] font-medium">To</span>
+            <input id="customEndDate" type="date" aria-label="Custom end date" class="w-full sm:w-auto min-h-[38px] sm:min-h-0 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-mono text-slate-100 focus:outline-none focus:border-amber-400" />
+          </label>
+        </div>
+      </div>
+    </div>
+
     <!-- Demo Banner -->
     <div id="demoBanner" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/35 px-3.5 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
       <span>Viewing sample sessions. Sign in with shittustore360@gmail.com for live visitor IPs.</span>
@@ -442,6 +471,24 @@
         <p class="text-[11px] sm:text-xs text-slate-400 truncate">Avg. Dwell Zone</p>
         <p id="kpiDwell" class="mt-1.5 text-xl sm:text-2xl font-bold text-sky-300 tabular-nums">0s</p>
         <p id="kpiDwellSub" class="mt-1 text-[11px] sm:text-xs text-slate-400 truncate">Most stayed: —</p>
+      </div>
+    </section>
+
+    <!-- Page Load Verification Strip -->
+    <section id="pageLoadCheckStrip" class="rounded-xl bg-[#0F172A] border border-slate-800 px-3.5 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <div class="min-w-0">
+        <p class="text-xs font-semibold text-white">
+          Page Load Verification
+          <span id="loadCheckHeadline" class="ml-2 font-mono tabular-nums text-emerald-400"></span>
+        </p>
+        <p class="text-[11px] text-slate-400 leading-snug mt-0.5">
+          Visitors only appear after page HTML loads and runs our tracker; Full Load confirms images and window.load also completed.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-mono tabular-nums shrink-0">
+        <span id="loadCheckVerified" class="text-emerald-400">Full Load: 0</span>
+        <span id="loadCheckPartial" class="text-slate-500">Partial Exit: 0</span>
+        <span id="loadCheckLegacy" class="hidden text-slate-400">Pre-check: 0</span>
       </div>
     </section>
 
@@ -561,40 +608,103 @@
       </aside>
     </section>
 
-    <!-- PANEL 2: Visitor IP Log (Mobile Touch Cards + Desktop Table) -->
-    <section id="panelVisitors" class="hidden rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden">
-      <div class="px-3.5 sm:px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-sm font-semibold text-white">Visitor IP &amp; Session Log</h2>
-          <p class="text-xs text-slate-400">Tap any visitor to inspect section dwell &amp; recorded clicks</p>
+    <!-- PANEL 2: Visitor Insights (Viewing Times Graph + Countries Counter) & Visitor IP Log -->
+    <section id="panelVisitors" class="hidden space-y-4">
+      <!-- Viewing Times Graph + Countries Viewing Counter -->
+      <div id="visitorInsightsPanel" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <!-- Viewing Times Bar Graph -->
+        <div id="viewingTimeCard" class="lg:col-span-7 rounded-xl bg-[#0F172A] border border-slate-800 flex flex-col overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-800 bg-[#0D1526] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h2 class="text-sm font-semibold text-white truncate">Viewing Times</h2>
+                <span id="viewingTimeCountryTag" class="hidden text-[11px] font-mono text-amber-300 truncate"></span>
+              </div>
+              <p id="viewingTimeSummary" class="mt-0.5 text-[11px] text-slate-400 font-mono tabular-nums truncate">
+                Hourly &amp; daily viewing breakdown
+              </p>
+            </div>
+            <div role="group" aria-label="Viewing times chart mode" class="inline-flex items-center rounded-lg bg-slate-900 border border-slate-800 p-0.5 text-xs shrink-0 self-start sm:self-auto">
+              <button id="chartModeHourlyBtn" type="button" aria-pressed="false" class="min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-md whitespace-nowrap text-slate-400 hover:text-slate-200 cursor-pointer">
+                By Hour (24h)
+              </button>
+              <button id="chartModeDailyBtn" type="button" aria-pressed="true" class="min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-md whitespace-nowrap bg-amber-400 text-slate-950 font-semibold cursor-pointer">
+                By Day
+              </button>
+            </div>
+          </div>
+
+          <div class="px-3 sm:px-4 pt-3 pb-2.5 flex-1 flex flex-col justify-between">
+            <div id="viewingTimeChartWrap" class="w-full">
+              <svg id="viewingTimeChart" viewBox="0 0 640 204" role="img" aria-label="Viewing times bar graph" class="w-full h-[184px] sm:h-[204px] select-none overflow-visible"></svg>
+            </div>
+            <div id="viewingTimeEmpty" class="hidden h-[188px] flex items-center justify-center text-center px-4 text-xs text-slate-400">
+              No viewing activity recorded for this range.
+            </div>
+            <div id="viewingTimeInspect" class="mt-2 pt-2.5 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[11px]">
+              <div id="viewingTimeInspectLeft" class="flex items-center gap-2 font-mono tabular-nums"></div>
+              <p id="viewingTimeInspectRight" class="text-slate-400 truncate"></p>
+            </div>
+          </div>
         </div>
-        <input
-          id="visitorSearchInput"
-          type="search"
-          placeholder="Search IP, page, exit section..."
-          class="w-full sm:w-64 px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
-        />
+
+        <!-- Countries Viewing Exact Counter -->
+        <div id="countryCounterCard" class="lg:col-span-5 rounded-xl bg-[#0F172A] border border-slate-800 flex flex-col overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-800 bg-[#0D1526] flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="text-sm font-semibold text-white truncate">Countries Viewing</h2>
+              <p id="countryTotalBadge" class="mt-0.5 text-[11px] font-mono tabular-nums text-emerald-400">
+                0 countries &middot; 0 views
+              </p>
+            </div>
+            <button id="clearCountryFilterBtn" type="button" class="hidden px-2.5 py-1.5 min-h-[34px] sm:min-h-0 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-medium text-slate-200 whitespace-nowrap shrink-0 cursor-pointer">
+              Clear &times;
+            </button>
+          </div>
+          <div id="countryCounterList" class="divide-y divide-slate-800/70 max-h-[268px] overflow-y-auto flex-1"></div>
+        </div>
       </div>
 
-      <!-- Mobile Touch Card List -->
-      <div id="visitorMobileList" class="md:hidden divide-y divide-slate-800/80"></div>
+      <!-- Visitor IP & Session Log Card -->
+      <div class="rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden">
+        <div class="px-3.5 sm:px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-white">Visitor IP &amp; Session Log</h2>
+              <p class="text-xs text-slate-400">Tap any visitor to inspect section dwell &amp; recorded clicks</p>
+            </div>
+            <button id="tableCountryFilterBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-xs font-medium text-amber-200 hover:bg-amber-500/25 cursor-pointer"></button>
+          </div>
+          <input
+            id="visitorSearchInput"
+            type="search"
+            placeholder="Search IP, country, page, exit section..."
+            class="w-full sm:w-64 px-3 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+          />
+        </div>
 
-      <!-- Desktop Table -->
-      <div class="hidden md:block overflow-x-auto">
-        <table class="w-full text-left text-xs">
-          <thead class="bg-slate-950/80 text-slate-400 border-b border-slate-800">
-            <tr>
-              <th class="px-4 py-2.5 font-semibold">Visitor IP</th>
-              <th class="px-4 py-2.5 font-semibold">Page</th>
-              <th class="px-4 py-2.5 font-semibold">Device</th>
-              <th class="px-4 py-2.5 font-semibold">Dwell</th>
-              <th class="px-4 py-2.5 font-semibold">Exit Point</th>
-              <th class="px-4 py-2.5 font-semibold">CTA Click &amp; Vol. 2</th>
-              <th class="px-4 py-2.5 font-semibold">Time</th>
-            </tr>
-          </thead>
-          <tbody id="visitorTableBody" class="divide-y divide-slate-800/70"></tbody>
-        </table>
+        <!-- Mobile Touch Card List -->
+        <div id="visitorMobileList" class="md:hidden divide-y divide-slate-800/80"></div>
+
+        <!-- Desktop Table -->
+        <div class="hidden md:block overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-950/80 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="px-4 py-2.5 font-semibold">Visitor IP</th>
+                <th class="px-4 py-2.5 font-semibold">Country</th>
+                <th class="px-4 py-2.5 font-semibold">Page</th>
+                <th class="px-4 py-2.5 font-semibold">Device</th>
+                <th class="px-4 py-2.5 font-semibold">Page Load</th>
+                <th class="px-4 py-2.5 font-semibold">Dwell</th>
+                <th class="px-4 py-2.5 font-semibold">Exit Point</th>
+                <th class="px-4 py-2.5 font-semibold">CTA Click &amp; Vol. 2</th>
+                <th class="px-4 py-2.5 font-semibold">Time</th>
+              </tr>
+            </thead>
+            <tbody id="visitorTableBody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
@@ -814,6 +924,317 @@
 
     const initialPrefs = loadPrefs();
 
+    function formatLocalYmd(ms) {
+      const dt = new Date(ms);
+      return (
+        dt.getFullYear() +
+        '-' +
+        String(dt.getMonth() + 1).padStart(2, '0') +
+        '-' +
+        String(dt.getDate()).padStart(2, '0')
+      );
+    }
+
+    function parseLocalYmdStart(ymd) {
+      if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return null;
+      const p = ymd.split('-').map(Number);
+      const dt = new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0);
+      return Number.isNaN(dt.getTime()) ? null : dt.getTime();
+    }
+
+    function parseLocalYmdEnd(ymd) {
+      if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return null;
+      const p = ymd.split('-').map(Number);
+      const dt = new Date(p[0], p[1] - 1, p[2], 23, 59, 59, 999);
+      return Number.isNaN(dt.getTime()) ? null : dt.getTime();
+    }
+
+    function resolveDateBounds() {
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+      const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999).getTime();
+      if (state.datePreset === 'today') return { startMs: todayStart, endMs: todayEnd, label: 'Today' };
+      if (state.datePreset === '7d') {
+        const s = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6, 0, 0, 0, 0).getTime();
+        return { startMs: s, endMs: todayEnd, label: 'Last 7 Days' };
+      }
+      if (state.datePreset === '30d') {
+        const s = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29, 0, 0, 0, 0).getTime();
+        return { startMs: s, endMs: todayEnd, label: 'Last 30 Days' };
+      }
+      if (state.datePreset === 'custom') {
+        let s = parseLocalYmdStart(state.customStartDate);
+        let e = parseLocalYmdEnd(state.customEndDate);
+        if (s !== null && e !== null && s > e) {
+          s = parseLocalYmdStart(state.customEndDate);
+          e = parseLocalYmdEnd(state.customStartDate);
+        }
+        const label =
+          state.customStartDate && state.customEndDate
+            ? state.customStartDate + ' → ' + state.customEndDate
+            : state.customStartDate
+              ? 'From ' + state.customStartDate
+              : state.customEndDate
+                ? 'Until ' + state.customEndDate
+                : 'Custom Range';
+        return { startMs: s, endMs: e, label };
+      }
+      return { startMs: null, endMs: null, label: 'Maximum (All Time)' };
+    }
+
+    function filterByDateRange(list) {
+      const b = resolveDateBounds();
+      if (b.startMs === null && b.endMs === null) return { list, label: b.label };
+      const out = list.filter((s) => {
+        const ts = Number(s.startedAtMs || 0);
+        if (!Number.isFinite(ts) || ts <= 0) return false;
+        if (b.startMs !== null && ts < b.startMs) return false;
+        if (b.endMs !== null && ts > b.endMs) return false;
+        return true;
+      });
+      return { list: out, label: b.label };
+    }
+
+    function formatLoadTime(ms) {
+      if (typeof ms !== 'number' || !Number.isFinite(ms) || ms < 0) return '';
+      return ms < 1000 ? Math.round(ms) + 'ms' : (ms / 1000).toFixed(1) + 's';
+    }
+
+    function getLoadStatus(s) {
+      if (s.pageLoaded === true) return 'verified';
+      if (s.pageLoaded === false) return 'partial';
+      return 'legacy';
+    }
+
+    const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    function normalizeCountry(country, countryCode) {
+      const name = typeof country === 'string' ? country.trim().slice(0, 80) : '';
+      const code =
+        typeof countryCode === 'string'
+          ? countryCode.trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4)
+          : '';
+      return {
+        country: name || 'Unknown',
+        countryCode: code.length >= 2 ? code : 'XX',
+      };
+    }
+
+    function formatHourLabel(hour) {
+      const h = Math.max(0, Math.min(23, Math.floor(hour)));
+      return String(h).padStart(2, '0') + ':00';
+    }
+
+    function formatHourShort(hour) {
+      const h = Math.max(0, Math.min(23, Math.floor(hour)));
+      if (h === 0) return '12a';
+      if (h < 12) return h + 'a';
+      if (h === 12) return '12p';
+      return (h - 12) + 'p';
+    }
+
+    function startOfLocalDay(ms) {
+      const d = new Date(ms);
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0, 0).getTime();
+    }
+
+    function formatDayShort(ms, compact) {
+      const d = new Date(ms);
+      return compact ? String(d.getDate()) : (SHORT_MONTHS[d.getMonth()] || '') + ' ' + d.getDate();
+    }
+
+    function formatDayLabel(ms) {
+      const d = new Date(ms);
+      return (SHORT_MONTHS[d.getMonth()] || '') + ' ' + d.getDate() + ', ' + d.getFullYear();
+    }
+
+    function buildCountryBreakdown(sessions) {
+      const total = sessions.length;
+      if (total === 0) return [];
+      const map = new Map();
+      for (const s of sessions) {
+        const geo = normalizeCountry(s.country, s.countryCode);
+        const key = geo.country.toLowerCase();
+        let entry = map.get(key);
+        if (!entry) {
+          entry = {
+            country: geo.country,
+            countryCode: geo.countryCode,
+            visitors: 0,
+            ips: new Set(),
+            ctaClickers: 0,
+            hours: new Array(24).fill(0),
+          };
+          map.set(key, entry);
+        } else if (entry.countryCode === 'XX' && geo.countryCode !== 'XX') {
+          entry.countryCode = geo.countryCode;
+        }
+        entry.visitors += 1;
+        entry.ips.add(s.ip && s.ip !== 'unknown' ? s.ip : 'unknown:' + s.sessionId);
+        if (s.didClickCta) entry.ctaClickers += 1;
+        if (Number.isFinite(s.startedAtMs) && s.startedAtMs > 0) {
+          entry.hours[new Date(s.startedAtMs).getHours()] += 1;
+        }
+      }
+      return Array.from(map.values())
+        .map((entry) => {
+          let peakH = -1;
+          let peakC = 0;
+          for (let h = 0; h < 24; h++) {
+            if (entry.hours[h] > peakC) {
+              peakC = entry.hours[h];
+              peakH = h;
+            }
+          }
+          return {
+            country: entry.country,
+            countryCode: entry.countryCode,
+            visitors: entry.visitors,
+            uniqueIps: entry.ips.size,
+            pct: Math.round((entry.visitors / total) * 1000) / 10,
+            ctaClickers: entry.ctaClickers,
+            peakHourLabel: peakH >= 0 ? formatHourLabel(peakH) : null,
+          };
+        })
+        .sort((a, b) => b.visitors - a.visitors || a.country.localeCompare(b.country));
+    }
+
+    function isSingleDaySelection() {
+      if (state.datePreset === 'today') return true;
+      if (state.datePreset === 'custom') {
+        const b = resolveDateBounds();
+        if (b.startMs !== null && b.endMs !== null) {
+          return formatLocalYmd(b.startMs) === formatLocalYmd(b.endMs);
+        }
+      }
+      return false;
+    }
+
+    function buildViewingTimeSeries(sessions) {
+      const singleDay = isSingleDaySelection();
+      const mode =
+        state.chartMode === 'hourly'
+          ? 'hourly'
+          : state.chartMode === 'daily' && !singleDay
+            ? 'daily'
+            : singleDay
+              ? 'hourly'
+              : 'daily';
+
+      if (mode === 'hourly') {
+        const buckets = [];
+        for (let h = 0; h < 24; h++) {
+          buckets.push({
+            key: String(h).padStart(2, '0'),
+            label: formatHourLabel(h) + ' – ' + String(h).padStart(2, '0') + ':59',
+            shortLabel: formatHourShort(h),
+            visitors: 0,
+            ctaClickers: 0,
+            countries: {},
+          });
+        }
+        for (const s of sessions) {
+          if (!Number.isFinite(s.startedAtMs) || s.startedAtMs <= 0) continue;
+          const b = buckets[new Date(s.startedAtMs).getHours()];
+          if (!b) continue;
+          b.visitors += 1;
+          if (s.didClickCta) b.ctaClickers += 1;
+          const c = normalizeCountry(s.country, s.countryCode).country;
+          b.countries[c] = (b.countries[c] || 0) + 1;
+        }
+        let peakCount = 0;
+        let peakBucketLabel = null;
+        for (const b of buckets) {
+          if (b.visitors > peakCount) {
+            peakCount = b.visitors;
+            peakBucketLabel = b.label;
+          }
+        }
+        return { mode: 'hourly', peakBucketLabel, peakCount, totalVisitors: sessions.length, buckets };
+      }
+
+      const bnds = resolveDateBounds();
+      const DAY = 24 * 60 * 60 * 1000;
+      const todayStart = startOfLocalDay(Date.now());
+      let startDay;
+      let endDay;
+      if (bnds.startMs !== null && bnds.endMs !== null) {
+        startDay = startOfLocalDay(bnds.startMs);
+        endDay = startOfLocalDay(bnds.endMs);
+      } else if (sessions.length > 0) {
+        let minTs = Infinity;
+        let maxTs = -Infinity;
+        for (const s of sessions) {
+          if (Number.isFinite(s.startedAtMs) && s.startedAtMs > 0) {
+            if (s.startedAtMs < minTs) minTs = s.startedAtMs;
+            if (s.startedAtMs > maxTs) maxTs = s.startedAtMs;
+          }
+        }
+        startDay = Number.isFinite(minTs) ? startOfLocalDay(minTs) : todayStart - 6 * DAY;
+        endDay = Math.max(todayStart, Number.isFinite(maxTs) ? startOfLocalDay(maxTs) : todayStart);
+      } else {
+        startDay = todayStart - 6 * DAY;
+        endDay = todayStart;
+      }
+      if (endDay < startDay) {
+        const tmp = startDay;
+        startDay = endDay;
+        endDay = tmp;
+      }
+
+      const dayStarts = [];
+      const startDt = new Date(startDay);
+      for (let off = 0; off < 4000; off++) {
+        const ms = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate() + off, 0, 0, 0, 0).getTime();
+        dayStarts.push(ms);
+        if (ms >= endDay) break;
+      }
+
+      const totalDays = dayStarts.length;
+      const span = totalDays > 62 ? Math.ceil(totalDays / 45) : 1;
+      const buckets = [];
+      const dayKeyMap = new Map();
+
+      for (let i = 0; i < dayStarts.length; i += span) {
+        const firstMs = dayStarts[i];
+        const lastMs = dayStarts[Math.min(dayStarts.length - 1, i + span - 1)];
+        const idx = buckets.length;
+        const multi = span > 1 && firstMs !== lastMs;
+        buckets.push({
+          key: formatLocalYmd(firstMs),
+          label: multi ? formatDayShort(firstMs, false) + ' – ' + formatDayLabel(lastMs) : formatDayLabel(firstMs),
+          shortLabel: formatDayShort(firstMs, totalDays > 16 && !multi),
+          visitors: 0,
+          ctaClickers: 0,
+          countries: {},
+        });
+        for (let j = i; j < Math.min(dayStarts.length, i + span); j++) {
+          dayKeyMap.set(formatLocalYmd(dayStarts[j]), idx);
+        }
+      }
+
+      for (const s of sessions) {
+        if (!Number.isFinite(s.startedAtMs) || s.startedAtMs <= 0) continue;
+        const idx = dayKeyMap.get(formatLocalYmd(s.startedAtMs));
+        if (idx === undefined) continue;
+        const b = buckets[idx];
+        b.visitors += 1;
+        if (s.didClickCta) b.ctaClickers += 1;
+        const c = normalizeCountry(s.country, s.countryCode).country;
+        b.countries[c] = (b.countries[c] || 0) + 1;
+      }
+
+      let peakCount = 0;
+      let peakBucketLabel = null;
+      for (const b of buckets) {
+        if (b.visitors > peakCount) {
+          peakCount = b.visitors;
+          peakBucketLabel = b.label;
+        }
+      }
+      return { mode: 'daily', peakBucketLabel, peakCount, totalVisitors: sessions.length, buckets };
+    }
+
     // State
     const state = {
       prefs: initialPrefs,
@@ -822,6 +1243,12 @@
       previewDemo: false,
       sessions: [],
       pageFilter: initialPrefs.defaultPageFilter,
+      datePreset: 'max',
+      customStartDate: formatLocalYmd(Date.now() - 6 * 24 * 60 * 60 * 1000),
+      customEndDate: formatLocalYmd(Date.now()),
+      selectedCountry: null,
+      chartMode: 'auto',
+      activeBucketKey: null,
       heatmapPage: HEATMAP_URLS[initialPrefs.defaultPageFilter]
         ? initialPrefs.defaultPageFilter
         : 'afrique-francophone-bundle',
@@ -836,6 +1263,7 @@
       scale: 0.58,
       geometry: null,
       lastSummary: null,
+      lastDateLabel: 'Maximum (All Time)',
       refreshTimerId: null,
     };
 
@@ -900,6 +1328,8 @@
         sessionId: String(d.sessionId || id),
         pageKey: String(d.pageKey || 'unknown'),
         ip: String(d.ip || 'unknown'),
+        country: typeof d.country === 'string' && d.country.trim() ? d.country.trim() : undefined,
+        countryCode: typeof d.countryCode === 'string' && d.countryCode.trim() ? d.countryCode.trim().toUpperCase() : undefined,
         deviceType: String(d.deviceType || 'desktop'),
         viewportWidth: Number(d.viewportWidth || 0),
         viewportHeight: Number(d.viewportHeight || 0),
@@ -916,34 +1346,70 @@
         sectionDwellMs: dwell,
         clicks,
         isSample: Boolean(d.isSample),
+        pageLoaded: typeof d.pageLoaded === 'boolean' ? d.pageLoaded : undefined,
+        loadTimeMs: typeof d.loadTimeMs === 'number' && Number.isFinite(d.loadTimeMs) ? d.loadTimeMs : undefined,
+        heroRendered: typeof d.heroRendered === 'boolean' ? d.heroRendered : undefined,
       };
     }
 
     function buildSampleSessions() {
       const now = Date.now();
+      const nowDt = new Date(now);
+      const y = nowDt.getFullYear();
+      const m = nowDt.getMonth();
+      const d = nowDt.getDate();
+      const todayStart = new Date(y, m, d, 0, 0, 0, 0).getTime();
+      const elapsedToday = Math.max(0, now - todayStart);
+      const startedTimes = [
+        now - Math.min(15 * 60 * 1000, Math.floor(elapsedToday * 0.15)),
+        now - Math.min(130 * 60 * 1000, Math.floor(elapsedToday * 0.45)),
+        now - Math.min(265 * 60 * 1000, Math.floor(elapsedToday * 0.78)),
+        new Date(y, m, d - 1, 19, 40, 0, 0).getTime(),
+        new Date(y, m, d - 3, 21, 15, 0, 0).getTime(),
+        new Date(y, m, d - 5, 14, 25, 0, 0).getTime(),
+        new Date(y, m, d - 11, 16, 10, 0, 0).getTime(),
+        new Date(y, m, d - 19, 20, 35, 0, 0).getTime(),
+        new Date(y, m, d - 26, 9, 20, 0, 0).getTime(),
+        new Date(y, m, d - 41, 18, 5, 0, 0).getTime(),
+      ];
+      const loadMeta = [
+        { pageLoaded: true, loadTimeMs: 1180, heroRendered: true },
+        { pageLoaded: true, loadTimeMs: 1640, heroRendered: true },
+        { pageLoaded: true, loadTimeMs: 920, heroRendered: true },
+        { pageLoaded: true, loadTimeMs: 2150, heroRendered: true },
+        { pageLoaded: true, loadTimeMs: 1410, heroRendered: true },
+        { pageLoaded: true, loadTimeMs: 1050, heroRendered: true },
+        { pageLoaded: true, loadTimeMs: 1790, heroRendered: true },
+        { pageLoaded: true, loadTimeMs: 2380, heroRendered: true },
+        { pageLoaded: true, loadTimeMs: 1290, heroRendered: true },
+        { pageLoaded: false, loadTimeMs: -1, heroRendered: true },
+      ];
       const rows = [
-        { ip: '102.89.34.112', pageKey: 'nigeria-bundle', device: 'mobile', exitPct: 82, exitSec: 'offer', clickPct: 80, clickSec: 'offer', upsell: 'accepted', dwell: { hero: 16000, reflection: 11000, heritage: 9000, 'kachabali-inside': 19000, 'seven-nights': 12000, 'bonus-book': 24000, testimonials: 32000, offer: 28000 }, clicks: [{ xPct: 50, yPct: 81, sectionId: 'offer', label: 'YES, I WANT BOTH BOOKS', isCta: true, atMs: 112000 }] },
-        { ip: '197.210.76.44', pageKey: 'nigeria-bundle', device: 'mobile', exitPct: 58, exitSec: 'bonus-book', clickPct: -1, clickSec: 'none', upsell: 'none', dwell: { hero: 14000, reflection: 12000, heritage: 10000, 'kachabali-inside': 17000, 'bonus-book': 26000 }, clicks: [] },
-        { ip: '154.160.20.88', pageKey: 'ghana-bundle', device: 'mobile', exitPct: 83, exitSec: 'offer', clickPct: 81, clickSec: 'offer', upsell: 'accepted', dwell: { hero: 18000, reflection: 10000, 'kachabali-inside': 15000, testimonials: 29000, offer: 25000 }, clicks: [{ xPct: 51, yPct: 82, sectionId: 'offer', label: 'GET BOTH BOOKS NOW', isCta: true, atMs: 92000 }] },
-        { ip: '41.90.184.21', pageKey: 'kenya-bundle', device: 'mobile', exitPct: 97, exitSec: 'closing-cta', clickPct: 96, clickSec: 'closing-cta', upsell: 'declined', dwell: { hero: 15000, 'kachabali-inside': 18000, 'bonus-book': 22000, testimonials: 34000, faq: 26000, 'closing-cta': 16000 }, clicks: [{ xPct: 50, yPct: 97, sectionId: 'closing-cta', label: 'GET MY TWO BOOKS NOW', isCta: true, atMs: 130000 }] },
-        { ip: '160.154.129.65', pageKey: 'afrique-francophone-bundle', device: 'mobile', exitPct: 75, exitSec: 'testimonials', clickPct: 74, clickSec: 'testimonials', upsell: 'accepted', dwell: { hero: 19000, reflection: 13000, 'kachabali-inside': 21000, 'bonus-book': 25000, testimonials: 38000 }, clicks: [{ xPct: 49, yPct: 74, sectionId: 'testimonials', label: 'Accéder Aux 2 Livres', isCta: true, atMs: 109000 }] },
-        { ip: '41.82.114.90', pageKey: 'afrique-francophone-bundle', device: 'desktop', exitPct: 34, exitSec: 'kachabali-inside', clickPct: -1, clickSec: 'none', upsell: 'none', dwell: { hero: 21000, reflection: 14000, heritage: 11000, 'kachabali-inside': 23000 }, clicks: [] },
-        { ip: '105.112.198.17', pageKey: 'nigeria-bundle', device: 'mobile', exitPct: 92, exitSec: 'faq', clickPct: 82, clickSec: 'offer', upsell: 'accepted', dwell: { hero: 17000, 'kachabali-inside': 16000, 'bonus-book': 20000, testimonials: 31000, offer: 22000, faq: 19000 }, clicks: [{ xPct: 52, yPct: 82, sectionId: 'offer', label: 'YES, I WANT BOTH BOOKS', isCta: true, atMs: 105000 }] },
-        { ip: '154.120.88.14', pageKey: 'ghana-bundle', device: 'desktop', exitPct: 14, exitSec: 'reflection', clickPct: -1, clickSec: 'none', upsell: 'none', dwell: { hero: 15000, reflection: 13000 }, clicks: [] },
-        { ip: '197.232.61.102', pageKey: 'kenya-bundle', device: 'mobile', exitPct: 82, exitSec: 'offer', clickPct: 7, clickSec: 'hero', upsell: 'declined', dwell: { hero: 22000, 'kachabali-inside': 14000, 'bonus-book': 19000, offer: 20000 }, clicks: [{ xPct: 42, yPct: 7, sectionId: 'hero', label: 'GET BOTH BOOKS NOW', isCta: true, atMs: 18000 }] },
-        { ip: '102.89.34.112', pageKey: 'afrique-francophone-bundle', device: 'mobile', exitPct: 60, exitSec: 'bonus-book', clickPct: -1, clickSec: 'none', upsell: 'none', dwell: { hero: 13000, reflection: 9000, 'kachabali-inside': 16000, 'bonus-book': 28000 }, clicks: [] },
+        { ip: '102.89.34.112', country: 'Nigeria', countryCode: 'NG', pageKey: 'nigeria-bundle', device: 'mobile', exitPct: 82, exitSec: 'offer', clickPct: 80, clickSec: 'offer', upsell: 'accepted', dwell: { hero: 16000, reflection: 11000, heritage: 9000, 'kachabali-inside': 19000, 'seven-nights': 12000, 'bonus-book': 24000, testimonials: 32000, offer: 28000 }, clicks: [{ xPct: 50, yPct: 81, sectionId: 'offer', label: 'YES, I WANT BOTH BOOKS', isCta: true, atMs: 112000 }] },
+        { ip: '197.210.76.44', country: 'Nigeria', countryCode: 'NG', pageKey: 'nigeria-bundle', device: 'mobile', exitPct: 58, exitSec: 'bonus-book', clickPct: -1, clickSec: 'none', upsell: 'none', dwell: { hero: 14000, reflection: 12000, heritage: 10000, 'kachabali-inside': 17000, 'bonus-book': 26000 }, clicks: [] },
+        { ip: '154.160.20.88', country: 'Ghana', countryCode: 'GH', pageKey: 'ghana-bundle', device: 'mobile', exitPct: 83, exitSec: 'offer', clickPct: 81, clickSec: 'offer', upsell: 'accepted', dwell: { hero: 18000, reflection: 10000, 'kachabali-inside': 15000, testimonials: 29000, offer: 25000 }, clicks: [{ xPct: 51, yPct: 82, sectionId: 'offer', label: 'GET BOTH BOOKS NOW', isCta: true, atMs: 92000 }] },
+        { ip: '41.90.184.21', country: 'Kenya', countryCode: 'KE', pageKey: 'kenya-bundle', device: 'mobile', exitPct: 97, exitSec: 'closing-cta', clickPct: 96, clickSec: 'closing-cta', upsell: 'declined', dwell: { hero: 15000, 'kachabali-inside': 18000, 'bonus-book': 22000, testimonials: 34000, faq: 26000, 'closing-cta': 16000 }, clicks: [{ xPct: 50, yPct: 97, sectionId: 'closing-cta', label: 'GET MY TWO BOOKS NOW', isCta: true, atMs: 130000 }] },
+        { ip: '160.154.129.65', country: "Côte d'Ivoire", countryCode: 'CI', pageKey: 'afrique-francophone-bundle', device: 'mobile', exitPct: 75, exitSec: 'testimonials', clickPct: 74, clickSec: 'testimonials', upsell: 'accepted', dwell: { hero: 19000, reflection: 13000, 'kachabali-inside': 21000, 'bonus-book': 25000, testimonials: 38000 }, clicks: [{ xPct: 49, yPct: 74, sectionId: 'testimonials', label: 'Accéder Aux 2 Livres', isCta: true, atMs: 109000 }] },
+        { ip: '41.82.114.90', country: 'Senegal', countryCode: 'SN', pageKey: 'afrique-francophone-bundle', device: 'desktop', exitPct: 34, exitSec: 'kachabali-inside', clickPct: -1, clickSec: 'none', upsell: 'none', dwell: { hero: 21000, reflection: 14000, heritage: 11000, 'kachabali-inside': 23000 }, clicks: [] },
+        { ip: '105.112.198.17', country: 'Nigeria', countryCode: 'NG', pageKey: 'nigeria-bundle', device: 'mobile', exitPct: 92, exitSec: 'faq', clickPct: 82, clickSec: 'offer', upsell: 'accepted', dwell: { hero: 17000, 'kachabali-inside': 16000, 'bonus-book': 20000, testimonials: 31000, offer: 22000, faq: 19000 }, clicks: [{ xPct: 52, yPct: 82, sectionId: 'offer', label: 'YES, I WANT BOTH BOOKS', isCta: true, atMs: 105000 }] },
+        { ip: '154.120.88.14', country: 'Ghana', countryCode: 'GH', pageKey: 'ghana-bundle', device: 'desktop', exitPct: 14, exitSec: 'reflection', clickPct: -1, clickSec: 'none', upsell: 'none', dwell: { hero: 15000, reflection: 13000 }, clicks: [] },
+        { ip: '197.232.61.102', country: 'Kenya', countryCode: 'KE', pageKey: 'kenya-bundle', device: 'mobile', exitPct: 82, exitSec: 'offer', clickPct: 7, clickSec: 'hero', upsell: 'declined', dwell: { hero: 22000, 'kachabali-inside': 14000, 'bonus-book': 19000, offer: 20000 }, clicks: [{ xPct: 42, yPct: 7, sectionId: 'hero', label: 'GET BOTH BOOKS NOW', isCta: true, atMs: 18000 }] },
+        { ip: '102.89.34.112', country: 'Cameroon', countryCode: 'CM', pageKey: 'afrique-francophone-bundle', device: 'mobile', exitPct: 60, exitSec: 'bonus-book', clickPct: -1, clickSec: 'none', upsell: 'none', dwell: { hero: 13000, reflection: 9000, 'kachabali-inside': 16000, 'bonus-book': 28000 }, clicks: [] },
       ];
       return rows.map((r, i) => {
         const totalDwellMs = Object.values(r.dwell).reduce((a, b) => a + b, 0);
+        const lm = loadMeta[i] || { pageLoaded: true, loadTimeMs: 1400, heroRendered: true };
         return {
           sessionId: 'sample_' + String(i + 1).padStart(2, '0') + '_demo',
           pageKey: r.pageKey,
           ip: r.ip,
+          country: r.country,
+          countryCode: r.countryCode,
           deviceType: r.device,
           viewportWidth: r.device === 'mobile' ? 390 : 1440,
           viewportHeight: r.device === 'mobile' ? 844 : 900,
           referrer: 'https://m.facebook.com/',
-          startedAtMs: now - (i + 1) * 18 * 60 * 1000,
+          startedAtMs: startedTimes[i] || now - (i + 1) * 18 * 60 * 1000,
           totalDwellMs,
           maxScrollPct: r.exitPct,
           exitScrollPct: r.exitPct,
@@ -955,6 +1421,9 @@
           sectionDwellMs: r.dwell,
           clicks: r.clicks,
           isSample: true,
+          pageLoaded: lm.pageLoaded,
+          loadTimeMs: lm.loadTimeMs,
+          heroRendered: lm.heroRendered,
         };
       });
     }
@@ -967,6 +1436,7 @@
       const ips = new Set();
       let mobile = 0, clickers = 0, accepted = 0, declined = 0;
       let dwellSum = 0, exitSum = 0, nonClickExitSum = 0, nonClickCount = 0, clickDepthSum = 0;
+      let verifiedLoad = 0, partialLoad = 0, legacyLoad = 0, loadMsSum = 0, loadMsCount = 0;
       const exitCounts = new Map(), clickSecCounts = new Map();
       const dwellAcc = new Map(), reachAcc = new Map(), ctaSecAcc = new Map();
       const allClicks = [];
@@ -977,6 +1447,19 @@
         dwellSum += s.totalDwellMs;
         exitSum += s.exitScrollPct;
         exitCounts.set(s.exitSection, (exitCounts.get(s.exitSection) || 0) + 1);
+
+        const ls = getLoadStatus(s);
+        if (ls === 'verified') {
+          verifiedLoad++;
+          if (typeof s.loadTimeMs === 'number' && s.loadTimeMs >= 0 && s.loadTimeMs <= 120000) {
+            loadMsSum += s.loadTimeMs;
+            loadMsCount++;
+          }
+        } else if (ls === 'partial') {
+          partialLoad++;
+        } else {
+          legacyLoad++;
+        }
 
         if (s.didClickCta) {
           clickers++;
@@ -1026,6 +1509,7 @@
       const topExit = Array.from(exitCounts.entries()).sort((a, b) => b[1] - a[1])[0];
       const topClick = Array.from(clickSecCounts.entries()).sort((a, b) => b[1] - a[1])[0];
       const upsellTotal = accepted + declined;
+      const checkedLoad = verifiedLoad + partialLoad;
 
       return {
         filtered,
@@ -1045,6 +1529,15 @@
         sections: rawSections,
         clicks: allClicks,
         availablePages: Array.from(pageCounts.entries()).map(([pageKey, count]) => ({ pageKey, count })),
+        pageLoadStats: {
+          verifiedCount: verifiedLoad,
+          partialCount: partialLoad,
+          legacyCount: legacyLoad,
+          checkedCount: checkedLoad,
+          verifiedRatePct: checkedLoad > 0 ? Math.round((verifiedLoad / checkedLoad) * 1000) / 10 : null,
+          avgLoadTimeMs: loadMsCount > 0 ? Math.round(loadMsSum / loadMsCount) : null,
+        },
+        countryBreakdown: buildCountryBreakdown(filtered),
       };
     }
 
@@ -1054,9 +1547,14 @@
         'Session ID',
         'Started At (ISO)',
         'Visitor IP',
+        'Country',
+        'Country Code',
         'Page Key',
         'Device',
         'Viewport',
+        'Page Load Check',
+        'Load Time (ms)',
+        'Hero Rendered',
         'Total Dwell (s)',
         'Max Scroll (%)',
         'Exit Scroll (%)',
@@ -1068,14 +1566,27 @@
         'Total Clicks',
         'Referrer',
       ]);
-      const lines = state.lastSummary.filtered.map((s) =>
-        csvRow([
+      const lines = state.lastSummary.filtered.map((s) => {
+        const loadStatus = getLoadStatus(s);
+        const loadLabel =
+          loadStatus === 'verified'
+            ? 'Verified Full Load'
+            : loadStatus === 'partial'
+              ? 'Partial / Early Exit'
+              : 'HTML Ran (Pre-Check)';
+        const geo = normalizeCountry(s.country, s.countryCode);
+        return csvRow([
           s.sessionId,
           s.startedAtMs ? new Date(s.startedAtMs).toISOString() : '',
           s.ip,
+          geo.country,
+          geo.countryCode,
           s.pageKey,
           s.deviceType,
           s.viewportWidth && s.viewportHeight ? s.viewportWidth + 'x' + s.viewportHeight : '',
+          loadLabel,
+          typeof s.loadTimeMs === 'number' && s.loadTimeMs >= 0 ? Math.round(s.loadTimeMs) : '',
+          typeof s.heroRendered === 'boolean' ? (s.heroRendered ? 'Yes' : 'No') : '',
           Math.round((s.totalDwellMs / 1000) * 10) / 10,
           Math.round(s.maxScrollPct * 10) / 10,
           Math.round(s.exitScrollPct * 10) / 10,
@@ -1088,8 +1599,8 @@
           s.upsellChoice,
           s.clicks.length,
           s.referrer,
-        ])
-      );
+        ]);
+      });
       const filename = 'kachabali-visitors-' + state.pageFilter + '-' + formatExportStamp() + '.csv';
       triggerDownload([header, ...lines].join('\r\n'), filename, 'text/csv;charset=utf-8');
       closeExportMenu();
@@ -1134,6 +1645,7 @@
       const report = {
         exportedAt: new Date().toISOString(),
         pageFilter: state.pageFilter,
+        dateRange: state.lastDateLabel,
         overview: {
           totalVisitors: s.total,
           uniqueIps: s.uniqueIps,
@@ -1148,7 +1660,9 @@
           topDwellSection: s.topDwellLabel,
           topExitSection: s.topExitLabel,
           topClickSection: s.topClickLabel,
+          pageLoadStats: s.pageLoadStats,
         },
+        countryBreakdown: s.countryBreakdown,
         sections: s.sections,
         sessions: s.filtered,
       };
@@ -1360,17 +1874,342 @@
       }
     }
 
+    function getEffectiveSelectedCountry(sessions) {
+      if (!state.selectedCountry) return null;
+      const target = state.selectedCountry.toLowerCase();
+      const exists = sessions.some(
+        (s) => normalizeCountry(s.country, s.countryCode).country.toLowerCase() === target
+      );
+      return exists ? state.selectedCountry : null;
+    }
+
+    function formatBucketCountries(countriesObj) {
+      const entries = Object.entries(countriesObj || {})
+        .filter((pair) => pair[1] > 0)
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      if (entries.length === 0) return 'No views in this window';
+      const top = entries.slice(0, 3).map((pair) => pair[0] + ' (' + pair[1] + ')');
+      if (entries.length > 3) top.push('+' + (entries.length - 3) + ' more');
+      return top.join(' · ');
+    }
+
+    function shouldShowAxisLabel(idx, total, mode) {
+      if (mode === 'hourly') return idx % 3 === 0 || idx === total - 1;
+      if (total <= 8) return true;
+      if (total <= 16) return idx % 2 === 0 || idx === total - 1;
+      if (total <= 35) return idx % 5 === 0 || idx === total - 1;
+      return idx % 7 === 0 || idx === total - 1;
+    }
+
+    function renderVisitorInsights(summary) {
+      const activeCountry = getEffectiveSelectedCountry(summary.filtered);
+      const graphSessions = activeCountry
+        ? summary.filtered.filter(
+            (s) => normalizeCountry(s.country, s.countryCode).country.toLowerCase() === activeCountry.toLowerCase()
+          )
+        : summary.filtered;
+
+      const series = buildViewingTimeSeries(graphSessions);
+      const singleDay = isSingleDaySelection();
+
+      // Update Viewing Times header & mode buttons
+      const tag = el('viewingTimeCountryTag');
+      tag.textContent = activeCountry ? '· ' + activeCountry : '';
+      tag.classList.toggle('hidden', !activeCountry);
+
+      const peakPart =
+        series.peakBucketLabel && series.peakCount > 0
+          ? ' · Peak ' + series.peakBucketLabel + ' (' + series.peakCount + ')'
+          : '';
+      el('viewingTimeSummary').textContent =
+        state.lastDateLabel +
+        ' · ' +
+        series.totalVisitors +
+        (series.totalVisitors === 1 ? ' view' : ' views') +
+        peakPart;
+
+      const hourlyBtn = el('chartModeHourlyBtn');
+      const dailyBtn = el('chartModeDailyBtn');
+      hourlyBtn.setAttribute('aria-pressed', String(series.mode === 'hourly'));
+      hourlyBtn.className =
+        'min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-md whitespace-nowrap cursor-pointer ' +
+        (series.mode === 'hourly' ? 'bg-amber-400 text-slate-950 font-semibold' : 'text-slate-400 hover:text-slate-200');
+
+      dailyBtn.disabled = singleDay;
+      dailyBtn.setAttribute('aria-pressed', String(series.mode === 'daily'));
+      dailyBtn.className =
+        'min-h-[34px] sm:min-h-0 px-2.5 py-1 rounded-md whitespace-nowrap ' +
+        (series.mode === 'daily'
+          ? 'bg-amber-400 text-slate-950 font-semibold cursor-pointer'
+          : singleDay
+            ? 'text-slate-600 cursor-not-allowed'
+            : 'text-slate-400 hover:text-slate-200 cursor-pointer');
+
+      // Render SVG Viewing Times Bar Chart (zero innerHTML, pure SVG DOM)
+      const svg = el('viewingTimeChart');
+      const chartWrap = el('viewingTimeChartWrap');
+      const emptyBox = el('viewingTimeEmpty');
+      const inspectLeft = el('viewingTimeInspectLeft');
+      const inspectRight = el('viewingTimeInspectRight');
+      svg.replaceChildren();
+      inspectLeft.replaceChildren();
+
+      if (graphSessions.length === 0) {
+        chartWrap.classList.add('hidden');
+        emptyBox.classList.remove('hidden');
+        emptyBox.textContent =
+          'No viewing activity recorded for ' +
+          state.lastDateLabel.toLowerCase() +
+          (activeCountry ? ' in ' + activeCountry : '') +
+          '.';
+        inspectRight.textContent = 'Select another date range or clear filters to inspect viewing times.';
+      } else {
+        chartWrap.classList.remove('hidden');
+        emptyBox.classList.add('hidden');
+
+        let inspected = null;
+        if (state.activeBucketKey) {
+          inspected = series.buckets.find((b) => b.key === state.activeBucketKey) || null;
+        }
+        if (!inspected && series.peakCount > 0) {
+          inspected = series.buckets.find((b) => b.visitors === series.peakCount) || null;
+        }
+        if (!inspected) inspected = series.buckets[0] || null;
+
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+        const svgEl = (name, attrs) => {
+          const node = document.createElementNS(SVG_NS, name);
+          for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, String(v));
+          return node;
+        };
+
+        const svgW = 640;
+        const svgH = 204;
+        const padLeft = 32;
+        const padRight = 12;
+        const padTop = 14;
+        const padBottom = 28;
+        const plotW = svgW - padLeft - padRight;
+        const plotH = svgH - padTop - padBottom;
+        const maxY = Math.max(1, series.peakCount);
+        const yTicks = maxY <= 1 ? [0, 1] : maxY === 2 ? [0, 1, 2] : [0, Math.round(maxY / 2), maxY];
+
+        for (const tick of yTicks) {
+          const y = padTop + plotH - (tick / maxY) * plotH;
+          const line = svgEl('line', {
+            x1: padLeft,
+            x2: svgW - padRight,
+            y1: y,
+            y2: y,
+            stroke: tick === 0 ? '#334155' : '#1E293B',
+            'stroke-width': 1,
+          });
+          if (tick !== 0) line.setAttribute('stroke-dasharray', '3 3');
+          const lbl = svgEl('text', {
+            x: padLeft - 6,
+            y: y + 3.5,
+            'text-anchor': 'end',
+            fill: '#64748B',
+            'font-size': 10,
+            'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+          });
+          lbl.textContent = String(tick);
+          svg.append(line, lbl);
+        }
+
+        const stepX = plotW / Math.max(1, series.buckets.length);
+        const barW = Math.max(4, Math.min(28, stepX * 0.64));
+
+        series.buckets.forEach((b, idx) => {
+          const centerX = padLeft + idx * stepX + stepX / 2;
+          const barX = centerX - barW / 2;
+          const ratio = b.visitors > 0 ? b.visitors / maxY : 0;
+          const barH = b.visitors > 0 ? Math.max(4, ratio * plotH) : 2;
+          const barY = padTop + plotH - barH;
+          const isSel = inspected && inspected.key === b.key;
+          const isPeak = series.peakCount > 0 && b.visitors === series.peakCount;
+          const fill = b.visitors === 0 ? '#1E293B' : isSel ? '#F59E0B' : isPeak ? '#FBBF24' : '#38BDF8';
+
+          const g = svgEl('g', { style: 'cursor:pointer' });
+          const title = svgEl('title');
+          title.textContent = b.label + ': ' + b.visitors + (b.visitors === 1 ? ' view' : ' views');
+          const hit = svgEl('rect', {
+            x: padLeft + idx * stepX,
+            y: padTop,
+            width: stepX,
+            height: plotH + padBottom,
+            fill: 'transparent',
+          });
+          const rect = svgEl('rect', {
+            x: barX,
+            y: barY,
+            width: barW,
+            height: barH,
+            rx: b.visitors > 0 ? 3 : 1,
+            fill,
+            opacity: b.visitors === 0 ? 0.65 : isSel ? 1 : 0.88,
+          });
+          g.append(title, hit, rect);
+
+          if (isSel && b.visitors > 0) {
+            const valText = svgEl('text', {
+              x: centerX,
+              y: Math.max(10, barY - 4),
+              'text-anchor': 'middle',
+              fill: '#FDE68A',
+              'font-size': 10,
+              'font-weight': 700,
+              'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+            });
+            valText.textContent = String(b.visitors);
+            g.appendChild(valText);
+          }
+
+          if (shouldShowAxisLabel(idx, series.buckets.length, series.mode)) {
+            const xLbl = svgEl('text', {
+              x: centerX,
+              y: svgH - 8,
+              'text-anchor': 'middle',
+              fill: isSel ? '#F8FAFC' : '#94A3B8',
+              'font-size': 10,
+              'font-family': 'ui-monospace, SFMono-Regular, Menlo, monospace',
+            });
+            xLbl.textContent = b.shortLabel;
+            g.appendChild(xLbl);
+          }
+
+          const selectBucket = () => {
+            if (state.activeBucketKey !== b.key) {
+              state.activeBucketKey = b.key;
+              renderVisitorInsights(summary);
+            }
+          };
+          g.addEventListener('mouseenter', selectBucket);
+          g.addEventListener('click', selectBucket);
+          svg.appendChild(g);
+        });
+
+        if (inspected) {
+          const spanLabel = document.createElement('span');
+          spanLabel.className = 'text-amber-300 font-semibold';
+          spanLabel.textContent = inspected.label;
+          const spanViews = document.createElement('span');
+          spanViews.className = 'text-white font-semibold';
+          spanViews.textContent = inspected.visitors + (inspected.visitors === 1 ? ' view' : ' views');
+          inspectLeft.append(spanLabel, spanViews);
+          if (inspected.ctaClickers > 0) {
+            const spanCta = document.createElement('span');
+            spanCta.className = 'text-emerald-400';
+            spanCta.textContent = '· ' + inspected.ctaClickers + ' CTA';
+            inspectLeft.appendChild(spanCta);
+          }
+          inspectRight.textContent = formatBucketCountries(inspected.countries);
+        }
+      }
+
+      // Render Countries Viewing Exact Counter
+      const countries = summary.countryBreakdown || [];
+      el('countryTotalBadge').textContent =
+        countries.length +
+        (countries.length === 1 ? ' country' : ' countries') +
+        ' · ' +
+        summary.filtered.length +
+        (summary.filtered.length === 1 ? ' view' : ' views');
+      el('clearCountryFilterBtn').classList.toggle('hidden', !activeCountry);
+
+      const listEl = el('countryCounterList');
+      listEl.replaceChildren();
+      if (countries.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'py-10 px-4 text-center text-xs text-slate-400';
+        empty.textContent = 'No countries recorded for this date range yet.';
+        listEl.appendChild(empty);
+        return;
+      }
+
+      const maxCountry = countries[0].visitors || 1;
+      for (const item of countries) {
+        const isSel = activeCountry && activeCountry.toLowerCase() === item.country.toLowerCase();
+        const rowBtn = document.createElement('button');
+        rowBtn.type = 'button';
+        rowBtn.setAttribute('aria-pressed', String(Boolean(isSel)));
+        rowBtn.className =
+          'w-full text-left px-4 py-2.5 min-h-[48px] transition-colors cursor-pointer ' +
+          (isSel ? 'bg-amber-500/10' : 'hover:bg-slate-800/45');
+        rowBtn.addEventListener('click', () => {
+          state.selectedCountry = isSel ? null : item.country;
+          state.activeBucketKey = null;
+          renderVisitorInsights(summary);
+          renderVisitorViews(summary);
+        });
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-between gap-2';
+
+        const leftGroup = document.createElement('div');
+        leftGroup.className = 'flex items-center gap-2.5 min-w-0';
+        const codeSpan = document.createElement('span');
+        codeSpan.className = 'font-mono text-[11px] font-bold w-6 shrink-0 ' + (isSel ? 'text-amber-300' : 'text-slate-400');
+        codeSpan.textContent = item.countryCode;
+
+        const nameCol = document.createElement('div');
+        nameCol.className = 'min-w-0';
+        const nameP = document.createElement('p');
+        nameP.className = 'text-xs font-semibold text-white truncate';
+        nameP.textContent = item.country;
+        const subP = document.createElement('p');
+        subP.className = 'text-[11px] font-mono tabular-nums text-slate-400 truncate';
+        subP.textContent =
+          item.uniqueIps +
+          (item.uniqueIps === 1 ? ' IP' : ' IPs') +
+          (item.peakHourLabel ? ' · Peak ' + item.peakHourLabel : '');
+        nameCol.append(nameP, subP);
+        leftGroup.append(codeSpan, nameCol);
+
+        const rightGroup = document.createElement('div');
+        rightGroup.className = 'text-right shrink-0 font-mono tabular-nums';
+        const countSpan = document.createElement('span');
+        countSpan.className = 'text-sm font-bold text-white';
+        countSpan.textContent = String(item.visitors);
+        const pctSpan = document.createElement('span');
+        pctSpan.className = 'ml-1.5 text-[11px] text-slate-400';
+        pctSpan.textContent = item.pct + '%';
+        rightGroup.append(countSpan, pctSpan);
+
+        topRow.append(leftGroup, rightGroup);
+
+        const barTrack = document.createElement('div');
+        barTrack.className = 'mt-1.5 h-1 w-full rounded-full bg-slate-800 overflow-hidden';
+        const barFill = document.createElement('div');
+        barFill.className = 'h-full rounded-full ' + (isSel ? 'bg-amber-400' : 'bg-sky-400/85');
+        barFill.style.width = Math.max(8, Math.round((item.visitors / maxCountry) * 100)) + '%';
+        barTrack.appendChild(barFill);
+
+        rowBtn.append(topRow, barTrack);
+        listEl.appendChild(rowBtn);
+      }
+    }
+
     function renderVisitorViews(summary) {
       const tbody = el('visitorTableBody');
       const mobileList = el('visitorMobileList');
       tbody.replaceChildren();
       mobileList.replaceChildren();
 
+      const activeCountry = getEffectiveSelectedCountry(summary.filtered);
+      const tableCountryBtn = el('tableCountryFilterBtn');
+      tableCountryBtn.classList.toggle('hidden', !activeCountry);
+      if (activeCountry) tableCountryBtn.textContent = 'Country: ' + activeCountry + ' ×';
+
       const q = state.searchQuery.trim().toLowerCase();
       const rows = summary.filtered.filter((s) => {
+        const geo = normalizeCountry(s.country, s.countryCode);
+        if (activeCountry && geo.country.toLowerCase() !== activeCountry.toLowerCase()) return false;
         if (!q) return true;
         return (
           s.ip.toLowerCase().includes(q) ||
+          geo.country.toLowerCase().includes(q) ||
+          geo.countryCode.toLowerCase().includes(q) ||
           s.pageKey.toLowerCase().includes(q) ||
           s.exitSection.toLowerCase().includes(q) ||
           s.deviceType.toLowerCase().includes(q)
@@ -1380,7 +2219,7 @@
       if (rows.length === 0) {
         const tr = document.createElement('tr');
         const td = document.createElement('td');
-        td.colSpan = 7;
+        td.colSpan = 9;
         td.className = 'px-4 py-8 text-center text-slate-500';
         td.textContent = 'No visitor sessions match this filter.';
         tr.appendChild(td);
@@ -1394,6 +2233,22 @@
       }
 
       for (const s of rows) {
+        const geo = normalizeCountry(s.country, s.countryCode);
+        const loadStatus = getLoadStatus(s);
+        const loadMsStr = formatLoadTime(s.loadTimeMs);
+        const loadText =
+          loadStatus === 'verified'
+            ? 'Loaded' + (loadMsStr ? ' · ' + loadMsStr : '')
+            : loadStatus === 'partial'
+              ? 'Partial Load'
+              : 'HTML Ran';
+        const loadClass =
+          loadStatus === 'verified'
+            ? 'text-emerald-400'
+            : loadStatus === 'partial'
+              ? 'text-amber-400'
+              : 'text-slate-400';
+
         // Desktop Table Row
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-900/60';
@@ -1402,6 +2257,16 @@
         tdIp.className = 'px-4 py-2.5 font-mono text-slate-100 whitespace-nowrap';
         tdIp.textContent = s.ip;
 
+        const tdCountry = document.createElement('td');
+        tdCountry.className = 'px-4 py-2.5 whitespace-nowrap';
+        const cName = document.createElement('span');
+        cName.className = 'text-slate-100 font-medium';
+        cName.textContent = geo.country;
+        const cCode = document.createElement('span');
+        cCode.className = 'ml-1.5 font-mono text-[10px] text-slate-400';
+        cCode.textContent = geo.countryCode;
+        tdCountry.append(cName, cCode);
+
         const tdPage = document.createElement('td');
         tdPage.className = 'px-4 py-2.5 font-mono text-slate-300 whitespace-nowrap';
         tdPage.textContent = s.pageKey;
@@ -1409,6 +2274,10 @@
         const tdDev = document.createElement('td');
         tdDev.className = 'px-4 py-2.5 text-slate-300 capitalize whitespace-nowrap';
         tdDev.textContent = s.deviceType;
+
+        const tdLoad = document.createElement('td');
+        tdLoad.className = 'px-4 py-2.5 font-mono whitespace-nowrap ' + loadClass;
+        tdLoad.textContent = loadText;
 
         const tdDwell = document.createElement('td');
         tdDwell.className = 'px-4 py-2.5 font-mono text-sky-300 whitespace-nowrap';
@@ -1428,7 +2297,7 @@
         tdTime.className = 'px-4 py-2.5 text-slate-400 whitespace-nowrap';
         tdTime.textContent = s.startedAtMs ? new Date(s.startedAtMs).toLocaleString() : '—';
 
-        tr.append(tdIp, tdPage, tdDev, tdDwell, tdExit, tdClick, tdTime);
+        tr.append(tdIp, tdCountry, tdPage, tdDev, tdLoad, tdDwell, tdExit, tdClick, tdTime);
         tbody.appendChild(tr);
 
         // Mobile Touch Card
@@ -1450,19 +2319,25 @@
         ipSpan.className = 'font-mono text-xs font-semibold text-white';
         ipSpan.textContent = s.ip;
         const devSpan = document.createElement('span');
-        devSpan.className = 'px-2 py-0.5 rounded bg-slate-800 text-[10px] font-medium text-slate-300 capitalize';
+        devSpan.className = 'text-[11px] font-mono text-sky-300 capitalize shrink-0';
         devSpan.textContent = s.deviceType + ' · ' + formatDuration(s.totalDwellMs);
         row1.append(ipSpan, devSpan);
 
         const row2 = document.createElement('div');
         row2.className = 'flex items-center justify-between gap-2 text-[11px]';
         const pageSpan = document.createElement('span');
-        pageSpan.className = 'font-mono text-slate-400 truncate';
-        pageSpan.textContent = s.pageKey;
+        pageSpan.className = 'text-slate-300 truncate';
+        pageSpan.textContent = geo.country + ' · ' + s.pageKey;
+        const rightMeta = document.createElement('span');
+        rightMeta.className = 'flex items-center gap-2 shrink-0';
+        const loadSpan = document.createElement('span');
+        loadSpan.className = 'font-mono text-[10px] ' + loadClass;
+        loadSpan.textContent = loadText;
         const ctaSpan = document.createElement('span');
-        ctaSpan.className = s.didClickCta ? 'font-semibold text-emerald-300 shrink-0' : 'text-slate-500 shrink-0';
+        ctaSpan.className = s.didClickCta ? 'font-semibold text-emerald-300' : 'text-slate-500';
         ctaSpan.textContent = s.didClickCta ? 'CTA ' + Math.round(Math.max(0, s.firstClickScrollPct)) + '%' : 'No CTA';
-        row2.append(pageSpan, ctaSpan);
+        rightMeta.append(loadSpan, ctaSpan);
+        row2.append(pageSpan, rightMeta);
 
         const row3 = document.createElement('div');
         row3.className = 'flex items-center justify-between gap-2 text-[11px] text-rose-300';
@@ -1515,7 +2390,7 @@
           const metaLine = document.createElement('p');
           metaLine.className = 'text-[10px] text-slate-500 font-mono';
           metaLine.textContent =
-            'Vol. 2: ' + s.upsellChoice + ' · ' + (s.startedAtMs ? new Date(s.startedAtMs).toLocaleString() : '—');
+            geo.country + ' (' + geo.countryCode + ') · Vol. 2: ' + s.upsellChoice + ' · ' + (s.startedAtMs ? new Date(s.startedAtMs).toLocaleString() : '—');
           detail.appendChild(metaLine);
           card.appendChild(detail);
         }
@@ -1709,9 +2584,24 @@
       if (!showDash) return;
 
       const activeList = state.previewDemo && !state.isAdmin ? buildSampleSessions() : state.sessions;
-      const summary = aggregate(activeList, state.pageFilter);
+      const dateFiltered = filterByDateRange(activeList);
+      state.lastDateLabel = dateFiltered.label;
+      const summary = aggregate(dateFiltered.list, state.pageFilter);
       state.lastSummary = summary;
       const sampleCount = state.sessions.filter((s) => s.isSample).length;
+
+      // Sync Date Range Filter Bar UI
+      el('dateRangeSummary').textContent = '· ' + dateFiltered.label + ' (' + summary.filtered.length + ')';
+      document.querySelectorAll('.date-preset-btn').forEach((btn) => {
+        const active = btn.dataset.datePreset === state.datePreset;
+        btn.setAttribute('aria-pressed', String(active));
+        btn.className =
+          'date-preset-btn min-h-[36px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs whitespace-nowrap shrink-0 cursor-pointer ' +
+          (active
+            ? 'font-semibold bg-amber-400 text-slate-950'
+            : 'font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800');
+      });
+      el('customDateInputs').classList.toggle('hidden', state.datePreset !== 'custom');
 
       el('demoBanner').classList.toggle('hidden', state.isAdmin || !state.previewDemo);
       el('emptyLiveBanner').classList.toggle('hidden', !state.isAdmin || state.sessions.length > 0);
@@ -1727,7 +2617,7 @@
       pf.replaceChildren();
       const allOpt = document.createElement('option');
       allOpt.value = 'all';
-      allOpt.textContent = 'All Tracked Pages (' + activeList.length + ')';
+      allOpt.textContent = 'All Tracked Pages (' + dateFiltered.list.length + ')';
       pf.appendChild(allOpt);
       for (const p of summary.availablePages) {
         const o = document.createElement('option');
@@ -1753,9 +2643,28 @@
       el('kpiDwellSub').textContent = summary.topDwellLabel;
       el('visitorTabCount').textContent = String(summary.filtered.length);
 
+      // Page Load Verification Strip
+      const pls = summary.pageLoadStats;
+      const avgLoadStr = pls.avgLoadTimeMs !== null ? ' · avg ' + formatLoadTime(pls.avgLoadTimeMs) : '';
+      el('loadCheckHeadline').textContent =
+        pls.verifiedRatePct !== null
+          ? pls.verifiedRatePct + '% fully loaded' + avgLoadStr
+          : summary.total > 0
+            ? 'HTML loaded (recorded pre-check)'
+            : 'No visits in range';
+      el('loadCheckHeadline').className =
+        'ml-2 font-mono tabular-nums ' +
+        (pls.verifiedRatePct !== null ? 'text-emerald-400' : 'text-slate-400');
+      el('loadCheckVerified').textContent = 'Full Load: ' + pls.verifiedCount;
+      el('loadCheckPartial').textContent = 'Partial Exit: ' + pls.partialCount;
+      el('loadCheckPartial').className = pls.partialCount > 0 ? 'text-amber-400' : 'text-slate-500';
+      el('loadCheckLegacy').textContent = 'Pre-check: ' + pls.legacyCount;
+      el('loadCheckLegacy').classList.toggle('hidden', pls.legacyCount === 0);
+
       syncOverlayToggleButtons();
       renderHeatmap(summary);
       renderSectionsSidebar(summary);
+      renderVisitorInsights(summary);
       renderVisitorViews(summary);
     }
 
@@ -1763,7 +2672,7 @@
       if (!state.isAdmin) return;
       dashboardErrorBanner.classList.add('hidden');
       try {
-        const q = query(collection(db, 'visitorSessions'), orderBy('startedAt', 'desc'), limit(200));
+        const q = query(collection(db, 'visitorSessions'), orderBy('startedAt', 'desc'), limit(500));
         const snap = await getDocs(q);
         state.sessions = snap.docs.map((d) => mapDoc(d.id, d.data()));
         renderAll();
@@ -1787,6 +2696,8 @@
             pageUrl: window.location.origin + '/' + s.pageKey + '.html',
             referrer: 'https://m.facebook.com/',
             ip: s.ip,
+            country: normalizeCountry(s.country, s.countryCode).country,
+            countryCode: normalizeCountry(s.country, s.countryCode).countryCode,
             deviceType: s.deviceType,
             viewportWidth: s.deviceType === 'mobile' ? 390 : 1440,
             viewportHeight: s.deviceType === 'mobile' ? 844 : 900,
@@ -1801,6 +2712,9 @@
             firstClickScrollPct: s.firstClickScrollPct,
             firstClickSection: s.firstClickSection,
             upsellChoice: s.upsellChoice,
+            pageLoaded: s.pageLoaded === true,
+            loadTimeMs: typeof s.loadTimeMs === 'number' ? s.loadTimeMs : -1,
+            heroRendered: s.heroRendered !== false,
             sectionDwellMs: s.sectionDwellMs,
             clicks: s.clicks,
             isSample: true,
@@ -2045,6 +2959,55 @@
       state.searchQuery = e.target.value;
       renderAll();
     });
+
+    // Date Range Filter controls
+    el('customStartDate').value = state.customStartDate;
+    el('customEndDate').value = state.customEndDate;
+    document.querySelectorAll('.date-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.datePreset = btn.dataset.datePreset || 'max';
+        state.chartMode = 'auto';
+        state.activeBucketKey = null;
+        renderAll();
+      });
+    });
+    el('customStartDate').addEventListener('change', (e) => {
+      state.customStartDate = e.target.value;
+      state.datePreset = 'custom';
+      state.chartMode = 'auto';
+      state.activeBucketKey = null;
+      renderAll();
+    });
+    el('customEndDate').addEventListener('change', (e) => {
+      state.customEndDate = e.target.value;
+      state.datePreset = 'custom';
+      state.chartMode = 'auto';
+      state.activeBucketKey = null;
+      renderAll();
+    });
+
+    // Viewing Times Graph & Country Filter controls
+    el('chartModeHourlyBtn').addEventListener('click', () => {
+      state.chartMode = 'hourly';
+      state.activeBucketKey = null;
+      if (state.lastSummary) renderVisitorInsights(state.lastSummary);
+    });
+    el('chartModeDailyBtn').addEventListener('click', () => {
+      if (isSingleDaySelection()) return;
+      state.chartMode = 'daily';
+      state.activeBucketKey = null;
+      if (state.lastSummary) renderVisitorInsights(state.lastSummary);
+    });
+    const clearCountrySelection = () => {
+      state.selectedCountry = null;
+      state.activeBucketKey = null;
+      if (state.lastSummary) {
+        renderVisitorInsights(state.lastSummary);
+        renderVisitorViews(state.lastSummary);
+      }
+    };
+    el('clearCountryFilterBtn').addEventListener('click', clearCountrySelection);
+    el('tableCountryFilterBtn').addEventListener('click', clearCountrySelection);
 
     el('subTabHeatmap').addEventListener('click', () => setSubTab('heatmap'));
     el('subTabVisitors').addEventListener('click', () => setSubTab('visitors'));
