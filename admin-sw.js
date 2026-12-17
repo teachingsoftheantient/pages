@@ -1,5 +1,5 @@
 /* Kachabali Admin PWA Service Worker — GitHub Pages subpath safe */
-const CACHE_NAME = 'kachabali-admin-shell-v2';
+const CACHE_NAME = 'kachabali-admin-shell-v3';
 const SHELL_ASSETS = [
   './admin.html',
   './admin-manifest.webmanifest',

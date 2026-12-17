@@ -8,8 +8,8 @@
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
-  "background_color": "#0B1120",
-  "theme_color": "#0F172A",
+  "background_color": "#07080C",
+  "theme_color": "#08090D",
   "categories": ["business", "productivity", "utilities"],
   "icons": [
     {
