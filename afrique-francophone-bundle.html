@@ -3541,7 +3541,7 @@
         }
       }, true);
 
-      // Resolve real visitor IP + Country directly from visitor's browser (GeoJS -> ipwho.is -> ipify)
+      // Resolve real visitor IP + Country: Cloudflare Edge (/api/geo) first -> GeoJS -> ipwho.is -> ipify
       var ipDone = false;
       function finishInit(ipStr, countryStr, codeStr) {
         if (ipDone) return;
@@ -3554,16 +3554,29 @@
         if (!closedOnServer) sendCreate('active', false, false);
       }
 
-      var ipTimeout = window.setTimeout(function () { finishInit('unknown', 'Unknown', 'XX'); }, 3000);
+      var ipTimeout = window.setTimeout(function () { finishInit('unknown', 'Unknown', 'XX'); }, 3500);
       try {
-        fetch('https://get.geojs.io/v1/ip/geo.json', { mode: 'cors' })
+        fetch('/api/geo', { cache: 'no-store' })
           .then(function (res) { return res.ok ? res.json() : null; })
+          .catch(function () { return null; })
+          .then(function (edgeData) {
+            if (edgeData && edgeData.ip && edgeData.country_code && edgeData.country_code !== 'XX') {
+              finishInit(edgeData.ip, edgeData.country, edgeData.country_code);
+              return null;
+            }
+            return fetch('https://get.geojs.io/v1/ip/geo.json', { mode: 'cors' })
+              .then(function (res) { return res.ok ? res.json() : null; })
+              .catch(function () { return null; });
+          })
           .then(function (data) {
+            if (ipDone) return null;
             if (data && data.ip && data.country_code) {
               finishInit(data.ip, data.country, data.country_code);
               return null;
             }
-            return fetch('https://ipwho.is/', { mode: 'cors' }).then(function (r) { return r.ok ? r.json() : null; });
+            return fetch('https://ipwho.is/', { mode: 'cors' })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .catch(function () { return null; });
           })
           .then(function (data2) {
             if (ipDone) return null;
@@ -3571,7 +3584,9 @@
               finishInit(data2.ip, data2.country, data2.country_code);
               return null;
             }
-            return fetch('https://api64.ipify.org?format=json', { mode: 'cors' }).then(function (r) { return r.ok ? r.json() : null; });
+            return fetch('https://api64.ipify.org?format=json', { mode: 'cors' })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .catch(function () { return null; });
           })
           .then(function (data3) {
             if (ipDone) return;
