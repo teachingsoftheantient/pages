@@ -77,7 +77,7 @@
       color: var(--text-primary);
       font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body::before {
@@ -309,9 +309,10 @@
   </section>
 
   <!-- ======================== EXECUTIVE APP SHELL ======================== -->
-  <div id="dashboardView" class="hidden relative z-10 min-h-screen lg:flex">
+  <div id="dashboardView" class="hidden relative z-10 min-h-screen">
+    <div class="min-h-screen lg:flex">
     <!-- Desktop Persistent Sidebar Rail -->
-    <aside class="hidden lg:flex lg:flex-col lg:w-[244px] lg:shrink-0 sidebar-rail sticky top-0 h-screen px-4 py-5 justify-between">
+    <aside class="hidden lg:flex lg:flex-col lg:w-[244px] lg:shrink-0 sidebar-rail sticky top-0 h-screen overflow-y-auto px-4 py-5 justify-between">
       <div class="space-y-6">
         <!-- Brand Lockup -->
         <div class="flex items-center gap-3 px-1">
@@ -546,12 +547,12 @@
         </div>
 
         <!-- Contextual Banners -->
-        <div id="demoBanner" class="hidden rounded-2xl bg-amber-400/10 border border-amber-400/30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200">
-          <span class="inline-flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-amber-300"></span>
-            Sample preview active. Sign in with <strong class="font-mono text-amber-100">shittustore360@gmail.com</strong> for live visitor data.
-          </span>
-          <button id="backToGateBtn" type="button" class="underline font-semibold text-amber-100 hover:text-white cursor-pointer">Sign-In Gate</button>
+        <div id="demoBanner" class="hidden rounded-2xl bg-amber-400/10 border border-amber-400/30 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-amber-200">
+          <div class="flex items-start sm:items-center gap-2 min-w-0">
+            <span class="w-2 h-2 mt-1 sm:mt-0 rounded-full bg-amber-300 shrink-0"></span>
+            <p class="leading-snug">Sample preview active. Sign in with <strong class="font-mono text-amber-100 break-all sm:break-normal">shittustore360@gmail.com</strong> for live visitor data.</p>
+          </div>
+          <button id="backToGateBtn" type="button" class="self-start sm:self-auto shrink-0 underline font-semibold text-amber-100 hover:text-white cursor-pointer">Sign-In Gate</button>
         </div>
 
         <div id="dashboardErrorBanner" class="hidden rounded-2xl bg-rose-500/10 border border-rose-500/35 px-4 py-3 text-xs text-rose-200"></div>
@@ -578,7 +579,7 @@
                 </span>
               </div>
               <p id="kpiTotalVisits" class="mt-2.5 text-2xl sm:text-[28px] font-extrabold text-white tracking-tight tabular-nums leading-none">0</p>
-              <p id="kpiUniqueIps" class="mt-2 text-[11px] font-mono text-slate-400 truncate">0 IPs &middot; 0 mobile</p>
+              <p id="kpiUniqueIps" class="mt-2 text-[11px] font-mono text-slate-400 leading-snug">0 IPs &middot; 0 mobile</p>
             </div>
 
             <div id="kpiCardCtr" class="kpi-card rounded-2xl p-4" style="--kpi-glow: rgba(52,211,153,0.7);">
@@ -589,7 +590,7 @@
                 </span>
               </div>
               <p id="kpiCtr" class="mt-2.5 text-2xl sm:text-[28px] font-extrabold text-emerald-400 tracking-tight tabular-nums leading-none">0%</p>
-              <p id="kpiCtrSub" class="mt-2 text-[11px] font-mono text-slate-400 truncate">0 clicked &middot; Vol. 2 0%</p>
+              <p id="kpiCtrSub" class="mt-2 text-[11px] font-mono text-slate-400 leading-snug">0 clicks &middot; Vol. 2 0%</p>
             </div>
 
             <div id="kpiCardExitDepth" class="kpi-card rounded-2xl p-4" style="--kpi-glow: rgba(251,113,133,0.65);">
@@ -600,7 +601,7 @@
                 </span>
               </div>
               <p id="kpiExitDepth" class="mt-2.5 text-2xl sm:text-[28px] font-extrabold text-rose-400 tracking-tight tabular-nums leading-none">0%</p>
-              <p id="kpiExitSub" class="mt-2 text-[11px] font-mono text-slate-400 truncate">No exits yet</p>
+              <p id="kpiExitSub" class="mt-2 text-[11px] font-mono text-slate-400 leading-snug">No exits yet</p>
             </div>
 
             <div id="kpiCardClickDepth" class="kpi-card rounded-2xl p-4" style="--kpi-glow: rgba(245,196,81,0.75);">
@@ -611,7 +612,7 @@
                 </span>
               </div>
               <p id="kpiClickDepth" class="mt-2.5 text-2xl sm:text-[28px] font-extrabold text-amber-300 tracking-tight tabular-nums leading-none">&mdash;</p>
-              <p id="kpiClickSub" class="mt-2 text-[11px] font-mono text-slate-400 truncate">No CTA clicks yet</p>
+              <p id="kpiClickSub" class="mt-2 text-[11px] font-mono text-slate-400 leading-snug">No CTA clicks yet</p>
             </div>
 
             <div id="kpiCardDwell" class="kpi-card rounded-2xl p-4 col-span-2 xl:col-span-1" style="--kpi-glow: rgba(167,139,250,0.65);">
@@ -622,7 +623,7 @@
                 </span>
               </div>
               <p id="kpiDwell" class="mt-2.5 text-2xl sm:text-[28px] font-extrabold text-violet-300 tracking-tight tabular-nums leading-none">0s</p>
-              <p id="kpiDwellSub" class="mt-2 text-[11px] font-mono text-slate-400 truncate">Most stayed: &mdash;</p>
+              <p id="kpiDwellSub" class="mt-2 text-[11px] font-mono text-slate-400 leading-snug">Most stayed: &mdash;</p>
             </div>
           </div>
 
@@ -639,7 +640,7 @@
                     <h2 class="text-sm font-bold text-white tracking-tight truncate">Viewing Times</h2>
                     <span id="viewingTimeCountryTag" class="hidden px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-[10px] font-mono text-amber-300 truncate"></span>
                   </div>
-                  <p id="viewingTimeSummary" class="mt-0.5 text-[11px] font-mono text-slate-400 tabular-nums truncate">
+                  <p id="viewingTimeSummary" class="mt-0.5 text-[11px] font-mono text-slate-400 tabular-nums leading-snug">
                     Hourly &amp; daily viewing breakdown
                   </p>
                 </div>
@@ -832,7 +833,7 @@
                 <iframe
                   id="heatmapIframe"
                   title="Full-Page Heatmap Live Preview"
-                  src="./afrique-francophone-bundle.html?heatmap=1"
+                  src="about:blank"
                   scrolling="no"
                   class="block border-0 pointer-events-none origin-top-left"
                 ></iframe>
@@ -902,18 +903,18 @@
 
             <!-- Desktop Table -->
             <div class="hidden md:block overflow-x-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-black/35 text-slate-400 border-b border-white/8 text-[11px] uppercase tracking-wider font-mono">
+              <table class="w-full text-left text-[11px] xl:text-xs">
+                <thead class="bg-black/35 text-slate-400 border-b border-white/8 text-[10px] xl:text-[11px] uppercase tracking-wider font-mono">
                   <tr>
-                    <th class="px-4 py-3 font-semibold">Visitor IP</th>
-                    <th class="px-4 py-3 font-semibold">Country &amp; City</th>
-                    <th class="px-4 py-3 font-semibold">Page</th>
-                    <th class="px-4 py-3 font-semibold">Device</th>
-                    <th class="px-4 py-3 font-semibold">Load</th>
-                    <th class="px-4 py-3 font-semibold">Dwell</th>
-                    <th class="px-4 py-3 font-semibold">Exit Point</th>
-                    <th class="px-4 py-3 font-semibold">CTA &amp; Vol. 2</th>
-                    <th class="px-4 py-3 font-semibold">Time</th>
+                    <th class="px-2.5 xl:px-3.5 py-3 font-semibold">Visitor IP</th>
+                    <th class="px-2.5 xl:px-3.5 py-3 font-semibold">Country &amp; City</th>
+                    <th class="px-2.5 xl:px-3.5 py-3 font-semibold">Page</th>
+                    <th class="px-2.5 xl:px-3.5 py-3 font-semibold">Device</th>
+                    <th class="px-2.5 xl:px-3.5 py-3 font-semibold">Load</th>
+                    <th class="px-2.5 xl:px-3.5 py-3 font-semibold">Dwell</th>
+                    <th class="px-2.5 xl:px-3.5 py-3 font-semibold">Exit Point</th>
+                    <th class="px-2.5 xl:px-3.5 py-3 font-semibold">CTA &amp; Vol. 2</th>
+                    <th class="px-2.5 xl:px-3.5 py-3 font-semibold">Time</th>
                   </tr>
                 </thead>
                 <tbody id="visitorTableBody" class="divide-y divide-white/6"></tbody>
@@ -922,6 +923,7 @@
           </div>
         </section>
       </main>
+    </div>
     </div>
   </div>
 
@@ -2480,28 +2482,30 @@
         tr.className = 'hover:bg-white/[0.035] cursor-pointer transition-colors ' + (isExp ? 'bg-white/[0.05]' : '');
         tr.addEventListener('click', () => { state.expandedSessionId = isExp ? null : s.sessionId; renderVisitorViews(summary); });
 
-        const tdIp = document.createElement('td'); tdIp.className = 'px-4 py-3 font-mono text-white whitespace-nowrap';
+        const tdIp = document.createElement('td'); tdIp.className = 'px-2.5 xl:px-3.5 py-2.5 font-mono text-white whitespace-nowrap';
         const ipS = document.createElement('span'); ipS.textContent = s.ip; tdIp.appendChild(ipS);
         if (isBot) {
-          const bp = document.createElement('span'); bp.className = 'ml-1.5 px-1.5 py-0.5 rounded bg-amber-400/18 border border-amber-400/35 text-[9px] text-amber-300 font-semibold'; bp.textContent = 'Bot/Proxy'; tdIp.appendChild(bp);
+          const bp = document.createElement('span'); bp.className = 'ml-1 px-1.5 py-0.5 rounded bg-amber-400/18 border border-amber-400/35 text-[9px] text-amber-300 font-semibold'; bp.textContent = 'Bot'; tdIp.appendChild(bp);
         }
 
-        const tdC = document.createElement('td'); tdC.className = 'px-4 py-3 whitespace-nowrap';
+        const tdC = document.createElement('td'); tdC.className = 'px-2.5 xl:px-3.5 py-2.5 whitespace-nowrap';
         const cn = document.createElement('span'); cn.className = 'text-slate-100 font-semibold'; cn.textContent = geo.country;
-        const cc = document.createElement('span'); cc.className = 'ml-1.5 font-mono text-[10px] text-slate-400'; cc.textContent = geo.countryCode;
+        const cc = document.createElement('span'); cc.className = 'ml-1 font-mono text-[10px] text-slate-400'; cc.textContent = geo.countryCode;
         tdC.append(cn, cc);
         if (geo.city) {
-          const ct = document.createElement('span'); ct.className = 'block text-[10px] text-slate-400 truncate max-w-[165px]'; ct.textContent = geo.city + (geo.org ? ' · ' + geo.org : ''); tdC.appendChild(ct);
+          const ct = document.createElement('span'); ct.className = 'block text-[10px] text-slate-400 truncate max-w-[125px]'; ct.title = geo.city + (geo.org ? ' · ' + geo.org : ''); ct.textContent = geo.city; tdC.appendChild(ct);
         }
 
-        const tdP = document.createElement('td'); tdP.className = 'px-4 py-3 font-mono text-slate-300 whitespace-nowrap'; tdP.textContent = s.pageKey;
-        const tdD = document.createElement('td'); tdD.className = 'px-4 py-3 text-slate-300 capitalize whitespace-nowrap'; tdD.textContent = s.deviceType;
-        const tdL = document.createElement('td'); tdL.className = 'px-4 py-3 font-mono whitespace-nowrap ' + loadCls; tdL.textContent = loadTxt;
-        const tdDw = document.createElement('td'); tdDw.className = 'px-4 py-3 font-mono text-sky-300 font-semibold whitespace-nowrap'; tdDw.textContent = formatDuration(s.totalDwellMs);
-        const tdEx = document.createElement('td'); tdEx.className = 'px-4 py-3 text-rose-300 whitespace-nowrap'; tdEx.textContent = Math.round(s.exitScrollPct) + '% · ' + (SECTION_LABEL_MAP.get(s.exitSection) || s.exitSection);
-        const tdCl = document.createElement('td'); tdCl.className = 'px-4 py-3 whitespace-nowrap ' + (s.didClickCta ? 'text-emerald-300 font-semibold' : 'text-slate-500');
-        tdCl.textContent = s.didClickCta ? Math.round(Math.max(0, s.firstClickScrollPct)) + '% · Vol. 2: ' + s.upsellChoice : 'No click';
-        const tdT = document.createElement('td'); tdT.className = 'px-4 py-3 font-mono text-slate-400 whitespace-nowrap'; tdT.textContent = s.startedAtMs ? new Date(s.startedAtMs).toLocaleString() : '—';
+        const tdP = document.createElement('td'); tdP.className = 'px-2.5 xl:px-3.5 py-2.5 font-mono text-slate-300 max-w-[120px] xl:max-w-[165px] truncate'; tdP.title = s.pageKey; tdP.textContent = s.pageKey.replace('afrique-francophone-', 'afrique-fr-');
+        const tdD = document.createElement('td'); tdD.className = 'px-2.5 xl:px-3.5 py-2.5 text-slate-300 capitalize whitespace-nowrap'; tdD.textContent = s.deviceType;
+        const tdL = document.createElement('td'); tdL.className = 'px-2.5 xl:px-3.5 py-2.5 font-mono whitespace-nowrap ' + loadCls; tdL.textContent = loadTxt;
+        const tdDw = document.createElement('td'); tdDw.className = 'px-2.5 xl:px-3.5 py-2.5 font-mono text-sky-300 font-semibold whitespace-nowrap'; tdDw.textContent = formatDuration(s.totalDwellMs);
+        const tdEx = document.createElement('td'); tdEx.className = 'px-2.5 xl:px-3.5 py-2.5 text-rose-300 whitespace-nowrap'; tdEx.textContent = Math.round(s.exitScrollPct) + '% · ' + (SECTION_LABEL_MAP.get(s.exitSection) || s.exitSection);
+        const tdCl = document.createElement('td'); tdCl.className = 'px-2.5 xl:px-3.5 py-2.5 whitespace-nowrap ' + (s.didClickCta ? 'text-emerald-300 font-semibold' : 'text-slate-500');
+        tdCl.textContent = s.didClickCta ? Math.round(Math.max(0, s.firstClickScrollPct)) + '% · ' + (s.upsellChoice === 'accepted' ? 'Vol. 2' : s.upsellChoice === 'declined' ? '2-Book' : 'CTA') : 'No click';
+        const tdT = document.createElement('td'); tdT.className = 'px-2.5 xl:px-3.5 py-2.5 font-mono text-slate-400 whitespace-nowrap';
+        tdT.title = s.startedAtMs ? new Date(s.startedAtMs).toLocaleString() : '';
+        tdT.textContent = s.startedAtMs ? new Date(s.startedAtMs).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
 
         tr.append(tdIp, tdC, tdP, tdD, tdL, tdDw, tdEx, tdCl, tdT);
         tbody.appendChild(tr);
@@ -2640,7 +2644,10 @@
       el('panelVisitors').classList.toggle('hidden', state.subTab !== 'visitors');
 
       renderAll();
-      if (state.subTab === 'heatmap') setTimeout(requestGeometry, 80);
+      if (state.subTab === 'heatmap') {
+        ensureHeatmapIframeLoaded();
+        setTimeout(requestGeometry, 80);
+      }
     }
 
     function renderConfigSheetControls() {
@@ -2755,9 +2762,9 @@
       el('kpiTotalVisits').textContent = String(summary.total);
       el('kpiUniqueIps').textContent = summary.uniqueIps + ' IPs · ' + summary.mobile + ' mobile';
       el('kpiCtr').textContent = summary.ctrPct + '%';
-      el('kpiCtrSub').textContent = summary.clickers + ' clicked · Vol. 2 ' + summary.upsellAcceptPct + '%';
+      el('kpiCtrSub').textContent = summary.clickers + ' clicks · Vol. 2 ' + Math.round(summary.upsellAcceptPct) + '%';
       el('kpiExitDepth').textContent = summary.avgExitPct + '%';
-      el('kpiExitSub').textContent = summary.topExitLabel + ' · Non-click ' + summary.avgNonClickExitPct + '%';
+      el('kpiExitSub').textContent = summary.topExitLabel + ' · Non-click ' + Math.round(summary.avgNonClickExitPct) + '%';
       el('kpiClickDepth').textContent = summary.avgClickPct !== null ? summary.avgClickPct + '%' : '—';
       el('kpiClickSub').textContent = summary.clickers > 0 ? 'Top: ' + summary.topClickLabel : 'No CTA clicks yet';
       el('kpiDwell').textContent = formatDuration(summary.avgDwellMs);
@@ -2779,6 +2786,7 @@
       renderVisitorInsights(summary);
       renderVisitorViews(summary);
       if (state.subTab === 'heatmap') {
+        ensureHeatmapIframeLoaded();
         renderHeatmap(summary);
         renderSectionsSidebar(summary);
       }
@@ -2926,9 +2934,20 @@
       }
     }
 
-    // Heatmap Iframe Geometry
+    // Heatmap Iframe Geometry (Lazy-loaded when Visual Heatmap tab is opened)
+    function ensureHeatmapIframeLoaded(forceReload) {
+      const targetUrl = HEATMAP_URLS[state.heatmapPage];
+      if (!targetUrl) return;
+      const iframe = el('heatmapIframe');
+      if (forceReload || iframe.dataset.loadedUrl !== targetUrl) {
+        iframe.dataset.loadedUrl = targetUrl;
+        iframe.src = targetUrl;
+      }
+    }
     function requestGeometry() {
-      const win = el('heatmapIframe').contentWindow;
+      const iframe = el('heatmapIframe');
+      if (!iframe.dataset.loadedUrl) return;
+      const win = iframe.contentWindow;
       if (!win) return;
       try { win.postMessage({ type: 'KACHABALI_MEASURE_SECTIONS' }, window.location.origin); } catch {}
     }
@@ -3002,7 +3021,7 @@
     // Config Controls
     el('cfgDefaultPage').addEventListener('change', (ev) => {
       state.prefs.defaultPageFilter = ev.target.value; state.pageFilter = ev.target.value;
-      if (HEATMAP_URLS[ev.target.value]) { state.heatmapPage = ev.target.value; state.geometry = null; el('heatmapIframe').src = HEATMAP_URLS[ev.target.value]; }
+      if (HEATMAP_URLS[ev.target.value]) { state.heatmapPage = ev.target.value; state.geometry = null; if (state.subTab === 'heatmap') ensureHeatmapIframeLoaded(true); }
       savePrefs(state.prefs); renderConfigSheetControls(); renderAll();
     });
     document.querySelectorAll('.cfg-tab-btn').forEach((btn) => btn.addEventListener('click', () => { state.prefs.defaultTab = btn.dataset.cfgTab; savePrefs(state.prefs); renderConfigSheetControls(); }));
@@ -3019,12 +3038,12 @@
     // Filters, Charts, GeoIP & Heatmap Controls
     el('pageFilterSelect').addEventListener('change', (e) => {
       state.pageFilter = e.target.value;
-      if (HEATMAP_URLS[state.pageFilter]) { state.heatmapPage = state.pageFilter; state.geometry = null; el('heatmapIframe').src = HEATMAP_URLS[state.heatmapPage]; }
+      if (HEATMAP_URLS[state.pageFilter]) { state.heatmapPage = state.pageFilter; state.geometry = null; if (state.subTab === 'heatmap') ensureHeatmapIframeLoaded(true); }
       renderAll();
     });
     el('heatmapPageSelect').addEventListener('change', (e) => {
       if (!HEATMAP_URLS[e.target.value]) return;
-      state.heatmapPage = e.target.value; state.geometry = null; el('heatmapIframe').src = HEATMAP_URLS[e.target.value]; renderAll();
+      state.heatmapPage = e.target.value; state.geometry = null; ensureHeatmapIframeLoaded(true); renderAll();
     });
     el('sectionSortSelect').addEventListener('change', (e) => { state.sectionSort = e.target.value; if (state.lastSummary) renderSectionsSidebar(state.lastSummary); });
     el('visitorSearchInput').addEventListener('input', (e) => { state.searchQuery = e.target.value; if (state.lastSummary) renderVisitorViews(state.lastSummary); });
@@ -3057,7 +3076,6 @@
     el('zoomInBtn').addEventListener('click', () => { state.manualZoom = true; state.scale = Math.min(0.95, Math.round((state.scale + 0.06) * 100) / 100); if (state.lastSummary) renderHeatmap(state.lastSummary); });
     el('zoomFitBtn').addEventListener('click', () => { state.manualZoom = false; if (state.lastSummary) renderHeatmap(state.lastSummary); });
 
-    if (HEATMAP_URLS[state.heatmapPage]) el('heatmapIframe').src = HEATMAP_URLS[state.heatmapPage];
     syncAutoRefreshTimer();
 
     // Auth Listener
